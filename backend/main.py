@@ -257,7 +257,8 @@ def get_agents():
             "id": code,
             "name": name,
             "agent_id": wire_id,
-            "status": "not_connected"
+            "status": "standalone_simulation" if code == "H3" else "not_connected",
+            "workflow_connected": False
         }
         for code, name, wire_id in definitions
     ]
@@ -305,3 +306,14 @@ app.include_router(hub_router)
 def get_workflow_status():
     from backend.workflows.graph import workflow_status
     return workflow_status()
+
+# Local H3 computation; no network or database writes.
+from backend.h3_api import router as h3_router
+app.include_router(h3_router)
+
+from backend.h3_research_api import router as h3_research_router
+app.include_router(h3_research_router)
+
+# Optional authenticated local event ingress; requires explicit audit migration.
+from backend.h3_events import router as h3_events_router
+app.include_router(h3_events_router)
