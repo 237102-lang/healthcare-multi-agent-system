@@ -1,85 +1,216 @@
-# Healthcare v3 — Synthetic Data Starter Pack
-# حزمة البيانات الاصطناعية لفريق الرعاية الصحية
 
-**Version 0.1 | Proposed Integration Pack v3.0 | Local development only**
+# 🏥 MedCity AI
+### Smart City Healthcare Multi-Agent System
 
-All records, facilities, medical requirements, approvals, coordinates and operational outcomes are fictional. No patient identities, live services or real dispatch. The data pack is not a trained model, an implemented agent system, or evidence of joint integration tests.
+![Status](https://img.shields.io/badge/Status-Foundation-teal)
+![Python](https://img.shields.io/badge/Python-Backend-blue)
+![React](https://img.shields.io/badge/React-Frontend-61DAFB)
+![Database](https://img.shields.io/badge/PostgreSQL-Database-336791)
+![LangGraph](https://img.shields.io/badge/LangGraph-Orchestration-green)
 
-جميع البيانات افتراضية ومخصصة للمشروع الجامعي. هذه الحزمة نقطة بداية للبرمجة والاختبار المحلي وليست نظامًا طبيًا حقيقيًا أو نموذجًا مدربًا أو إثباتًا لنجاح التكامل مع الفرق الأخرى.
+![MedCity AI](frontend/public/hospital-hero.webp)
 
-## 1. What is included? / محتويات الحزمة
+## 📌 Project Overview
 
-| File | Records | Purpose / الاستخدام |
-|---|---:|---|
-| datasets/hospitals.csv | 10 | Facility identity, coordinates, critical power demand / معلومات المستشفيات |
-| datasets/hospital_resources.csv | 60 | Six resource types per facility, total and available / الموارد والسعة |
-| datasets/hospital_status.csv | 10 | Baseline readiness and independent power state / الجاهزية والطاقة |
-| datasets/hospital_history.csv | 21,600 | 2,160 consecutive hourly rows per hospital (90 days) / إشغال تاريخي اصطناعي |
-| datasets/hospital_responses.json | 200 | Synthetic reception confirmations and refusals / ردود المستشفيات |
-| datasets/hospital_responses_import.csv | 200 | Same responses for SQL import, not extra records / نسخة للاستيراد |
-| datasets/medical_waste.csv | 100 | Hospital operations pickup records / النفايات الطبية التجريبية |
-| mock_integrations/emergency_incidents.json | 200 | C3 verified incident examples / بلاغات الطوارئ |
-| mock_integrations/ambulances.json | 5 | Local provider inventory / سيارات الإسعاف التجريبية |
-| mock_integrations/energy_events.json | 30 | Power supply examples including stale and unknown backup / حالات الطاقة |
-| mock_integrations/transportation_routes.json | 12 | Route, reroute, no-route and corridor task examples / المسارات |
-| mock_integrations/road_events.json | 2 | Closure/reopening events / إغلاق وفتح الطرق |
-| mock_integrations/phase1_expected_trace.json | 13 | Expected success lifecycle from C3 to handover / دورة الحادث |
-| mock_integrations/negative_cases.json | 4 | Illustrative failed task lifecycles with preconditions / حالات فشل |
-| mock_integrations/waste_responses.json | 7 | Medical-waste notice and collection task examples / خدمة جمع النفايات |
-| mock_integrations/education_capacity.json | 1 | Aggregate bed capacity / إحصاء تعليمي دون بيانات مرضى |
-| mock_integrations/critical_load_summaries.json | 10 | Facility critical power summaries / الأحمال الحرجة |
+MedCity AI is a Smart City Healthcare Multi-Agent System designed to coordinate hospital resources, emergency incidents, hospital recommendations, ambulance planning, and patient handover through five specialized AI agents.
 
-Other files: manifest.json, invalidation_example.json, local_plan_approval.json and local_waste_service.json. These represent expected data or provider state, not executable service implementations. All mock approvals are fictional. Rows and messages in different example files may overlap, so do not concatenate and replay the entire folder.
+The system integrates with other smart city sectors through a shared Hub communication protocol.
 
-## 2. Agent mapping / استخدام البيانات حسب الوكيل
+## ✨ System Features
 
-- H1 Intake & Assessment: emergency_incidents.json, professional synthetic needs and verification. No clinical diagnosis labels invented from text. / تحليل البلاغات المنظمة.
-- H2 Hospital Monitoring: hospitals, resources, status, energy events, optional history; publishes aggregates and critical loads. / مراقبة السعة والطاقة والتنبؤ الاختياري.
-- H3 Hospital Recommendation: H1 requirements, H2 resources, H4 ETA; ranking and resource constraints are implementation work. / ترتيب المستشفيات.
-- H4 Ambulance Planning: mock route tasks, road updates and ambulance reservation results. / تخطيط النقل والحجز.
-- H5 Preparation & Handover: reception responses, plan approval, dispatch request, invalidation, handover and waste examples. / تجهيز المستشفى والموافقات والتسليم.
+- Interactive healthcare command center
+- Hospital capacity and resource monitoring
+- Emergency incident management
+- AI agent monitoring
+- Ambulance and route visualization
+- Hospital preparation and handover
+- Cross-sector integration center
+- Dark and light modes
+- Synthetic data and scenario replay
 
-## 3. Run locally / التشغيل
+## 🤖 AI Agents
 
-Python 3.10+ (standard library only; no API keys or internet required).
+| ID | Agent | Responsibility |
+|---|---|---|
+| H1 | Intake & Assessment | Structure emergency medical requirements |
+| H2 | Hospital Monitoring | Monitor hospital capacity and readiness |
+| H3 | Hospital Recommendation | Evaluate and rank eligible hospitals |
+| H4 | Ambulance Planning | Coordinate routes and resource reservations |
+| H5 | Preparation & Handover | Reception, approval and handover |
 
-```bash
-cd healthcare_data
-python generate_data.py
-python validate_data.py
+Agent implementation is currently in progress.
+
+## 🏗️ System Architecture
+
+```mermaid
+flowchart TD
+    UI[React Frontend] <--> API[FastAPI Backend]
+    API <--> DB[(PostgreSQL)]
+    API <--> LG[LangGraph Foundation]
+    LG <--> H1[H1 Assessment]
+    LG <--> H2[H2 Monitoring]
+    LG <--> H3[H3 Recommendation]
+    LG <--> H4[H4 Planning]
+    LG <--> H5[H5 Handover]
+    API <--> HA[Hub Adapter]
+    HA <-. Future live integration .-> HUB[Smart City Hub]
+    HUB <--> E[Emergency]
+    HUB <--> T[Transportation]
+    HUB <--> P[Energy]
+    HUB <--> ED[Education]
+    HUB <--> W[Waste]
 ```
 
-The generator uses seed 42. Re-running replaces generated fixture files. The validator checks local IDs, resource bounds, hourly continuity, occupancy arithmetic, reference links, selected v3 payload fields, message UUIDs and example task lifecycles. The saved validation_report.txt records the checks run during packaging. It does not prove medical correctness, full schema conformance or partner acceptance.
+## 💻 Technology Stack
 
-الكود يعيد إنتاج نفس البيانات. الفحص يتحقق من اتساقها الداخلي وبعض قواعد الرسائل فقط.
+| Layer | Technology |
+|---|---|
+| Frontend | React, Vite, CSS |
+| Backend | Python, FastAPI |
+| Database | PostgreSQL, SQLAlchemy |
+| Agent Orchestration | LangGraph |
+| Data Validation | Pydantic, JSON Schema |
+| Integration | REST APIs, HTTPX |
+| Testing | Pytest |
+| Version Control | Git & GitHub |
 
-Optional PostgreSQL import (fresh empty local DB; PostgreSQL must already be installed):
+## 📊 Synthetic Dataset
 
-```bash
-createdb healthcare_demo
-psql -d healthcare_demo -v ON_ERROR_STOP=1 -f schema.sql
-psql -d healthcare_demo -v ON_ERROR_STOP=1 -f load_data.sql
+| Dataset | Records |
+|---|---:|
+| Hospitals | 10 |
+| Hospital Resources | 60 |
+| Hospital Status | 10 |
+| Hospital History | 21,600 |
+| Hospital Responses | 200 |
+| Medical Waste | 100 |
+| Emergency Incidents | 200 |
+| Ambulances | 5 |
+
+All data is synthetic and intended for academic development and simulation.
+
+## 🔗 Cross-Sector Integration
+
+The integration foundation follows the proposed Smart City Hub v3.0 contracts.
+
+- Emergency
+- Transportation
+- Energy
+- Education
+- Waste Management
+
+The Hub Adapter currently supports local validation and fixture replay across 16 integration contracts. Live Hub connectivity requires management configuration and joint testing.
+
+## 📂 Project Structure
+
+```text
+backend/
+    agents/
+    schemas/
+    workflows/
+    main.py
+    database.py
+    hub_adapter.py
+
+frontend/
+    public/
+    src/
+
+contracts/
+datasets/
+mock_integrations/
+tests/
+
+schema.sql
+load_data.sql
+requirements-backend.txt
+requirements-contracts.txt
+requirements-workflow.txt
 ```
 
-SQL scripts are provided but were not executed against PostgreSQL in this environment. No external mock messages are imported into the local hospital tables. The loader is for a new empty database; it will reject duplicate primary keys on rerun.
+## 🚀 Getting Started
 
-## 4. Integration contract / معايير الربط
+### Backend
 
-Source: original Smart_City_Integration.zip, 04_Healthcare.pdf pp. 1–5; 01_Shared_Technical_Reference.pdf §§2, 4, 5, 5A, 6, 9, 10; partner guide agent IDs. These PDFs label the contract as proposed; management approval is still required.
+Run from the repository root:
 
-R01 Transportation and R11 Emergency are Phase 1. R08 Energy, R10 Education, R12 Waste are Phase 2. Water remains indirect through Emergency (R20 then R11); no direct R09 wire messages. The provided envelopes use v3 names and selected required fields. They are local mock fixtures, not a complete contract validator or all eight official scenario tests. No direct database sharing.
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements-backend.txt -r requirements-contracts.txt -r requirements-workflow.txt
+```
 
-The shared source references FIX-POWER-01, FAC-DEMO-01, FIX-MEDWASTE-01, PICKUP-DEMO-01 and SEG-DEMO-01 are preserved where applicable. Other facility IDs, coordinates, route geometry, approvals, resources and incident IDs are locally assigned placeholders. GIS/Management must publish exact shared IDs, approved geometry, test clock and Hub-issued incident IDs before joint tests. The straight-line geometries are illustrative, not validated drivable routes. The additional local hospitals do not reuse FAC-DEMO-02, which the shared guide reserves for a non-critical building.
+Configure PostgreSQL using `backend/.env.example` as a template for a local `backend/.env` file.
 
-## 5. Replay guidance / تجربة البيانات
+For database setup, see `START_HERE.md`.
 
-Start with FAC-DEMO-01 and HOSP-LOCAL-02 and the first incident. The phase1_expected_trace.json shows an example of verified incident → requirements → route → reserve → approved plan → dispatch by C4 → handover. H5 readiness and human approval are separate local inputs. Use a simulated clock starting 2026-12-05T10:42:00+02:00; advance to the handover timestamp before processing it. Evaluate validity against the simulated clock, not the current real time. For independent negative examples, prepare the stated preconditions before replay. For the power scenario, apply FIX-POWER-01 as an alternative to the normal baseline; unknown backup does not authorize readiness. The invalidation example is an alternative before dispatch, not a follow-up to the completed successful trace.
+```powershell
+.\.venv\Scripts\python.exe -m uvicorn backend.main:app --reload
+```
 
-Mock service providers must be implemented to actually enforce reservation exclusivity, current road state, approvals, expiry, deduplication and task outcomes. The fixture responses merely describe expected outputs; do not use them to bypass checks. No live Hub calls are made by the generator.
+API documentation:
 
-## 6. Forecasting limitations / حدود التنبؤ
+http://127.0.0.1:8000/docs
 
-The history simulates hourly patterns with occupancy feedback and random noise. It is appropriate for testing data pipelines and demonstrating a forecasting prototype, not establishing clinical accuracy. Train/validation/test splits should be chronological, and future occupancy must not be used as an input feature. No trained model is included. Hospital resource types, counts, example data volumes and local database schema are suggested team choices, not mandated v3 fields. Future changes should be coordinated with teammates.
+### Frontend
 
-## Latest handoff
-See [TASK1_HANDOFF.md](TASK1_HANDOFF.md) for Hub replay UI, LangGraph scaffold and GitHub delivery steps.
+Open a separate terminal:
+
+```powershell
+cd frontend
+npm install
+npm run dev
+```
+
+Open the local URL displayed by Vite.
+
+### Testing
+
+From the repository root:
+
+```powershell
+.\.venv\Scripts\python.exe -m pytest -q
+```
+
+### Hub Simulation
+
+Open the Integration page in the frontend and select **Run backend replay**.
+
+The replay validates prerecorded integration messages without sending requests to the real Hub.
+
+## ✅ Task 1 — System Foundation
+
+- [x] Frontend foundation
+- [x] Backend foundation
+- [x] PostgreSQL database structure
+- [x] Synthetic and mock data
+- [x] Internal data contracts
+- [x] Frontend and backend connectivity
+- [x] Hub Adapter foundation
+- [x] Integration fixture replay
+- [x] LangGraph foundation
+- [x] GitHub repository
+- [ ] Complete individual agent implementations
+- [ ] End-to-end agent orchestration
+- [ ] Live cross-sector integration
+
+## 📖 Documentation
+
+- [Getting Started](START_HERE.md)
+- [Task 1 Handoff](TASK1_HANDOFF.md)
+- [Team Setup](TEAM_SETUP.md)
+- [Data Contracts](CONTRACTS_README.md)
+- [Hub Adapter](HUB_UPDATE_README.md)
+
+## 👥 Development Team
+
+Smart City Project — Healthcare Sector
+
+Each team member is responsible for implementing and testing their assigned AI agent.
+
+## ⚠️ Disclaimer
+
+This is an academic simulation project. It does not provide real medical diagnosis, clinical decisions, emergency dispatch or live healthcare services.
+
+---
+
+**MedCity AI | Intelligent Healthcare Coordination**
