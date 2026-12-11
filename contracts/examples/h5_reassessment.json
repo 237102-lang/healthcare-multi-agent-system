@@ -1,0 +1,19 @@
+{
+  "context": {
+    "internal_schema_version": "1.0",
+    "incident_id": "INC-20261205-0001",
+    "correlation_id": "b9f9dfbc-d9b0-4539-8549-991651f6800b",
+    "scenario_id": "SCN-medical-01",
+    "test_clock": "2026-12-05T10:42:00+02:00",
+    "simulated": true
+  },
+  "plan_id": "PLAN-LOCAL-01",
+  "plan_version": 1,
+  "reason_code": "STALE_DATA",
+  "trigger_ref": "LOCAL-CLOSURE-01",
+  "targets": [
+    "H2",
+    "H3",
+    "H4"
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "healthcare.handover.completed",
+  "type": "object",
+  "properties": {
+    "plan_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "plan_version": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "dispatch_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "facility_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "completed_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "required": [
+    "plan_id",
+    "plan_version",
+    "dispatch_id",
+    "facility_id",
+    "completed_at"
+  ],
+  "additionalProperties": false
+}

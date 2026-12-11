@@ -1,0 +1,12 @@
+{
+  "plan_id": "PLAN-LOCAL-01",
+  "plan_version": 1,
+  "incident_id": "INC-20261205-0001",
+  "response_id": "RESP-0001",
+  "facility_id": "FAC-DEMO-01",
+  "approval_ref": "APR-LOCAL-HUMAN-01",
+  "approved": true,
+  "approved_at": "2026-12-05T10:42:00+02:00",
+  "valid_until": "2026-12-05T10:52:00+02:00",
+  "simulated": true
+}

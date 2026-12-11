@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "emergency.resource.reserve",
+  "type": "object",
+  "properties": {
+    "plan_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "plan_version": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "resource_type": {
+      "type": "string",
+      "minLength": 1,
+      "enum": [
+        "ambulance",
+        "response_crew"
+      ]
+    },
+    "requested_until": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "task_type": {
+      "const": "emergency.resource.reserve"
+    }
+  },
+  "required": [
+    "plan_id",
+    "plan_version",
+    "resource_type",
+    "requested_until",
+    "task_type"
+  ],
+  "additionalProperties": false
+}

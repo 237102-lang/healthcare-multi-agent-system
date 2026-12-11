@@ -1,0 +1,212 @@
+[
+  {
+    "schema_version": "3.0",
+    "message_id": "53ab073f-517d-471a-aa58-8a44534ab8f1",
+    "message_type": "event",
+    "source_module": "healthcare",
+    "source_agent_id": "healthcare.hospital-monitoring",
+    "target_module": "energy",
+    "correlation_id": "adaa9b78-48cf-4d22-9529-87bbb9a27cd5",
+    "timestamp": "2026-12-05T10:42:00+02:00",
+    "simulated": true,
+    "scenario_id": "SCN-hospital-power",
+    "payload": {
+      "facility_id": "FAC-DEMO-01",
+      "critical_kw": 30,
+      "observed_at": "2026-12-05T10:42:00+02:00",
+      "valid_until": "2026-12-05T10:52:00+02:00",
+      "source_ref": "LOCAL-HOSP-01"
+    },
+    "relationship_id": "R08",
+    "event_type": "healthcare.critical_load.summary"
+  },
+  {
+    "schema_version": "3.0",
+    "message_id": "d784ac38-52bc-490d-a567-533a629b9fc9",
+    "message_type": "event",
+    "source_module": "healthcare",
+    "source_agent_id": "healthcare.hospital-monitoring",
+    "target_module": "energy",
+    "correlation_id": "927ab863-b320-4cd7-bfbe-e570e25383b0",
+    "timestamp": "2026-12-05T10:42:00+02:00",
+    "simulated": true,
+    "scenario_id": "SCN-hospital-power",
+    "payload": {
+      "facility_id": "HOSP-LOCAL-02",
+      "critical_kw": 35,
+      "observed_at": "2026-12-05T10:42:00+02:00",
+      "valid_until": "2026-12-05T10:52:00+02:00",
+      "source_ref": "LOCAL-HOSP-02"
+    },
+    "relationship_id": "R08",
+    "event_type": "healthcare.critical_load.summary"
+  },
+  {
+    "schema_version": "3.0",
+    "message_id": "27c61236-efd0-43d0-99e3-8b6544d89a45",
+    "message_type": "event",
+    "source_module": "healthcare",
+    "source_agent_id": "healthcare.hospital-monitoring",
+    "target_module": "energy",
+    "correlation_id": "45856270-140c-4b0d-ae6d-d4635c73e1ed",
+    "timestamp": "2026-12-05T10:42:00+02:00",
+    "simulated": true,
+    "scenario_id": "SCN-hospital-power",
+    "payload": {
+      "facility_id": "HOSP-LOCAL-03",
+      "critical_kw": 40,
+      "observed_at": "2026-12-05T10:42:00+02:00",
+      "valid_until": "2026-12-05T10:52:00+02:00",
+      "source_ref": "LOCAL-HOSP-03"
+    },
+    "relationship_id": "R08",
+    "event_type": "healthcare.critical_load.summary"
+  },
+  {
+    "schema_version": "3.0",
+    "message_id": "fa3db49c-bbc9-4188-8792-3568b13feb72",
+    "message_type": "event",
+    "source_module": "healthcare",
+    "source_agent_id": "healthcare.hospital-monitoring",
+    "target_module": "energy",
+    "correlation_id": "c35e12ca-b76d-4f78-b600-49b9a9c50632",
+    "timestamp": "2026-12-05T10:42:00+02:00",
+    "simulated": true,
+    "scenario_id": "SCN-hospital-power",
+    "payload": {
+      "facility_id": "HOSP-LOCAL-04",
+      "critical_kw": 45,
+      "observed_at": "2026-12-05T10:42:00+02:00",
+      "valid_until": "2026-12-05T10:52:00+02:00",
+      "source_ref": "LOCAL-HOSP-04"
+    },
+    "relationship_id": "R08",
+    "event_type": "healthcare.critical_load.summary"
+  },
+  {
+    "schema_version": "3.0",
+    "message_id": "0efd8a2a-d720-4439-a952-8bce100aa7b6",
+    "message_type": "event",
+    "source_module": "healthcare",
+    "source_agent_id": "healthcare.hospital-monitoring",
+    "target_module": "energy",
+    "correlation_id": "0fadcb09-7208-4fb2-8ac5-3f93906128df",
+    "timestamp": "2026-12-05T10:42:00+02:00",
+    "simulated": true,
+    "scenario_id": "SCN-hospital-power",
+    "payload": {
+      "facility_id": "HOSP-LOCAL-05",
+      "critical_kw": 50,
+      "observed_at": "2026-12-05T10:42:00+02:00",
+      "valid_until": "2026-12-05T10:52:00+02:00",
+      "source_ref": "LOCAL-HOSP-05"
+    },
+    "relationship_id": "R08",
+    "event_type": "healthcare.critical_load.summary"
+  },
+  {
+    "schema_version": "3.0",
+    "message_id": "96bc746f-2549-4054-9554-e90e1f042c14",
+    "message_type": "event",
+    "source_module": "healthcare",
+    "source_agent_id": "healthcare.hospital-monitoring",
+    "target_module": "energy",
+    "correlation_id": "21136c3c-a94d-4fdb-b0d5-63a39cb60a96",
+    "timestamp": "2026-12-05T10:42:00+02:00",
+    "simulated": true,
+    "scenario_id": "SCN-hospital-power",
+    "payload": {
+      "facility_id": "HOSP-LOCAL-06",
+      "critical_kw": 55,
+      "observed_at": "2026-12-05T10:42:00+02:00",
+      "valid_until": "2026-12-05T10:52:00+02:00",
+      "source_ref": "LOCAL-HOSP-06"
+    },
+    "relationship_id": "R08",
+    "event_type": "healthcare.critical_load.summary"
+  },
+  {
+    "schema_version": "3.0",
+    "message_id": "18a30a0c-1c55-449e-9c0e-11f26e6af823",
+    "message_type": "event",
+    "source_module": "healthcare",
+    "source_agent_id": "healthcare.hospital-monitoring",
+    "target_module": "energy",
+    "correlation_id": "ce6a4a97-7f0a-486c-9b9d-7db84178bae7",
+    "timestamp": "2026-12-05T10:42:00+02:00",
+    "simulated": true,
+    "scenario_id": "SCN-hospital-power",
+    "payload": {
+      "facility_id": "HOSP-LOCAL-07",
+      "critical_kw": 60,
+      "observed_at": "2026-12-05T10:42:00+02:00",
+      "valid_until": "2026-12-05T10:52:00+02:00",
+      "source_ref": "LOCAL-HOSP-07"
+    },
+    "relationship_id": "R08",
+    "event_type": "healthcare.critical_load.summary"
+  },
+  {
+    "schema_version": "3.0",
+    "message_id": "402077fb-2855-44b4-bbf3-4f6cf83296c1",
+    "message_type": "event",
+    "source_module": "healthcare",
+    "source_agent_id": "healthcare.hospital-monitoring",
+    "target_module": "energy",
+    "correlation_id": "83de069c-4ed2-47d9-99db-71ede283a8a0",
+    "timestamp": "2026-12-05T10:42:00+02:00",
+    "simulated": true,
+    "scenario_id": "SCN-hospital-power",
+    "payload": {
+      "facility_id": "HOSP-LOCAL-08",
+      "critical_kw": 65,
+      "observed_at": "2026-12-05T10:42:00+02:00",
+      "valid_until": "2026-12-05T10:52:00+02:00",
+      "source_ref": "LOCAL-HOSP-08"
+    },
+    "relationship_id": "R08",
+    "event_type": "healthcare.critical_load.summary"
+  },
+  {
+    "schema_version": "3.0",
+    "message_id": "ed968e81-57c0-4101-bfdc-68df67fe3c11",
+    "message_type": "event",
+    "source_module": "healthcare",
+    "source_agent_id": "healthcare.hospital-monitoring",
+    "target_module": "energy",
+    "correlation_id": "99524561-09ac-4640-b412-b428c008d638",
+    "timestamp": "2026-12-05T10:42:00+02:00",
+    "simulated": true,
+    "scenario_id": "SCN-hospital-power",
+    "payload": {
+      "facility_id": "HOSP-LOCAL-09",
+      "critical_kw": 70,
+      "observed_at": "2026-12-05T10:42:00+02:00",
+      "valid_until": "2026-12-05T10:52:00+02:00",
+      "source_ref": "LOCAL-HOSP-09"
+    },
+    "relationship_id": "R08",
+    "event_type": "healthcare.critical_load.summary"
+  },
+  {
+    "schema_version": "3.0",
+    "message_id": "21b80e00-138e-47cb-9038-edd2694cad07",
+    "message_type": "event",
+    "source_module": "healthcare",
+    "source_agent_id": "healthcare.hospital-monitoring",
+    "target_module": "energy",
+    "correlation_id": "ad407ee3-ee71-427d-a2b1-bbd3c1d37c44",
+    "timestamp": "2026-12-05T10:42:00+02:00",
+    "simulated": true,
+    "scenario_id": "SCN-hospital-power",
+    "payload": {
+      "facility_id": "HOSP-LOCAL-10",
+      "critical_kw": 75,
+      "observed_at": "2026-12-05T10:42:00+02:00",
+      "valid_until": "2026-12-05T10:52:00+02:00",
+      "source_ref": "LOCAL-HOSP-10"
+    },
+    "relationship_id": "R08",
+    "event_type": "healthcare.critical_load.summary"
+  }
+]

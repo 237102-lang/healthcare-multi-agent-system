@@ -1,0 +1,25 @@
+{
+  "context": {
+    "internal_schema_version": "1.0",
+    "incident_id": "INC-20261205-0001",
+    "correlation_id": "b9f9dfbc-d9b0-4539-8549-991651f6800b",
+    "scenario_id": "SCN-medical-01",
+    "test_clock": "2026-12-05T10:42:00+02:00",
+    "simulated": true
+  },
+  "origin": {
+    "lat": 31.529,
+    "lon": 35.098
+  },
+  "candidates": [
+    {
+      "facility_id": "FAC-DEMO-01",
+      "location": {
+        "lat": 31.53,
+        "lon": 35.1
+      },
+      "snapshot_version": 1
+    }
+  ],
+  "exclusions": []
+}

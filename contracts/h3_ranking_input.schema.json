@@ -1,0 +1,713 @@
+{
+  "$defs": {
+    "Candidate": {
+      "additionalProperties": false,
+      "properties": {
+        "facility_id": {
+          "minLength": 1,
+          "title": "Facility Id",
+          "type": "string"
+        },
+        "location": {
+          "$ref": "#/$defs/Point"
+        },
+        "snapshot_version": {
+          "exclusiveMinimum": 0,
+          "title": "Snapshot Version",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "facility_id",
+        "location",
+        "snapshot_version"
+      ],
+      "title": "Candidate",
+      "type": "object"
+    },
+    "CandidateInput": {
+      "additionalProperties": false,
+      "properties": {
+        "requirements": {
+          "$ref": "#/$defs/MedicalRequirements"
+        },
+        "snapshots": {
+          "items": {
+            "$ref": "#/$defs/HospitalSnapshot"
+          },
+          "title": "Snapshots",
+          "type": "array"
+        },
+        "groups": {
+          "items": {
+            "$ref": "#/$defs/Group"
+          },
+          "title": "Groups",
+          "type": "array"
+        },
+        "now": {
+          "format": "date-time",
+          "title": "Now",
+          "type": "string"
+        }
+      },
+      "required": [
+        "requirements",
+        "snapshots",
+        "now"
+      ],
+      "title": "CandidateInput",
+      "type": "object"
+    },
+    "CandidateSet": {
+      "additionalProperties": false,
+      "properties": {
+        "context": {
+          "$ref": "#/$defs/Context"
+        },
+        "origin": {
+          "$ref": "#/$defs/Point"
+        },
+        "candidates": {
+          "items": {
+            "$ref": "#/$defs/Candidate"
+          },
+          "title": "Candidates",
+          "type": "array"
+        },
+        "exclusions": {
+          "items": {
+            "$ref": "#/$defs/Exclusion"
+          },
+          "title": "Exclusions",
+          "type": "array"
+        }
+      },
+      "required": [
+        "context",
+        "origin",
+        "candidates"
+      ],
+      "title": "CandidateSet",
+      "type": "object"
+    },
+    "Context": {
+      "additionalProperties": false,
+      "properties": {
+        "internal_schema_version": {
+          "const": "1.0",
+          "default": "1.0",
+          "title": "Internal Schema Version",
+          "type": "string"
+        },
+        "incident_id": {
+          "minLength": 1,
+          "title": "Incident Id",
+          "type": "string"
+        },
+        "correlation_id": {
+          "format": "uuid4",
+          "title": "Correlation Id",
+          "type": "string"
+        },
+        "scenario_id": {
+          "minLength": 1,
+          "title": "Scenario Id",
+          "type": "string"
+        },
+        "test_clock": {
+          "format": "date-time",
+          "title": "Test Clock",
+          "type": "string"
+        },
+        "simulated": {
+          "const": true,
+          "default": true,
+          "title": "Simulated",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "incident_id",
+        "correlation_id",
+        "scenario_id",
+        "test_clock"
+      ],
+      "title": "Context",
+      "type": "object"
+    },
+    "Exclusion": {
+      "additionalProperties": false,
+      "properties": {
+        "facility_id": {
+          "minLength": 1,
+          "title": "Facility Id",
+          "type": "string"
+        },
+        "reason": {
+          "minLength": 1,
+          "title": "Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "facility_id",
+        "reason"
+      ],
+      "title": "Exclusion",
+      "type": "object"
+    },
+    "Forecast": {
+      "additionalProperties": false,
+      "properties": {
+        "predicted_at": {
+          "format": "date-time",
+          "title": "Predicted At",
+          "type": "string"
+        },
+        "horizon_minutes": {
+          "exclusiveMinimum": 0,
+          "title": "Horizon Minutes",
+          "type": "integer"
+        },
+        "occupancy_rate": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Occupancy Rate",
+          "type": "number"
+        },
+        "model_ref": {
+          "minLength": 1,
+          "title": "Model Ref",
+          "type": "string"
+        }
+      },
+      "required": [
+        "predicted_at",
+        "horizon_minutes",
+        "occupancy_rate",
+        "model_ref"
+      ],
+      "title": "Forecast",
+      "type": "object"
+    },
+    "Group": {
+      "additionalProperties": false,
+      "properties": {
+        "group_id": {
+          "minLength": 1,
+          "title": "Group Id",
+          "type": "string"
+        },
+        "patient_count": {
+          "exclusiveMinimum": 0,
+          "title": "Patient Count",
+          "type": "integer"
+        },
+        "care_needs": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Care Needs",
+          "type": "array"
+        },
+        "resource_demand": {
+          "additionalProperties": {
+            "exclusiveMinimum": 0,
+            "type": "integer"
+          },
+          "propertyNames": {
+            "minLength": 1
+          },
+          "title": "Resource Demand",
+          "type": "object"
+        },
+        "source_ref": {
+          "minLength": 1,
+          "title": "Source Ref",
+          "type": "string"
+        }
+      },
+      "required": [
+        "group_id",
+        "patient_count",
+        "care_needs",
+        "resource_demand",
+        "source_ref"
+      ],
+      "title": "Group",
+      "type": "object"
+    },
+    "HospitalSnapshot": {
+      "additionalProperties": false,
+      "properties": {
+        "facility_id": {
+          "minLength": 1,
+          "title": "Facility Id",
+          "type": "string"
+        },
+        "location": {
+          "$ref": "#/$defs/Point"
+        },
+        "facility_group": {
+          "minLength": 1,
+          "title": "Facility Group",
+          "type": "string"
+        },
+        "critical_kw": {
+          "minimum": 0,
+          "title": "Critical Kw",
+          "type": "number"
+        },
+        "resources": {
+          "items": {
+            "$ref": "#/$defs/Resource"
+          },
+          "title": "Resources",
+          "type": "array"
+        },
+        "services": {
+          "items": {
+            "$ref": "#/$defs/Service"
+          },
+          "title": "Services",
+          "type": "array"
+        },
+        "power": {
+          "$ref": "#/$defs/Power"
+        },
+        "test_clock": {
+          "format": "date-time",
+          "title": "Test Clock",
+          "type": "string"
+        },
+        "simulated": {
+          "const": true,
+          "default": true,
+          "title": "Simulated",
+          "type": "boolean"
+        },
+        "snapshot_version": {
+          "exclusiveMinimum": 0,
+          "title": "Snapshot Version",
+          "type": "integer"
+        },
+        "readiness": {
+          "enum": [
+            "ready",
+            "unavailable",
+            "uncertain"
+          ],
+          "title": "Readiness",
+          "type": "string"
+        },
+        "forecast": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Forecast"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "alerts": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Alerts",
+          "type": "array"
+        }
+      },
+      "required": [
+        "facility_id",
+        "location",
+        "facility_group",
+        "critical_kw",
+        "resources",
+        "services",
+        "power",
+        "test_clock",
+        "snapshot_version",
+        "readiness"
+      ],
+      "title": "HospitalSnapshot",
+      "type": "object"
+    },
+    "MedicalRequirements": {
+      "additionalProperties": false,
+      "properties": {
+        "context": {
+          "$ref": "#/$defs/Context"
+        },
+        "location": {
+          "$ref": "#/$defs/Point"
+        },
+        "patient_count": {
+          "minimum": 0,
+          "title": "Patient Count",
+          "type": "integer"
+        },
+        "critical_count": {
+          "minimum": 0,
+          "title": "Critical Count",
+          "type": "integer"
+        },
+        "care_needs": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Care Needs",
+          "type": "array"
+        },
+        "assessment_state": {
+          "enum": [
+            "structured",
+            "needs_review"
+          ],
+          "title": "Assessment State",
+          "type": "string"
+        },
+        "source_ref": {
+          "minLength": 1,
+          "title": "Source Ref",
+          "type": "string"
+        },
+        "review_reasons": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Review Reasons",
+          "type": "array"
+        }
+      },
+      "required": [
+        "context",
+        "location",
+        "patient_count",
+        "critical_count",
+        "care_needs",
+        "assessment_state",
+        "source_ref"
+      ],
+      "title": "MedicalRequirements",
+      "type": "object"
+    },
+    "Point": {
+      "additionalProperties": false,
+      "properties": {
+        "lat": {
+          "maximum": 90,
+          "minimum": -90,
+          "title": "Lat",
+          "type": "number"
+        },
+        "lon": {
+          "maximum": 180,
+          "minimum": -180,
+          "title": "Lon",
+          "type": "number"
+        }
+      },
+      "required": [
+        "lat",
+        "lon"
+      ],
+      "title": "Point",
+      "type": "object"
+    },
+    "Power": {
+      "additionalProperties": false,
+      "properties": {
+        "source_ref": {
+          "minLength": 1,
+          "title": "Source Ref",
+          "type": "string"
+        },
+        "observed_at": {
+          "format": "date-time",
+          "title": "Observed At",
+          "type": "string"
+        },
+        "valid_until": {
+          "format": "date-time",
+          "title": "Valid Until",
+          "type": "string"
+        },
+        "supply_state": {
+          "enum": [
+            "available",
+            "limited",
+            "unavailable",
+            "unknown"
+          ],
+          "title": "Supply State",
+          "type": "string"
+        },
+        "backup_state": {
+          "enum": [
+            "available",
+            "unavailable",
+            "unknown"
+          ],
+          "title": "Backup State",
+          "type": "string"
+        },
+        "available_kw": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Available Kw"
+        }
+      },
+      "required": [
+        "source_ref",
+        "observed_at",
+        "valid_until",
+        "supply_state",
+        "backup_state",
+        "available_kw"
+      ],
+      "title": "Power",
+      "type": "object"
+    },
+    "Resource": {
+      "additionalProperties": false,
+      "properties": {
+        "source_ref": {
+          "minLength": 1,
+          "title": "Source Ref",
+          "type": "string"
+        },
+        "observed_at": {
+          "format": "date-time",
+          "title": "Observed At",
+          "type": "string"
+        },
+        "valid_until": {
+          "format": "date-time",
+          "title": "Valid Until",
+          "type": "string"
+        },
+        "resource_type": {
+          "minLength": 1,
+          "title": "Resource Type",
+          "type": "string"
+        },
+        "total": {
+          "minimum": 0,
+          "title": "Total",
+          "type": "integer"
+        },
+        "available": {
+          "minimum": 0,
+          "title": "Available",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "source_ref",
+        "observed_at",
+        "valid_until",
+        "resource_type",
+        "total",
+        "available"
+      ],
+      "title": "Resource",
+      "type": "object"
+    },
+    "Route": {
+      "additionalProperties": false,
+      "properties": {
+        "facility_id": {
+          "minLength": 1,
+          "title": "Facility Id",
+          "type": "string"
+        },
+        "route_id": {
+          "minLength": 1,
+          "title": "Route Id",
+          "type": "string"
+        },
+        "geometry": {
+          "items": {
+            "$ref": "#/$defs/Point"
+          },
+          "minItems": 2,
+          "title": "Geometry",
+          "type": "array"
+        },
+        "eta_s": {
+          "minimum": 0,
+          "title": "Eta S",
+          "type": "integer"
+        },
+        "road_state_version": {
+          "minimum": 0,
+          "title": "Road State Version",
+          "type": "integer"
+        },
+        "valid_until": {
+          "format": "date-time",
+          "title": "Valid Until",
+          "type": "string"
+        },
+        "source_ref": {
+          "minLength": 1,
+          "title": "Source Ref",
+          "type": "string"
+        }
+      },
+      "required": [
+        "facility_id",
+        "route_id",
+        "geometry",
+        "eta_s",
+        "road_state_version",
+        "valid_until",
+        "source_ref"
+      ],
+      "title": "Route",
+      "type": "object"
+    },
+    "RouteFailure": {
+      "additionalProperties": false,
+      "properties": {
+        "facility_id": {
+          "minLength": 1,
+          "title": "Facility Id",
+          "type": "string"
+        },
+        "reason_code": {
+          "enum": [
+            "INVALID_INPUT",
+            "NO_ROUTE",
+            "STALE_DATA",
+            "SERVICE_UNAVAILABLE",
+            "CONFLICT",
+            "APPROVAL_REQUIRED",
+            "REJECTED",
+            "TIMEOUT",
+            "INSUFFICIENT_CAPACITY"
+          ],
+          "title": "Reason Code",
+          "type": "string"
+        }
+      },
+      "required": [
+        "facility_id",
+        "reason_code"
+      ],
+      "title": "RouteFailure",
+      "type": "object"
+    },
+    "RouteSet": {
+      "additionalProperties": false,
+      "properties": {
+        "context": {
+          "$ref": "#/$defs/Context"
+        },
+        "routes": {
+          "items": {
+            "$ref": "#/$defs/Route"
+          },
+          "title": "Routes",
+          "type": "array"
+        },
+        "failures": {
+          "items": {
+            "$ref": "#/$defs/RouteFailure"
+          },
+          "title": "Failures",
+          "type": "array"
+        }
+      },
+      "required": [
+        "context",
+        "routes"
+      ],
+      "title": "RouteSet",
+      "type": "object"
+    },
+    "Service": {
+      "additionalProperties": false,
+      "properties": {
+        "source_ref": {
+          "minLength": 1,
+          "title": "Source Ref",
+          "type": "string"
+        },
+        "observed_at": {
+          "format": "date-time",
+          "title": "Observed At",
+          "type": "string"
+        },
+        "valid_until": {
+          "format": "date-time",
+          "title": "Valid Until",
+          "type": "string"
+        },
+        "care_need": {
+          "minLength": 1,
+          "title": "Care Need",
+          "type": "string"
+        },
+        "readiness": {
+          "enum": [
+            "ready",
+            "unavailable",
+            "uncertain"
+          ],
+          "title": "Readiness",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source_ref",
+        "observed_at",
+        "valid_until",
+        "care_need",
+        "readiness"
+      ],
+      "title": "Service",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "inputs": {
+      "$ref": "#/$defs/CandidateInput"
+    },
+    "candidates": {
+      "$ref": "#/$defs/CandidateSet"
+    },
+    "routes": {
+      "$ref": "#/$defs/RouteSet"
+    },
+    "current_road_state_version": {
+      "minimum": 0,
+      "title": "Current Road State Version",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "inputs",
+    "candidates",
+    "routes",
+    "current_road_state_version"
+  ],
+  "title": "RankingInput",
+  "type": "object"
+}

@@ -1,0 +1,8 @@
+{
+  "pickup_id": "PICKUP-DEMO-01",
+  "dedicated_capacity_kg": 20,
+  "dedicated_service": true,
+  "healthcare_approval_ref": "APR-LOCAL-WASTE-001",
+  "waste_operator_approval_ref": "APR-LOCAL-B5-01",
+  "simulated": true
+}

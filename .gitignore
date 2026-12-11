@@ -1,0 +1,22 @@
+.venv/
+.env
+__pycache__/
+*.pyc
+# Frontend and local artifacts
+node_modules/
+dist/
+.pytest_cache/
+.env.*
+!.env.example
+*.pem
+*.key
+
+.env
+.env.*
+!.env.example
+.venv/
+node_modules/
+__pycache__/
+*.pyc
+.pytest_cache/
+dist/

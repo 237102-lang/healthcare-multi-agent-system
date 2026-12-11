@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "transportation.road.closed",
+  "type": "object",
+  "properties": {
+    "segment_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "effective_from": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "road_state_version": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "approval_ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "effective_until": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "geometry": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "LineString"
+        },
+        "coordinates": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "prefixItems": [
+              {
+                "type": "number",
+                "minimum": -180,
+                "maximum": 180
+              },
+              {
+                "type": "number",
+                "minimum": -90,
+                "maximum": 90
+              }
+            ]
+          }
+        }
+      },
+      "required": [
+        "type",
+        "coordinates"
+      ],
+      "additionalProperties": false
+    },
+    "evidence_ref": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "segment_id",
+    "effective_from",
+    "road_state_version",
+    "approval_ref",
+    "effective_until"
+  ],
+  "additionalProperties": false
+}

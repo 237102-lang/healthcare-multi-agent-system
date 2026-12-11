@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "waste.medical_waste.collect",
+  "type": "object",
+  "properties": {
+    "pickup_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "facility_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "approval_ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "task_type": {
+      "const": "waste.medical_waste.collect"
+    }
+  },
+  "required": [
+    "pickup_id",
+    "facility_id",
+    "approval_ref",
+    "task_type"
+  ],
+  "additionalProperties": false
+}

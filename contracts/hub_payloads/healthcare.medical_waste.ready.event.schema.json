@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "healthcare.medical_waste.ready",
+  "type": "object",
+  "properties": {
+    "pickup_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "facility_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "waste_type": {
+      "type": "string",
+      "minLength": 1
+    },
+    "quantity_kg": {
+      "type": "number",
+      "minimum": 0
+    },
+    "containers_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "ready_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "approval_ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_ref": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "pickup_id",
+    "facility_id",
+    "waste_type",
+    "quantity_kg",
+    "containers_count",
+    "ready_at",
+    "approval_ref",
+    "source_ref"
+  ],
+  "additionalProperties": false
+}

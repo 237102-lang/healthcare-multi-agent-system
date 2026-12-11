@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "transportation.corridor.assess",
+  "type": "object",
+  "properties": {
+    "route_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "corridor_state": {
+      "type": "string",
+      "minLength": 1,
+      "enum": [
+        "review_required",
+        "not_authorized"
+      ]
+    },
+    "road_state_version": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "valid_until": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "task_type": {
+      "const": "transportation.corridor.assess"
+    }
+  },
+  "required": [
+    "route_id",
+    "corridor_state",
+    "road_state_version",
+    "valid_until",
+    "task_type"
+  ],
+  "additionalProperties": false
+}

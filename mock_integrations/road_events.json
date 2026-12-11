@@ -1,0 +1,45 @@
+[
+  {
+    "schema_version": "3.0",
+    "message_id": "4c4e193d-f0b3-4c9b-9970-bdad9f26553c",
+    "message_type": "event",
+    "source_module": "transportation",
+    "source_agent_id": "transportation.road-status",
+    "target_module": "healthcare",
+    "correlation_id": "5e17df4a-f9fb-4273-ad74-fc20c7c244cf",
+    "timestamp": "2026-12-05T10:42:00+02:00",
+    "simulated": true,
+    "scenario_id": "SCN-road-medical",
+    "payload": {
+      "segment_id": "SEG-DEMO-01",
+      "effective_from": "2026-12-05T10:42:00+02:00",
+      "effective_until": "2026-12-05T10:52:00+02:00",
+      "road_state_version": 2,
+      "approval_ref": "APR-LOCAL-ROAD-01"
+    },
+    "relationship_id": "R01",
+    "incident_id": "INC-20261205-0201",
+    "event_type": "transportation.road.closed"
+  },
+  {
+    "schema_version": "3.0",
+    "message_id": "1420cdc9-6d01-4cff-bbf8-7ff07d754e26",
+    "message_type": "event",
+    "source_module": "transportation",
+    "source_agent_id": "transportation.road-status",
+    "target_module": "healthcare",
+    "correlation_id": "5e17df4a-f9fb-4273-ad74-fc20c7c244cf",
+    "timestamp": "2026-12-05T10:42:00+02:00",
+    "simulated": true,
+    "scenario_id": "SCN-road-medical",
+    "payload": {
+      "segment_id": "SEG-DEMO-01",
+      "effective_from": "2026-12-05T10:42:00+02:00",
+      "road_state_version": 3,
+      "approval_ref": "APR-LOCAL-ROAD-02"
+    },
+    "relationship_id": "R01",
+    "incident_id": "INC-20261205-0201",
+    "event_type": "transportation.road.reopened"
+  }
+]

@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "waste.medical_waste.collect",
+  "type": "object",
+  "properties": {
+    "pickup_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "collection_ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "collection_state": {
+      "type": "string",
+      "minLength": 1,
+      "enum": [
+        "simulated_scheduled"
+      ]
+    },
+    "approved_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "source_ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "task_type": {
+      "const": "waste.medical_waste.collect"
+    }
+  },
+  "required": [
+    "pickup_id",
+    "collection_ref",
+    "collection_state",
+    "approved_at",
+    "source_ref",
+    "task_type"
+  ],
+  "additionalProperties": false
+}

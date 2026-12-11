@@ -1,0 +1,402 @@
+{
+  "$defs": {
+    "Approval": {
+      "additionalProperties": false,
+      "properties": {
+        "plan_id": {
+          "minLength": 1,
+          "title": "Plan Id",
+          "type": "string"
+        },
+        "plan_version": {
+          "exclusiveMinimum": 0,
+          "title": "Plan Version",
+          "type": "integer"
+        },
+        "incident_id": {
+          "minLength": 1,
+          "title": "Incident Id",
+          "type": "string"
+        },
+        "facility_id": {
+          "minLength": 1,
+          "title": "Facility Id",
+          "type": "string"
+        },
+        "response_id": {
+          "minLength": 1,
+          "title": "Response Id",
+          "type": "string"
+        },
+        "approval_ref": {
+          "minLength": 1,
+          "title": "Approval Ref",
+          "type": "string"
+        },
+        "approved": {
+          "title": "Approved",
+          "type": "boolean"
+        },
+        "approved_at": {
+          "format": "date-time",
+          "title": "Approved At",
+          "type": "string"
+        },
+        "valid_until": {
+          "format": "date-time",
+          "title": "Valid Until",
+          "type": "string"
+        }
+      },
+      "required": [
+        "plan_id",
+        "plan_version",
+        "incident_id",
+        "facility_id",
+        "response_id",
+        "approval_ref",
+        "approved",
+        "approved_at",
+        "valid_until"
+      ],
+      "title": "Approval",
+      "type": "object"
+    },
+    "Context": {
+      "additionalProperties": false,
+      "properties": {
+        "internal_schema_version": {
+          "const": "1.0",
+          "default": "1.0",
+          "title": "Internal Schema Version",
+          "type": "string"
+        },
+        "incident_id": {
+          "minLength": 1,
+          "title": "Incident Id",
+          "type": "string"
+        },
+        "correlation_id": {
+          "format": "uuid4",
+          "title": "Correlation Id",
+          "type": "string"
+        },
+        "scenario_id": {
+          "minLength": 1,
+          "title": "Scenario Id",
+          "type": "string"
+        },
+        "test_clock": {
+          "format": "date-time",
+          "title": "Test Clock",
+          "type": "string"
+        },
+        "simulated": {
+          "const": true,
+          "default": true,
+          "title": "Simulated",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "incident_id",
+        "correlation_id",
+        "scenario_id",
+        "test_clock"
+      ],
+      "title": "Context",
+      "type": "object"
+    },
+    "DispatchResult": {
+      "additionalProperties": false,
+      "properties": {
+        "dispatch_id": {
+          "minLength": 1,
+          "title": "Dispatch Id",
+          "type": "string"
+        },
+        "resource_id": {
+          "minLength": 1,
+          "title": "Resource Id",
+          "type": "string"
+        },
+        "dispatched_at": {
+          "format": "date-time",
+          "title": "Dispatched At",
+          "type": "string"
+        },
+        "source_ref": {
+          "minLength": 1,
+          "title": "Source Ref",
+          "type": "string"
+        }
+      },
+      "required": [
+        "dispatch_id",
+        "resource_id",
+        "dispatched_at",
+        "source_ref"
+      ],
+      "title": "DispatchResult",
+      "type": "object"
+    },
+    "Handover": {
+      "additionalProperties": false,
+      "properties": {
+        "plan_id": {
+          "minLength": 1,
+          "title": "Plan Id",
+          "type": "string"
+        },
+        "plan_version": {
+          "exclusiveMinimum": 0,
+          "title": "Plan Version",
+          "type": "integer"
+        },
+        "incident_id": {
+          "minLength": 1,
+          "title": "Incident Id",
+          "type": "string"
+        },
+        "facility_id": {
+          "minLength": 1,
+          "title": "Facility Id",
+          "type": "string"
+        },
+        "dispatch_id": {
+          "minLength": 1,
+          "title": "Dispatch Id",
+          "type": "string"
+        },
+        "completed_at": {
+          "format": "date-time",
+          "title": "Completed At",
+          "type": "string"
+        },
+        "source_ref": {
+          "minLength": 1,
+          "title": "Source Ref",
+          "type": "string"
+        }
+      },
+      "required": [
+        "plan_id",
+        "plan_version",
+        "incident_id",
+        "facility_id",
+        "dispatch_id",
+        "completed_at",
+        "source_ref"
+      ],
+      "title": "Handover",
+      "type": "object"
+    },
+    "Reception": {
+      "additionalProperties": false,
+      "properties": {
+        "source_ref": {
+          "minLength": 1,
+          "title": "Source Ref",
+          "type": "string"
+        },
+        "observed_at": {
+          "format": "date-time",
+          "title": "Observed At",
+          "type": "string"
+        },
+        "valid_until": {
+          "format": "date-time",
+          "title": "Valid Until",
+          "type": "string"
+        },
+        "incident_id": {
+          "minLength": 1,
+          "title": "Incident Id",
+          "type": "string"
+        },
+        "facility_id": {
+          "minLength": 1,
+          "title": "Facility Id",
+          "type": "string"
+        },
+        "plan_id": {
+          "minLength": 1,
+          "title": "Plan Id",
+          "type": "string"
+        },
+        "plan_version": {
+          "exclusiveMinimum": 0,
+          "title": "Plan Version",
+          "type": "integer"
+        },
+        "response_id": {
+          "minLength": 1,
+          "title": "Response Id",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "confirmed",
+            "partial",
+            "rejected",
+            "uncertain"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "confirmed_needs": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Confirmed Needs",
+          "type": "array"
+        },
+        "confirmed_patient_count": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Confirmed Patient Count"
+        },
+        "response_text": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Response Text"
+        }
+      },
+      "required": [
+        "source_ref",
+        "observed_at",
+        "valid_until",
+        "incident_id",
+        "facility_id",
+        "plan_id",
+        "plan_version",
+        "response_id",
+        "status",
+        "confirmed_needs"
+      ],
+      "title": "Reception",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "context": {
+      "$ref": "#/$defs/Context"
+    },
+    "plan_id": {
+      "minLength": 1,
+      "title": "Plan Id",
+      "type": "string"
+    },
+    "plan_version": {
+      "exclusiveMinimum": 0,
+      "title": "Plan Version",
+      "type": "integer"
+    },
+    "state": {
+      "enum": [
+        "hold",
+        "awaiting_approval",
+        "approved",
+        "dispatch_requested",
+        "dispatched",
+        "handed_over",
+        "invalidated"
+      ],
+      "title": "State",
+      "type": "string"
+    },
+    "reception": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Reception"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "approval": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Approval"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "dispatch": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/DispatchResult"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "handover": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Handover"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "reason_code": {
+      "anyOf": [
+        {
+          "enum": [
+            "INVALID_INPUT",
+            "NO_ROUTE",
+            "STALE_DATA",
+            "SERVICE_UNAVAILABLE",
+            "CONFLICT",
+            "APPROVAL_REQUIRED",
+            "REJECTED",
+            "TIMEOUT",
+            "INSUFFICIENT_CAPACITY"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Reason Code"
+    }
+  },
+  "required": [
+    "context",
+    "plan_id",
+    "plan_version",
+    "state"
+  ],
+  "title": "PreparationResult",
+  "type": "object"
+}

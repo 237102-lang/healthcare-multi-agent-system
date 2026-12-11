@@ -1,0 +1,31 @@
+{
+  "context": {
+    "internal_schema_version": "1.0",
+    "incident_id": "INC-20261205-0001",
+    "correlation_id": "b9f9dfbc-d9b0-4539-8549-991651f6800b",
+    "scenario_id": "SCN-medical-01",
+    "test_clock": "2026-12-05T10:42:00+02:00",
+    "simulated": true
+  },
+  "routes": [
+    {
+      "facility_id": "FAC-DEMO-01",
+      "route_id": "ROUTE-LOCAL-01",
+      "geometry": [
+        {
+          "lat": 31.529,
+          "lon": 35.098
+        },
+        {
+          "lat": 31.53,
+          "lon": 35.1
+        }
+      ],
+      "eta_s": 300,
+      "road_state_version": 1,
+      "valid_until": "2026-12-05T10:52:00+02:00",
+      "source_ref": "f35c8709-aa9d-4014-87ef-feb300a901c7"
+    }
+  ],
+  "failures": []
+}

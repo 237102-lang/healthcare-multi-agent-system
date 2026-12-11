@@ -1,0 +1,194 @@
+{
+  "$defs": {
+    "Context": {
+      "additionalProperties": false,
+      "properties": {
+        "internal_schema_version": {
+          "const": "1.0",
+          "default": "1.0",
+          "title": "Internal Schema Version",
+          "type": "string"
+        },
+        "incident_id": {
+          "minLength": 1,
+          "title": "Incident Id",
+          "type": "string"
+        },
+        "correlation_id": {
+          "format": "uuid4",
+          "title": "Correlation Id",
+          "type": "string"
+        },
+        "scenario_id": {
+          "minLength": 1,
+          "title": "Scenario Id",
+          "type": "string"
+        },
+        "test_clock": {
+          "format": "date-time",
+          "title": "Test Clock",
+          "type": "string"
+        },
+        "simulated": {
+          "const": true,
+          "default": true,
+          "title": "Simulated",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "incident_id",
+        "correlation_id",
+        "scenario_id",
+        "test_clock"
+      ],
+      "title": "Context",
+      "type": "object"
+    },
+    "Point": {
+      "additionalProperties": false,
+      "properties": {
+        "lat": {
+          "maximum": 90,
+          "minimum": -90,
+          "title": "Lat",
+          "type": "number"
+        },
+        "lon": {
+          "maximum": 180,
+          "minimum": -180,
+          "title": "Lon",
+          "type": "number"
+        }
+      },
+      "required": [
+        "lat",
+        "lon"
+      ],
+      "title": "Point",
+      "type": "object"
+    },
+    "Route": {
+      "additionalProperties": false,
+      "properties": {
+        "facility_id": {
+          "minLength": 1,
+          "title": "Facility Id",
+          "type": "string"
+        },
+        "route_id": {
+          "minLength": 1,
+          "title": "Route Id",
+          "type": "string"
+        },
+        "geometry": {
+          "items": {
+            "$ref": "#/$defs/Point"
+          },
+          "minItems": 2,
+          "title": "Geometry",
+          "type": "array"
+        },
+        "eta_s": {
+          "minimum": 0,
+          "title": "Eta S",
+          "type": "integer"
+        },
+        "road_state_version": {
+          "minimum": 0,
+          "title": "Road State Version",
+          "type": "integer"
+        },
+        "valid_until": {
+          "format": "date-time",
+          "title": "Valid Until",
+          "type": "string"
+        },
+        "source_ref": {
+          "minLength": 1,
+          "title": "Source Ref",
+          "type": "string"
+        }
+      },
+      "required": [
+        "facility_id",
+        "route_id",
+        "geometry",
+        "eta_s",
+        "road_state_version",
+        "valid_until",
+        "source_ref"
+      ],
+      "title": "Route",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "context": {
+      "$ref": "#/$defs/Context"
+    },
+    "plan_id": {
+      "minLength": 1,
+      "title": "Plan Id",
+      "type": "string"
+    },
+    "plan_version": {
+      "exclusiveMinimum": 0,
+      "title": "Plan Version",
+      "type": "integer"
+    },
+    "facility_id": {
+      "minLength": 1,
+      "title": "Facility Id",
+      "type": "string"
+    },
+    "patient_count": {
+      "exclusiveMinimum": 0,
+      "title": "Patient Count",
+      "type": "integer"
+    },
+    "care_needs": {
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Care Needs",
+      "type": "array"
+    },
+    "snapshot_version": {
+      "exclusiveMinimum": 0,
+      "title": "Snapshot Version",
+      "type": "integer"
+    },
+    "resource_demand": {
+      "additionalProperties": {
+        "exclusiveMinimum": 0,
+        "type": "integer"
+      },
+      "minProperties": 1,
+      "propertyNames": {
+        "minLength": 1
+      },
+      "title": "Resource Demand",
+      "type": "object"
+    },
+    "route": {
+      "$ref": "#/$defs/Route"
+    }
+  },
+  "required": [
+    "context",
+    "plan_id",
+    "plan_version",
+    "facility_id",
+    "patient_count",
+    "care_needs",
+    "snapshot_version",
+    "resource_demand",
+    "route"
+  ],
+  "title": "TransportRequest",
+  "type": "object"
+}

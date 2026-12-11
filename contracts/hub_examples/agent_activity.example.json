@@ -1,0 +1,40 @@
+[
+  {
+    "schema_version": "3.0",
+    "correlation_id": "b9f9dfbc-d9b0-4539-8549-991651f6800b",
+    "timestamp": "2026-12-05T10:42:00+02:00",
+    "simulated": true,
+    "scenario_id": "SCN-medical-01",
+    "incident_id": "INC-20261205-0001",
+    "message_id": "22bcdff0-e9e6-4d75-9625-a8b84fc40450",
+    "message_type": "agent_activity",
+    "source_module": "healthcare",
+    "source_agent_id": "healthcare.intake-assessment",
+    "target_module": "platform",
+    "status": "sending",
+    "payload": {
+      "action": "local_handoff",
+      "summary": "Illustrative internal handoff; emit only during real prototype execution",
+      "counterpart_agent_id": "healthcare.hospital-recommendation"
+    }
+  },
+  {
+    "schema_version": "3.0",
+    "correlation_id": "b9f9dfbc-d9b0-4539-8549-991651f6800b",
+    "timestamp": "2026-12-05T10:42:00+02:00",
+    "simulated": true,
+    "scenario_id": "SCN-medical-01",
+    "incident_id": "INC-20261205-0001",
+    "message_id": "cd1dcf37-1c9e-4242-ab82-3d666630795a",
+    "message_type": "agent_activity",
+    "source_module": "healthcare",
+    "source_agent_id": "healthcare.hospital-recommendation",
+    "target_module": "platform",
+    "status": "processing",
+    "payload": {
+      "action": "local_receive",
+      "summary": "Illustrative internal handoff; emit only during real prototype execution",
+      "counterpart_agent_id": "healthcare.intake-assessment"
+    }
+  }
+]

@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "emergency.resource.dispatch",
+  "type": "object",
+  "properties": {
+    "reservation_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "plan_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "plan_version": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "approval_ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "route_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "road_state_version": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "task_type": {
+      "const": "emergency.resource.dispatch"
+    }
+  },
+  "required": [
+    "reservation_id",
+    "plan_id",
+    "plan_version",
+    "approval_ref",
+    "route_id",
+    "road_state_version",
+    "task_type"
+  ],
+  "additionalProperties": false
+}

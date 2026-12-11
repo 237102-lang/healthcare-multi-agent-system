@@ -1,0 +1,136 @@
+"""Task 1 Hub foundation. Synthetic only; no automatic sends or dispatch."""
+import json
+from pathlib import Path
+from datetime import datetime
+from uuid import UUID
+import httpx
+from jsonschema import Draft202012Validator, FormatChecker
+from fastapi import APIRouter, HTTPException
+
+ROOT = Path(__file__).resolve().parents[1]
+CATALOG = {x['key']: x for x in json.loads((ROOT / 'contracts/hub_catalog_v3.json').read_text(encoding='utf-8'))}
+REASONS = {'INVALID_INPUT','NO_ROUTE','STALE_DATA','SERVICE_UNAVAILABLE','CONFLICT','APPROVAL_REQUIRED','REJECTED','TIMEOUT','INSUFFICIENT_CAPACITY'}
+router = APIRouter(prefix='/hub', tags=['Hub foundation'])
+
+
+def require(condition, message):
+    if not condition:
+        raise ValueError(message)
+
+
+def uuid4(value):
+    try:
+        return isinstance(value, str) and UUID(value).version == 4
+    except (ValueError, TypeError, AttributeError):
+        return False
+
+
+def aware(value):
+    try:
+        return isinstance(value, str) and datetime.fromisoformat(value.replace('Z','+00:00')).utcoffset() is not None
+    except (ValueError, TypeError):
+        return False
+
+
+def validate_message(m):
+    """Check sector-pair event/task envelopes and catalog payloads, not runtime freshness."""
+    required = {'schema_version','message_id','correlation_id','message_type','source_module','source_agent_id','target_module','relationship_id','timestamp','simulated','scenario_id','payload'}
+    allowed = required | {'event_type','task_id','status','incident_id','location','priority'}
+    require(isinstance(m, dict) and required <= m.keys() <= allowed, 'Missing or unknown envelope fields')
+    require(m['schema_version']=='3.0' and m['simulated'] is True, 'Only simulated protocol v3.0')
+    require(uuid4(m['message_id']) and uuid4(m['correlation_id']), 'Invalid message/correlation UUID4')
+    require(aware(m['timestamp']), 'Timestamp must include timezone')
+    require(isinstance(m['scenario_id'],str) and m['scenario_id'].startswith('SCN-'), 'Invalid demo scenario')
+    require(isinstance(m['payload'],dict), 'Payload must be an object')
+    kind=m['message_type']; p=m['payload']
+    require(kind in ('event','task_request','task_ack','task_status'), 'Unsupported message type in this starter')
+    key=m.get('event_type') if kind=='event' else p.get('task_type')
+    require(isinstance(key,str) and key in CATALOG, 'Unknown contract')
+    c=CATALOG[key]
+    require(m['relationship_id']==c['rid'], 'Wrong relationship')
+    require(c['kind']==('event' if kind=='event' else 'task'), 'Wrong contract kind')
+    a,b=c['source_agent_id'],c['target_agent_id']
+    if kind in ('task_ack','task_status'): a,b=b,a
+    require(m['source_agent_id']==a and m['source_module']==a.split('.')[0] and m['target_module']==b.split('.')[0], 'Wrong source or target')
+    if 'priority' in m: require(m['priority'] in ('P1','P2','P3','P4'), 'Invalid priority')
+    if 'location' in m:
+        loc=m['location']; require(isinstance(loc,dict) and set(loc)=={'lat','lon'} and all(type(loc[x]) in (int,float) for x in loc) and -90<=loc['lat']<=90 and -180<=loc['lon']<=180,'Invalid location')
+    if key=='emergency.incident.verified': require('incident_id' in m and 'location' in m,'Incident/location required')
+    if kind=='event':
+        require('task_id' not in m and 'status' not in m,'Event cannot contain task fields'); suffix='event'
+    else:
+        require('event_type' not in m and uuid4(m.get('task_id')),'Task ID required; omit event_type')
+        if kind=='task_request':
+            require('status' not in m,'Request cannot contain status'); suffix='request'
+        else:
+            status=m.get('status'); require(status in (('accepted','rejected') if kind=='task_ack' else ('in_progress','waiting','completed','failed','cancelled')), 'Invalid task status')
+            suffix='completed' if status=='completed' else None
+            if status in ('rejected','failed','cancelled'): require(isinstance(p.get('reason_code'),str) and p['reason_code'] in REASONS,'Failure reason required')
+    if suffix:
+        schema=json.loads((ROOT/'contracts/hub_payloads'/f'{key}.{suffix}.schema.json').read_text(encoding='utf-8'))
+        errors=list(Draft202012Validator(schema,format_checker=FormatChecker()).iter_errors(p))
+        require(not errors,'Payload validation failed: '+(errors[0].message if errors else ''))
+    return key
+
+
+class ReplayLedger:
+    """In-memory replay only. Not a durable delivery queue."""
+    def __init__(self): self.messages={}; self.tasks={}
+    def accept(self,m):
+        key=validate_message(m); mid=m['message_id']; kind=m['message_type']
+        serialized=json.dumps(m,sort_keys=True,separators=(',',':'))
+        if mid in self.messages:
+            require(self.messages[mid]==serialized,'Conflicting message ID'); return 'duplicate'
+        if kind!='event':
+            tid=m['task_id']; identity=(key,m['correlation_id'],m.get('incident_id'),m['relationship_id'])
+            if kind=='task_request':
+                require(tid not in self.tasks,'Task ID already used'); self.tasks[tid]=(identity,'requested')
+            else:
+                require(tid in self.tasks,'Response without request'); prev,state=self.tasks[tid]; require(prev==identity,'Task identity mismatch')
+                if kind=='task_ack': require(state=='requested','Unexpected ACK')
+                else: require(state in ('accepted','in_progress','waiting'),'Task status without accepted ACK or after terminal state')
+                self.tasks[tid]=(identity,m['status'])
+        self.messages[mid]=serialized
+        return 'accepted'
+
+
+class HubClient:
+    """Explicit transport methods. Caller owns durable dedup, retries and cursor commits."""
+    def __init__(self,base_url,api_key,enabled_relationships,transport=None):
+        u=httpx.URL(base_url)
+        require(u.scheme=='https' or (u.scheme=='http' and u.host in ('localhost','127.0.0.1','::1')), 'HTTPS required except local tests')
+        require(bool(api_key),'Hub API key required')
+        self.enabled=set(enabled_relationships)
+        self.http=httpx.Client(base_url=base_url.rstrip('/')+'/',headers={'X-API-Key':api_key},timeout=10,transport=transport)
+    def close(self): self.http.close()
+    def register(self,agent_id,display_name,role):
+        require(agent_id in {a for c in CATALOG.values() for a in (c['source_agent_id'],c['target_agent_id']) if a.startswith('healthcare.')} | {'healthcare.hospital-recommendation'},'Unknown Healthcare agent')
+        r=self.http.post('v1/agents',json={'agent_id':agent_id,'module_id':'healthcare','display_name':display_name,'role':role}); r.raise_for_status(); require(r.status_code==200,'Unexpected registration status'); return r.json()
+    def send(self,message):
+        validate_message(message); require(message['source_module']=='healthcare','Cannot send as another sector'); require(message['relationship_id'] in self.enabled,'Relationship not enabled')
+        r=self.http.post('v1/events',json=message); r.raise_for_status(); require(r.status_code==202,'Expected HTTP 202'); result=r.json(); require(result.get('message_id')==message['message_id'] and result.get('accepted') is True,'Unexpected acceptance response'); return result
+    def poll(self,cursor='0'):
+        r=self.http.get('v1/events',params={'since':cursor}); r.raise_for_status(); require(r.status_code==200,'Unexpected poll status'); result=r.json(); require(isinstance(result.get('items'),list) and isinstance(result.get('next_cursor'),str),'Invalid poll response')
+        for m in result['items']:
+            validate_message(m); require(m['target_module']=='healthcare' and m['relationship_id'] in self.enabled,'Unexpected recipient or relationship')
+        return result # caller persists next_cursor only after durable processing
+
+
+@router.get('/status')
+def status():
+    return {'mode':'mock','simulated':True,'hub_connected':False,'contracts':len(CATALOG),'automatic_sending':False}
+
+
+@router.post('/validate')
+def validate(message:dict):
+    try: return {'valid':True,'contract':validate_message(message),'simulated':True,'sent':False}
+    except ValueError as e: raise HTTPException(400,detail=str(e)) from e
+
+
+@router.post('/replay')
+def replay():
+    ledger=ReplayLedger(); trace=json.loads((ROOT/'mock_integrations/phase1_expected_trace.json').read_text(encoding='utf-8'))
+    try:
+        for m in trace: ledger.accept(m)
+    except ValueError as e: raise HTTPException(422,detail=str(e)) from e
+    return {'mode':'fixture_replay','simulated':True,'sent_to_hub':False,'messages':len(ledger.messages),'tasks':[{ 'task_id':k,'contract':v[0][0],'fixture_status':v[1]} for k,v in ledger.tasks.items()]}

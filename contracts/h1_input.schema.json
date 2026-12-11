@@ -1,0 +1,152 @@
+{
+  "$defs": {
+    "Context": {
+      "additionalProperties": false,
+      "properties": {
+        "internal_schema_version": {
+          "const": "1.0",
+          "default": "1.0",
+          "title": "Internal Schema Version",
+          "type": "string"
+        },
+        "incident_id": {
+          "minLength": 1,
+          "title": "Incident Id",
+          "type": "string"
+        },
+        "correlation_id": {
+          "format": "uuid4",
+          "title": "Correlation Id",
+          "type": "string"
+        },
+        "scenario_id": {
+          "minLength": 1,
+          "title": "Scenario Id",
+          "type": "string"
+        },
+        "test_clock": {
+          "format": "date-time",
+          "title": "Test Clock",
+          "type": "string"
+        },
+        "simulated": {
+          "const": true,
+          "default": true,
+          "title": "Simulated",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "incident_id",
+        "correlation_id",
+        "scenario_id",
+        "test_clock"
+      ],
+      "title": "Context",
+      "type": "object"
+    },
+    "Point": {
+      "additionalProperties": false,
+      "properties": {
+        "lat": {
+          "maximum": 90,
+          "minimum": -90,
+          "title": "Lat",
+          "type": "number"
+        },
+        "lon": {
+          "maximum": 180,
+          "minimum": -180,
+          "title": "Lon",
+          "type": "number"
+        }
+      },
+      "required": [
+        "lat",
+        "lon"
+      ],
+      "title": "Point",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "context": {
+      "$ref": "#/$defs/Context"
+    },
+    "location": {
+      "$ref": "#/$defs/Point"
+    },
+    "category": {
+      "minLength": 1,
+      "title": "Category",
+      "type": "string"
+    },
+    "observed_at": {
+      "format": "date-time",
+      "title": "Observed At",
+      "type": "string"
+    },
+    "source_kind": {
+      "minLength": 1,
+      "title": "Source Kind",
+      "type": "string"
+    },
+    "reliability": {
+      "maximum": 1,
+      "minimum": 0,
+      "title": "Reliability",
+      "type": "number"
+    },
+    "patient_count": {
+      "minimum": 0,
+      "title": "Patient Count",
+      "type": "integer"
+    },
+    "critical_count": {
+      "minimum": 0,
+      "title": "Critical Count",
+      "type": "integer"
+    },
+    "care_needs": {
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "title": "Care Needs",
+      "type": "array"
+    },
+    "source_ref": {
+      "minLength": 1,
+      "title": "Source Ref",
+      "type": "string"
+    },
+    "report_text": {
+      "anyOf": [
+        {
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Report Text"
+    }
+  },
+  "required": [
+    "context",
+    "location",
+    "category",
+    "observed_at",
+    "source_kind",
+    "reliability",
+    "patient_count",
+    "critical_count",
+    "care_needs",
+    "source_ref"
+  ],
+  "title": "Incident",
+  "type": "object"
+}

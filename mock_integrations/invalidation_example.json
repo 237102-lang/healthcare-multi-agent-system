@@ -1,0 +1,23 @@
+[
+  {
+    "schema_version": "3.0",
+    "message_id": "5bdb1834-076a-4ae8-8a80-b197f97d7124",
+    "message_type": "event",
+    "source_module": "healthcare",
+    "source_agent_id": "healthcare.preparation-handover",
+    "target_module": "emergency",
+    "correlation_id": "b9f9dfbc-d9b0-4539-8549-991651f6800b",
+    "timestamp": "2026-12-05T10:42:00+02:00",
+    "simulated": true,
+    "scenario_id": "SCN-medical-01",
+    "payload": {
+      "plan_id": "PLAN-LOCAL-01",
+      "plan_version": 1,
+      "reservation_id": "RES-LOCAL-01",
+      "reason_code": "STALE_DATA"
+    },
+    "relationship_id": "R11",
+    "incident_id": "INC-20261205-0001",
+    "event_type": "healthcare.transport.invalidated"
+  }
+]

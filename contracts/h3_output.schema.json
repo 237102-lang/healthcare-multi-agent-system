@@ -1,0 +1,217 @@
+{
+  "$defs": {
+    "Allocation": {
+      "additionalProperties": false,
+      "properties": {
+        "facility_id": {
+          "minLength": 1,
+          "title": "Facility Id",
+          "type": "string"
+        },
+        "group_ids": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Group Ids",
+          "type": "array"
+        },
+        "assigned_patients": {
+          "exclusiveMinimum": 0,
+          "title": "Assigned Patients",
+          "type": "integer"
+        },
+        "resource_demand": {
+          "additionalProperties": {
+            "exclusiveMinimum": 0,
+            "type": "integer"
+          },
+          "propertyNames": {
+            "minLength": 1
+          },
+          "title": "Resource Demand",
+          "type": "object"
+        }
+      },
+      "required": [
+        "facility_id",
+        "assigned_patients"
+      ],
+      "title": "Allocation",
+      "type": "object"
+    },
+    "Context": {
+      "additionalProperties": false,
+      "properties": {
+        "internal_schema_version": {
+          "const": "1.0",
+          "default": "1.0",
+          "title": "Internal Schema Version",
+          "type": "string"
+        },
+        "incident_id": {
+          "minLength": 1,
+          "title": "Incident Id",
+          "type": "string"
+        },
+        "correlation_id": {
+          "format": "uuid4",
+          "title": "Correlation Id",
+          "type": "string"
+        },
+        "scenario_id": {
+          "minLength": 1,
+          "title": "Scenario Id",
+          "type": "string"
+        },
+        "test_clock": {
+          "format": "date-time",
+          "title": "Test Clock",
+          "type": "string"
+        },
+        "simulated": {
+          "const": true,
+          "default": true,
+          "title": "Simulated",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "incident_id",
+        "correlation_id",
+        "scenario_id",
+        "test_clock"
+      ],
+      "title": "Context",
+      "type": "object"
+    },
+    "Exclusion": {
+      "additionalProperties": false,
+      "properties": {
+        "facility_id": {
+          "minLength": 1,
+          "title": "Facility Id",
+          "type": "string"
+        },
+        "reason": {
+          "minLength": 1,
+          "title": "Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "facility_id",
+        "reason"
+      ],
+      "title": "Exclusion",
+      "type": "object"
+    },
+    "RankedHospital": {
+      "additionalProperties": false,
+      "properties": {
+        "facility_id": {
+          "minLength": 1,
+          "title": "Facility Id",
+          "type": "string"
+        },
+        "route_id": {
+          "minLength": 1,
+          "title": "Route Id",
+          "type": "string"
+        },
+        "snapshot_version": {
+          "exclusiveMinimum": 0,
+          "title": "Snapshot Version",
+          "type": "integer"
+        },
+        "score": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Score",
+          "type": "number"
+        },
+        "rank": {
+          "exclusiveMinimum": 0,
+          "title": "Rank",
+          "type": "integer"
+        },
+        "reason": {
+          "minLength": 1,
+          "title": "Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "facility_id",
+        "route_id",
+        "snapshot_version",
+        "score",
+        "rank",
+        "reason"
+      ],
+      "title": "RankedHospital",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "context": {
+      "$ref": "#/$defs/Context"
+    },
+    "decision_state": {
+      "enum": [
+        "proposed",
+        "hold"
+      ],
+      "title": "Decision State",
+      "type": "string"
+    },
+    "patient_count": {
+      "minimum": 0,
+      "title": "Patient Count",
+      "type": "integer"
+    },
+    "ranked_hospitals": {
+      "items": {
+        "$ref": "#/$defs/RankedHospital"
+      },
+      "title": "Ranked Hospitals",
+      "type": "array"
+    },
+    "allocations": {
+      "items": {
+        "$ref": "#/$defs/Allocation"
+      },
+      "title": "Allocations",
+      "type": "array"
+    },
+    "unassigned_patients": {
+      "minimum": 0,
+      "title": "Unassigned Patients",
+      "type": "integer"
+    },
+    "exclusions": {
+      "items": {
+        "$ref": "#/$defs/Exclusion"
+      },
+      "title": "Exclusions",
+      "type": "array"
+    },
+    "reason": {
+      "minLength": 1,
+      "title": "Reason",
+      "type": "string"
+    }
+  },
+  "required": [
+    "context",
+    "decision_state",
+    "patient_count",
+    "ranked_hospitals",
+    "allocations",
+    "unassigned_patients",
+    "reason"
+  ],
+  "title": "Recommendation",
+  "type": "object"
+}

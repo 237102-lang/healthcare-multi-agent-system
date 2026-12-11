@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "healthcare.transport.plan",
+  "type": "object",
+  "properties": {
+    "plan_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "plan_version": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "facility_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "route_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "eta_s": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "road_state_version": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "reception_status": {
+      "type": "string",
+      "minLength": 1,
+      "enum": [
+        "confirmed"
+      ]
+    },
+    "reservation_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "approval_ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "valid_until": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "required": [
+    "plan_id",
+    "plan_version",
+    "facility_id",
+    "route_id",
+    "eta_s",
+    "road_state_version",
+    "reception_status",
+    "reservation_id",
+    "approval_ref",
+    "valid_until"
+  ],
+  "additionalProperties": false
+}

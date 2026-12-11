@@ -1,0 +1,27 @@
+{
+  "context": {
+    "internal_schema_version": "1.0",
+    "incident_id": "INC-20261205-0001",
+    "correlation_id": "b9f9dfbc-d9b0-4539-8549-991651f6800b",
+    "scenario_id": "SCN-medical-01",
+    "test_clock": "2026-12-05T10:42:00+02:00",
+    "simulated": true
+  },
+  "location": {
+    "lat": 31.529,
+    "lon": 35.098
+  },
+  "category": "road_accident",
+  "observed_at": "2026-12-05T10:42:00+02:00",
+  "source_kind": "synthetic_professional_assessment",
+  "reliability": 1.0,
+  "patient_count": 2,
+  "critical_count": 1,
+  "care_needs": [
+    "emergency_department",
+    "icu_bed",
+    "emergency_surgery"
+  ],
+  "source_ref": "LOCAL-ASSESSMENT-01",
+  "report_text": "Synthetic assessment: 2 patients, 1 critical; emergency department, ICU bed and emergency surgery explicitly required."
+}

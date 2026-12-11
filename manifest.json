@@ -1,0 +1,21 @@
+{
+  "version": "0.1",
+  "contract_baseline": "3.0 proposed",
+  "seed": 42,
+  "test_clock": "2026-12-05T10:42:00+02:00",
+  "simulated": true,
+  "counts": {
+    "hospitals": 10,
+    "hospital_resources": 60,
+    "hospital_status": 10,
+    "hospital_history": 21600,
+    "hospital_responses": 200,
+    "medical_waste": 100,
+    "emergency_incidents": 200
+  },
+  "notes": [
+    "Local IDs and coordinates require GIS mapping before joint tests.",
+    "Examples overlap across files; replay one scenario at a time.",
+    "No direct Water-to-Healthcare messages."
+  ]
+}

@@ -1,0 +1,237 @@
+{
+  "$defs": {
+    "Point": {
+      "additionalProperties": false,
+      "properties": {
+        "lat": {
+          "maximum": 90,
+          "minimum": -90,
+          "title": "Lat",
+          "type": "number"
+        },
+        "lon": {
+          "maximum": 180,
+          "minimum": -180,
+          "title": "Lon",
+          "type": "number"
+        }
+      },
+      "required": [
+        "lat",
+        "lon"
+      ],
+      "title": "Point",
+      "type": "object"
+    },
+    "Power": {
+      "additionalProperties": false,
+      "properties": {
+        "source_ref": {
+          "minLength": 1,
+          "title": "Source Ref",
+          "type": "string"
+        },
+        "observed_at": {
+          "format": "date-time",
+          "title": "Observed At",
+          "type": "string"
+        },
+        "valid_until": {
+          "format": "date-time",
+          "title": "Valid Until",
+          "type": "string"
+        },
+        "supply_state": {
+          "enum": [
+            "available",
+            "limited",
+            "unavailable",
+            "unknown"
+          ],
+          "title": "Supply State",
+          "type": "string"
+        },
+        "backup_state": {
+          "enum": [
+            "available",
+            "unavailable",
+            "unknown"
+          ],
+          "title": "Backup State",
+          "type": "string"
+        },
+        "available_kw": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Available Kw"
+        }
+      },
+      "required": [
+        "source_ref",
+        "observed_at",
+        "valid_until",
+        "supply_state",
+        "backup_state",
+        "available_kw"
+      ],
+      "title": "Power",
+      "type": "object"
+    },
+    "Resource": {
+      "additionalProperties": false,
+      "properties": {
+        "source_ref": {
+          "minLength": 1,
+          "title": "Source Ref",
+          "type": "string"
+        },
+        "observed_at": {
+          "format": "date-time",
+          "title": "Observed At",
+          "type": "string"
+        },
+        "valid_until": {
+          "format": "date-time",
+          "title": "Valid Until",
+          "type": "string"
+        },
+        "resource_type": {
+          "minLength": 1,
+          "title": "Resource Type",
+          "type": "string"
+        },
+        "total": {
+          "minimum": 0,
+          "title": "Total",
+          "type": "integer"
+        },
+        "available": {
+          "minimum": 0,
+          "title": "Available",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "source_ref",
+        "observed_at",
+        "valid_until",
+        "resource_type",
+        "total",
+        "available"
+      ],
+      "title": "Resource",
+      "type": "object"
+    },
+    "Service": {
+      "additionalProperties": false,
+      "properties": {
+        "source_ref": {
+          "minLength": 1,
+          "title": "Source Ref",
+          "type": "string"
+        },
+        "observed_at": {
+          "format": "date-time",
+          "title": "Observed At",
+          "type": "string"
+        },
+        "valid_until": {
+          "format": "date-time",
+          "title": "Valid Until",
+          "type": "string"
+        },
+        "care_need": {
+          "minLength": 1,
+          "title": "Care Need",
+          "type": "string"
+        },
+        "readiness": {
+          "enum": [
+            "ready",
+            "unavailable",
+            "uncertain"
+          ],
+          "title": "Readiness",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source_ref",
+        "observed_at",
+        "valid_until",
+        "care_need",
+        "readiness"
+      ],
+      "title": "Service",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "facility_id": {
+      "minLength": 1,
+      "title": "Facility Id",
+      "type": "string"
+    },
+    "location": {
+      "$ref": "#/$defs/Point"
+    },
+    "facility_group": {
+      "minLength": 1,
+      "title": "Facility Group",
+      "type": "string"
+    },
+    "critical_kw": {
+      "minimum": 0,
+      "title": "Critical Kw",
+      "type": "number"
+    },
+    "resources": {
+      "items": {
+        "$ref": "#/$defs/Resource"
+      },
+      "title": "Resources",
+      "type": "array"
+    },
+    "services": {
+      "items": {
+        "$ref": "#/$defs/Service"
+      },
+      "title": "Services",
+      "type": "array"
+    },
+    "power": {
+      "$ref": "#/$defs/Power"
+    },
+    "test_clock": {
+      "format": "date-time",
+      "title": "Test Clock",
+      "type": "string"
+    },
+    "simulated": {
+      "const": true,
+      "default": true,
+      "title": "Simulated",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "facility_id",
+    "location",
+    "facility_group",
+    "critical_kw",
+    "resources",
+    "services",
+    "power",
+    "test_clock"
+  ],
+  "title": "HospitalInput",
+  "type": "object"
+}

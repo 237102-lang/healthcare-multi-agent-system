@@ -1,0 +1,181 @@
+{
+  "plan": {
+    "context": {
+      "internal_schema_version": "1.0",
+      "incident_id": "INC-20261205-0001",
+      "correlation_id": "b9f9dfbc-d9b0-4539-8549-991651f6800b",
+      "scenario_id": "SCN-medical-01",
+      "test_clock": "2026-12-05T10:42:00+02:00",
+      "simulated": true
+    },
+    "plan_id": "PLAN-LOCAL-01",
+    "plan_version": 1,
+    "facility_id": "FAC-DEMO-01",
+    "patient_count": 2,
+    "care_needs": [
+      "emergency_department",
+      "icu_bed",
+      "emergency_surgery"
+    ],
+    "snapshot_version": 1,
+    "resource_demand": {
+      "general_bed": 2,
+      "icu_bed": 1,
+      "operating_room": 1
+    },
+    "route": {
+      "facility_id": "FAC-DEMO-01",
+      "route_id": "ROUTE-LOCAL-01",
+      "geometry": [
+        {
+          "lat": 31.529,
+          "lon": 35.098
+        },
+        {
+          "lat": 31.53,
+          "lon": 35.1
+        }
+      ],
+      "eta_s": 300,
+      "road_state_version": 1,
+      "valid_until": "2026-12-05T10:52:00+02:00",
+      "source_ref": "f35c8709-aa9d-4014-87ef-feb300a901c7"
+    },
+    "reservation": {
+      "reservation_id": "RES-LOCAL-01",
+      "resource_id": "AMB-LOCAL-01",
+      "expires_at": "2026-12-05T10:52:00+02:00",
+      "source_ref": "14fe1200-93f2-4a4d-a14b-230e9f918e64",
+      "capacity_patients": 2,
+      "capacity_source_ref": "LOCAL-AMB-CAPACITY-DEMO-01"
+    },
+    "valid_until": "2026-12-05T10:52:00+02:00"
+  },
+  "reception": {
+    "source_ref": "LOCAL-RECEPTION-0001",
+    "observed_at": "2026-12-05T10:42:00+02:00",
+    "valid_until": "2026-12-05T10:52:00+02:00",
+    "incident_id": "INC-20261205-0001",
+    "facility_id": "FAC-DEMO-01",
+    "plan_id": "PLAN-LOCAL-01",
+    "plan_version": 1,
+    "response_id": "RESP-0001",
+    "status": "confirmed",
+    "confirmed_needs": [
+      "emergency_department",
+      "icu_bed",
+      "emergency_surgery"
+    ],
+    "confirmed_patient_count": 2,
+    "response_text": "Synthetic hospital confirms the requested services."
+  },
+  "approval": {
+    "plan_id": "PLAN-LOCAL-01",
+    "plan_version": 1,
+    "incident_id": "INC-20261205-0001",
+    "facility_id": "FAC-DEMO-01",
+    "response_id": "RESP-0001",
+    "approval_ref": "APR-LOCAL-HUMAN-01",
+    "approved": true,
+    "approved_at": "2026-12-05T10:42:00+02:00",
+    "valid_until": "2026-12-05T10:52:00+02:00"
+  },
+  "current_snapshot": {
+    "facility_id": "FAC-DEMO-01",
+    "location": {
+      "lat": 31.53,
+      "lon": 35.1
+    },
+    "facility_group": "HOSPITALS-DEMO",
+    "critical_kw": 30.0,
+    "resources": [
+      {
+        "source_ref": "LOCAL-HOSP-01",
+        "observed_at": "2026-12-05T10:42:00+02:00",
+        "valid_until": "2026-12-05T10:52:00+02:00",
+        "resource_type": "general_bed",
+        "total": 60,
+        "available": 23
+      },
+      {
+        "source_ref": "LOCAL-HOSP-01",
+        "observed_at": "2026-12-05T10:42:00+02:00",
+        "valid_until": "2026-12-05T10:52:00+02:00",
+        "resource_type": "icu_bed",
+        "total": 6,
+        "available": 2
+      },
+      {
+        "source_ref": "LOCAL-HOSP-01",
+        "observed_at": "2026-12-05T10:42:00+02:00",
+        "valid_until": "2026-12-05T10:52:00+02:00",
+        "resource_type": "operating_room",
+        "total": 3,
+        "available": 2
+      },
+      {
+        "source_ref": "LOCAL-HOSP-01",
+        "observed_at": "2026-12-05T10:42:00+02:00",
+        "valid_until": "2026-12-05T10:52:00+02:00",
+        "resource_type": "ventilator",
+        "total": 5,
+        "available": 1
+      },
+      {
+        "source_ref": "LOCAL-HOSP-01",
+        "observed_at": "2026-12-05T10:42:00+02:00",
+        "valid_until": "2026-12-05T10:52:00+02:00",
+        "resource_type": "ct_scanner",
+        "total": 2,
+        "available": 1
+      },
+      {
+        "source_ref": "LOCAL-HOSP-01",
+        "observed_at": "2026-12-05T10:42:00+02:00",
+        "valid_until": "2026-12-05T10:52:00+02:00",
+        "resource_type": "dialysis_station",
+        "total": 4,
+        "available": 2
+      }
+    ],
+    "services": [
+      {
+        "source_ref": "LOCAL-SERVICE-DEMO-01",
+        "observed_at": "2026-12-05T10:42:00+02:00",
+        "valid_until": "2026-12-05T10:52:00+02:00",
+        "care_need": "emergency_department",
+        "readiness": "ready"
+      },
+      {
+        "source_ref": "LOCAL-SERVICE-DEMO-01",
+        "observed_at": "2026-12-05T10:42:00+02:00",
+        "valid_until": "2026-12-05T10:52:00+02:00",
+        "care_need": "icu_bed",
+        "readiness": "ready"
+      },
+      {
+        "source_ref": "LOCAL-SERVICE-DEMO-01",
+        "observed_at": "2026-12-05T10:42:00+02:00",
+        "valid_until": "2026-12-05T10:52:00+02:00",
+        "care_need": "emergency_surgery",
+        "readiness": "ready"
+      }
+    ],
+    "power": {
+      "source_ref": "LOCAL-BASE-01",
+      "observed_at": "2026-12-05T10:42:00+02:00",
+      "valid_until": "2026-12-05T11:02:00+02:00",
+      "supply_state": "available",
+      "backup_state": "available",
+      "available_kw": 90.0
+    },
+    "test_clock": "2026-12-05T10:42:00+02:00",
+    "simulated": true,
+    "snapshot_version": 1,
+    "readiness": "ready",
+    "forecast": null,
+    "alerts": []
+  },
+  "current_road_state_version": 1,
+  "now": "2026-12-05T10:42:00+02:00"
+}

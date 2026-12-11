@@ -1,0 +1,52 @@
+[
+  {
+    "resource_id": "AMB-LOCAL-01",
+    "resource_type": "ambulance",
+    "available": true,
+    "location": {
+      "lat": 31.529,
+      "lon": 35.098
+    },
+    "simulated": true
+  },
+  {
+    "resource_id": "AMB-LOCAL-02",
+    "resource_type": "ambulance",
+    "available": true,
+    "location": {
+      "lat": 31.529,
+      "lon": 35.098
+    },
+    "simulated": true
+  },
+  {
+    "resource_id": "AMB-LOCAL-03",
+    "resource_type": "ambulance",
+    "available": true,
+    "location": {
+      "lat": 31.529,
+      "lon": 35.098
+    },
+    "simulated": true
+  },
+  {
+    "resource_id": "AMB-LOCAL-04",
+    "resource_type": "ambulance",
+    "available": true,
+    "location": {
+      "lat": 31.529,
+      "lon": 35.098
+    },
+    "simulated": true
+  },
+  {
+    "resource_id": "AMB-LOCAL-05",
+    "resource_type": "ambulance",
+    "available": false,
+    "location": {
+      "lat": 31.529,
+      "lon": 35.098
+    },
+    "simulated": true
+  }
+]

@@ -1,0 +1,39 @@
+{
+  "context": {
+    "internal_schema_version": "1.0",
+    "incident_id": "INC-20261205-0001",
+    "correlation_id": "b9f9dfbc-d9b0-4539-8549-991651f6800b",
+    "scenario_id": "SCN-medical-01",
+    "test_clock": "2026-12-05T10:42:00+02:00",
+    "simulated": true
+  },
+  "decision_state": "proposed",
+  "patient_count": 2,
+  "ranked_hospitals": [
+    {
+      "facility_id": "FAC-DEMO-01",
+      "route_id": "ROUTE-LOCAL-01",
+      "snapshot_version": 1,
+      "score": 1.0,
+      "rank": 1,
+      "reason": "Illustrative score; one eligible facility"
+    }
+  ],
+  "allocations": [
+    {
+      "facility_id": "FAC-DEMO-01",
+      "group_ids": [
+        "GROUP-LOCAL-01"
+      ],
+      "assigned_patients": 2,
+      "resource_demand": {
+        "general_bed": 2,
+        "icu_bed": 1,
+        "operating_room": 1
+      }
+    }
+  ],
+  "unassigned_patients": 0,
+  "exclusions": [],
+  "reason": "Illustrative allocation; not solver output"
+}

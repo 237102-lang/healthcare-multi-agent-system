@@ -1,0 +1,25 @@
+[
+  {
+    "schema_version": "3.0",
+    "message_id": "6363153e-3131-469b-bc05-ed8cfbfddbf0",
+    "message_type": "event",
+    "source_module": "healthcare",
+    "source_agent_id": "healthcare.hospital-monitoring",
+    "target_module": "education",
+    "correlation_id": "cc7f36fc-a5aa-4246-ba1b-54a08c60d087",
+    "timestamp": "2026-12-05T10:42:00+02:00",
+    "simulated": true,
+    "scenario_id": "SCN-city-learning",
+    "payload": {
+      "dataset_id": "CAP-LOCAL-01",
+      "facility_group": "HOSPITALS-DEMO",
+      "available_beds": 388,
+      "window_start": "2026-12-05T10:41:00+02:00",
+      "window_end": "2026-12-05T10:42:00+02:00",
+      "source_ref": "LOCAL-RESOURCE-SNAPSHOT",
+      "data_kind": "observed"
+    },
+    "relationship_id": "R10",
+    "event_type": "healthcare.capacity.summary"
+  }
+]

@@ -1,0 +1,7 @@
+Local verification in preparation environment:
+- pytest: 310 passed, 1 skipped (LangGraph not installed; actual graph compile/invoke not verified).
+- validate_data.py: PASS (10 hospitals, 60 resources, 21600 history, 200 responses, 100 waste, 200 incidents; 284 unique messages and 12 task lifecycles).
+- JSX transpilation and original read-only API loader mock tests: PASS.
+- FastAPI TestClient /workflow/status and /hub/replay: PASS (injected SQLite engine because psycopg unavailable; no DB queries or Hub connection).
+- No browser rendering or npm production build, real PostgreSQL, partner tests, agent execution or GitHub push verified in this environment.
+- UI request helper: POST /api/hub/replay and HTTP failure handling tested with mock fetch.

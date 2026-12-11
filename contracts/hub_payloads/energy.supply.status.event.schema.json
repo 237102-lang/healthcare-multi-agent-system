@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "energy.supply.status",
+  "type": "object",
+  "properties": {
+    "facility_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "supply_state": {
+      "type": "string",
+      "minLength": 1,
+      "enum": [
+        "available",
+        "limited",
+        "unavailable",
+        "unknown"
+      ]
+    },
+    "backup_state": {
+      "type": "string",
+      "minLength": 1,
+      "enum": [
+        "available",
+        "unavailable",
+        "unknown"
+      ]
+    },
+    "available_kw": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "observed_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "valid_until": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "source_ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "asset_id": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "facility_id",
+    "supply_state",
+    "backup_state",
+    "available_kw",
+    "observed_at",
+    "valid_until",
+    "source_ref"
+  ],
+  "additionalProperties": false
+}

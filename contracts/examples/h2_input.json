@@ -1,0 +1,92 @@
+{
+  "facility_id": "FAC-DEMO-01",
+  "location": {
+    "lat": 31.53,
+    "lon": 35.1
+  },
+  "facility_group": "HOSPITALS-DEMO",
+  "critical_kw": 30.0,
+  "resources": [
+    {
+      "source_ref": "LOCAL-HOSP-01",
+      "observed_at": "2026-12-05T10:42:00+02:00",
+      "valid_until": "2026-12-05T10:52:00+02:00",
+      "resource_type": "general_bed",
+      "total": 60,
+      "available": 23
+    },
+    {
+      "source_ref": "LOCAL-HOSP-01",
+      "observed_at": "2026-12-05T10:42:00+02:00",
+      "valid_until": "2026-12-05T10:52:00+02:00",
+      "resource_type": "icu_bed",
+      "total": 6,
+      "available": 2
+    },
+    {
+      "source_ref": "LOCAL-HOSP-01",
+      "observed_at": "2026-12-05T10:42:00+02:00",
+      "valid_until": "2026-12-05T10:52:00+02:00",
+      "resource_type": "operating_room",
+      "total": 3,
+      "available": 2
+    },
+    {
+      "source_ref": "LOCAL-HOSP-01",
+      "observed_at": "2026-12-05T10:42:00+02:00",
+      "valid_until": "2026-12-05T10:52:00+02:00",
+      "resource_type": "ventilator",
+      "total": 5,
+      "available": 1
+    },
+    {
+      "source_ref": "LOCAL-HOSP-01",
+      "observed_at": "2026-12-05T10:42:00+02:00",
+      "valid_until": "2026-12-05T10:52:00+02:00",
+      "resource_type": "ct_scanner",
+      "total": 2,
+      "available": 1
+    },
+    {
+      "source_ref": "LOCAL-HOSP-01",
+      "observed_at": "2026-12-05T10:42:00+02:00",
+      "valid_until": "2026-12-05T10:52:00+02:00",
+      "resource_type": "dialysis_station",
+      "total": 4,
+      "available": 2
+    }
+  ],
+  "services": [
+    {
+      "source_ref": "LOCAL-SERVICE-DEMO-01",
+      "observed_at": "2026-12-05T10:42:00+02:00",
+      "valid_until": "2026-12-05T10:52:00+02:00",
+      "care_need": "emergency_department",
+      "readiness": "ready"
+    },
+    {
+      "source_ref": "LOCAL-SERVICE-DEMO-01",
+      "observed_at": "2026-12-05T10:42:00+02:00",
+      "valid_until": "2026-12-05T10:52:00+02:00",
+      "care_need": "icu_bed",
+      "readiness": "ready"
+    },
+    {
+      "source_ref": "LOCAL-SERVICE-DEMO-01",
+      "observed_at": "2026-12-05T10:42:00+02:00",
+      "valid_until": "2026-12-05T10:52:00+02:00",
+      "care_need": "emergency_surgery",
+      "readiness": "ready"
+    }
+  ],
+  "power": {
+    "source_ref": "LOCAL-BASE-01",
+    "observed_at": "2026-12-05T10:42:00+02:00",
+    "valid_until": "2026-12-05T11:02:00+02:00",
+    "supply_state": "available",
+    "backup_state": "available",
+    "available_kw": 90.0
+  },
+  "test_clock": "2026-12-05T10:42:00+02:00",
+  "simulated": true
+}

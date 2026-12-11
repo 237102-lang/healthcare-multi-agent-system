@@ -1,0 +1,45 @@
+{
+  "context": {
+    "internal_schema_version": "1.0",
+    "incident_id": "INC-20261205-0001",
+    "correlation_id": "b9f9dfbc-d9b0-4539-8549-991651f6800b",
+    "scenario_id": "SCN-medical-01",
+    "test_clock": "2026-12-05T10:42:00+02:00",
+    "simulated": true
+  },
+  "plan_id": "PLAN-LOCAL-01",
+  "plan_version": 1,
+  "state": "approved",
+  "reception": {
+    "source_ref": "LOCAL-RECEPTION-0001",
+    "observed_at": "2026-12-05T10:42:00+02:00",
+    "valid_until": "2026-12-05T10:52:00+02:00",
+    "incident_id": "INC-20261205-0001",
+    "facility_id": "FAC-DEMO-01",
+    "plan_id": "PLAN-LOCAL-01",
+    "plan_version": 1,
+    "response_id": "RESP-0001",
+    "status": "confirmed",
+    "confirmed_needs": [
+      "emergency_department",
+      "icu_bed",
+      "emergency_surgery"
+    ],
+    "confirmed_patient_count": 2,
+    "response_text": "Synthetic hospital confirms the requested services."
+  },
+  "approval": {
+    "plan_id": "PLAN-LOCAL-01",
+    "plan_version": 1,
+    "incident_id": "INC-20261205-0001",
+    "facility_id": "FAC-DEMO-01",
+    "response_id": "RESP-0001",
+    "approval_ref": "APR-LOCAL-HUMAN-01",
+    "approved": true,
+    "approved_at": "2026-12-05T10:42:00+02:00",
+    "valid_until": "2026-12-05T10:52:00+02:00"
+  },
+  "dispatch": null,
+  "handover": null,
+  "reason_code": null
+}

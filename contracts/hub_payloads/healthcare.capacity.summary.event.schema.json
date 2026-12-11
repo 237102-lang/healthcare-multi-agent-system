@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "healthcare.capacity.summary",
+  "type": "object",
+  "properties": {
+    "dataset_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "facility_group": {
+      "type": "string",
+      "minLength": 1
+    },
+    "available_beds": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "window_start": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "window_end": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "source_ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "data_kind": {
+      "type": "string",
+      "minLength": 1,
+      "enum": [
+        "observed",
+        "forecast"
+      ]
+    }
+  },
+  "required": [
+    "dataset_id",
+    "facility_group",
+    "available_beds",
+    "window_start",
+    "window_end",
+    "source_ref",
+    "data_kind"
+  ],
+  "additionalProperties": false
+}

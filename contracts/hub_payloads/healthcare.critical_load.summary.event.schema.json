@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "healthcare.critical_load.summary",
+  "type": "object",
+  "properties": {
+    "facility_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "critical_kw": {
+      "type": "number",
+      "minimum": 0
+    },
+    "observed_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "valid_until": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "source_ref": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "facility_id",
+    "critical_kw",
+    "observed_at",
+    "valid_until",
+    "source_ref"
+  ],
+  "additionalProperties": false
+}

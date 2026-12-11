@@ -1,0 +1,282 @@
+[
+  {
+    "case_id": "NEG-203",
+    "precondition": "No matching recorded approval for this plan version",
+    "expected_reason": "APPROVAL_REQUIRED",
+    "messages": [
+      {
+        "schema_version": "3.0",
+        "message_id": "d3a1d741-d746-4640-a8a5-096404a027a2",
+        "message_type": "task_request",
+        "source_module": "healthcare",
+        "source_agent_id": "healthcare.preparation-handover",
+        "target_module": "emergency",
+        "correlation_id": "51268a9b-6a92-474d-a4b8-a0df7d7784e4",
+        "timestamp": "2026-12-05T10:42:00+02:00",
+        "simulated": true,
+        "scenario_id": "SCN-medical-01",
+        "payload": {
+          "task_type": "emergency.resource.dispatch",
+          "reservation_id": "RES-NEG-203",
+          "plan_id": "PLAN-NEG-203",
+          "plan_version": 1,
+          "approval_ref": "APR-LOCAL-HUMAN-01",
+          "route_id": "ROUTE-LOCAL-01",
+          "road_state_version": 1
+        },
+        "relationship_id": "R11",
+        "incident_id": "INC-20261205-0203",
+        "task_id": "20fb29ba-91a8-4c68-b309-3e76f44a99b5"
+      },
+      {
+        "schema_version": "3.0",
+        "message_id": "4d79189d-92ee-4450-ba6f-ea4c5e5dbba6",
+        "message_type": "task_ack",
+        "source_module": "emergency",
+        "source_agent_id": "emergency.resource-dispatch",
+        "target_module": "healthcare",
+        "correlation_id": "51268a9b-6a92-474d-a4b8-a0df7d7784e4",
+        "timestamp": "2026-12-05T10:42:00+02:00",
+        "simulated": true,
+        "scenario_id": "SCN-medical-01",
+        "payload": {
+          "task_type": "emergency.resource.dispatch"
+        },
+        "relationship_id": "R11",
+        "incident_id": "INC-20261205-0203",
+        "task_id": "20fb29ba-91a8-4c68-b309-3e76f44a99b5",
+        "status": "accepted"
+      },
+      {
+        "schema_version": "3.0",
+        "message_id": "c942d852-3438-4a2f-a26d-35668ac2b0e9",
+        "message_type": "task_status",
+        "source_module": "emergency",
+        "source_agent_id": "emergency.resource-dispatch",
+        "target_module": "healthcare",
+        "correlation_id": "51268a9b-6a92-474d-a4b8-a0df7d7784e4",
+        "timestamp": "2026-12-05T10:42:00+02:00",
+        "simulated": true,
+        "scenario_id": "SCN-medical-01",
+        "payload": {
+          "task_type": "emergency.resource.dispatch",
+          "reason_code": "APPROVAL_REQUIRED"
+        },
+        "relationship_id": "R11",
+        "incident_id": "INC-20261205-0203",
+        "task_id": "20fb29ba-91a8-4c68-b309-3e76f44a99b5",
+        "status": "failed"
+      }
+    ]
+  },
+  {
+    "case_id": "NEG-204",
+    "precondition": "Reservation or route expired at evaluation clock",
+    "expected_reason": "STALE_DATA",
+    "messages": [
+      {
+        "schema_version": "3.0",
+        "message_id": "d31254d8-6ba8-4f6e-9314-3bebfcaf5425",
+        "message_type": "task_request",
+        "source_module": "healthcare",
+        "source_agent_id": "healthcare.preparation-handover",
+        "target_module": "emergency",
+        "correlation_id": "91ece8f4-e6aa-428f-866a-3f4b65de0d3a",
+        "timestamp": "2026-12-05T10:42:00+02:00",
+        "simulated": true,
+        "scenario_id": "SCN-medical-01",
+        "payload": {
+          "task_type": "emergency.resource.dispatch",
+          "reservation_id": "RES-NEG-204",
+          "plan_id": "PLAN-NEG-204",
+          "plan_version": 1,
+          "approval_ref": "APR-LOCAL-HUMAN-01",
+          "route_id": "ROUTE-LOCAL-01",
+          "road_state_version": 1
+        },
+        "relationship_id": "R11",
+        "incident_id": "INC-20261205-0204",
+        "task_id": "e0ccc21d-e3cd-4071-86fc-d848fd759dd2"
+      },
+      {
+        "schema_version": "3.0",
+        "message_id": "c19e5735-1b7f-47d2-837a-c684851475b4",
+        "message_type": "task_ack",
+        "source_module": "emergency",
+        "source_agent_id": "emergency.resource-dispatch",
+        "target_module": "healthcare",
+        "correlation_id": "91ece8f4-e6aa-428f-866a-3f4b65de0d3a",
+        "timestamp": "2026-12-05T10:42:00+02:00",
+        "simulated": true,
+        "scenario_id": "SCN-medical-01",
+        "payload": {
+          "task_type": "emergency.resource.dispatch"
+        },
+        "relationship_id": "R11",
+        "incident_id": "INC-20261205-0204",
+        "task_id": "e0ccc21d-e3cd-4071-86fc-d848fd759dd2",
+        "status": "accepted"
+      },
+      {
+        "schema_version": "3.0",
+        "message_id": "fb6df344-e4d3-407a-971f-b6d81506814a",
+        "message_type": "task_status",
+        "source_module": "emergency",
+        "source_agent_id": "emergency.resource-dispatch",
+        "target_module": "healthcare",
+        "correlation_id": "91ece8f4-e6aa-428f-866a-3f4b65de0d3a",
+        "timestamp": "2026-12-05T10:42:00+02:00",
+        "simulated": true,
+        "scenario_id": "SCN-medical-01",
+        "payload": {
+          "task_type": "emergency.resource.dispatch",
+          "reason_code": "STALE_DATA"
+        },
+        "relationship_id": "R11",
+        "incident_id": "INC-20261205-0204",
+        "task_id": "e0ccc21d-e3cd-4071-86fc-d848fd759dd2",
+        "status": "failed"
+      }
+    ]
+  },
+  {
+    "case_id": "NEG-205",
+    "precondition": "Plan already dispatched or invalidated",
+    "expected_reason": "CONFLICT",
+    "messages": [
+      {
+        "schema_version": "3.0",
+        "message_id": "9bc46c7a-35d0-45b5-8abf-d122628f71fc",
+        "message_type": "task_request",
+        "source_module": "healthcare",
+        "source_agent_id": "healthcare.preparation-handover",
+        "target_module": "emergency",
+        "correlation_id": "fd728980-3778-4e98-a960-f8b0d2fdb7e2",
+        "timestamp": "2026-12-05T10:42:00+02:00",
+        "simulated": true,
+        "scenario_id": "SCN-medical-01",
+        "payload": {
+          "task_type": "emergency.resource.dispatch",
+          "reservation_id": "RES-NEG-205",
+          "plan_id": "PLAN-NEG-205",
+          "plan_version": 1,
+          "approval_ref": "APR-LOCAL-HUMAN-01",
+          "route_id": "ROUTE-LOCAL-01",
+          "road_state_version": 1
+        },
+        "relationship_id": "R11",
+        "incident_id": "INC-20261205-0205",
+        "task_id": "9fc2e6f7-049e-408d-aa96-1ea2bdecc95f"
+      },
+      {
+        "schema_version": "3.0",
+        "message_id": "d839b538-a1b4-4ca4-9d29-c7374ca47b6e",
+        "message_type": "task_ack",
+        "source_module": "emergency",
+        "source_agent_id": "emergency.resource-dispatch",
+        "target_module": "healthcare",
+        "correlation_id": "fd728980-3778-4e98-a960-f8b0d2fdb7e2",
+        "timestamp": "2026-12-05T10:42:00+02:00",
+        "simulated": true,
+        "scenario_id": "SCN-medical-01",
+        "payload": {
+          "task_type": "emergency.resource.dispatch"
+        },
+        "relationship_id": "R11",
+        "incident_id": "INC-20261205-0205",
+        "task_id": "9fc2e6f7-049e-408d-aa96-1ea2bdecc95f",
+        "status": "accepted"
+      },
+      {
+        "schema_version": "3.0",
+        "message_id": "4449e023-a7bc-440a-b213-8519fba8f7ed",
+        "message_type": "task_status",
+        "source_module": "emergency",
+        "source_agent_id": "emergency.resource-dispatch",
+        "target_module": "healthcare",
+        "correlation_id": "fd728980-3778-4e98-a960-f8b0d2fdb7e2",
+        "timestamp": "2026-12-05T10:42:00+02:00",
+        "simulated": true,
+        "scenario_id": "SCN-medical-01",
+        "payload": {
+          "task_type": "emergency.resource.dispatch",
+          "reason_code": "CONFLICT"
+        },
+        "relationship_id": "R11",
+        "incident_id": "INC-20261205-0205",
+        "task_id": "9fc2e6f7-049e-408d-aa96-1ea2bdecc95f",
+        "status": "failed"
+      }
+    ]
+  },
+  {
+    "case_id": "NEG-206",
+    "precondition": "No eligible available resource",
+    "expected_reason": "INSUFFICIENT_CAPACITY",
+    "messages": [
+      {
+        "schema_version": "3.0",
+        "message_id": "f227dc9c-088b-4245-a9ff-631b955917d6",
+        "message_type": "task_request",
+        "source_module": "healthcare",
+        "source_agent_id": "healthcare.preparation-handover",
+        "target_module": "emergency",
+        "correlation_id": "3523915d-7e2e-47af-9b96-312ee51582f3",
+        "timestamp": "2026-12-05T10:42:00+02:00",
+        "simulated": true,
+        "scenario_id": "SCN-medical-01",
+        "payload": {
+          "task_type": "emergency.resource.dispatch",
+          "reservation_id": "RES-NEG-206",
+          "plan_id": "PLAN-NEG-206",
+          "plan_version": 1,
+          "approval_ref": "APR-LOCAL-HUMAN-01",
+          "route_id": "ROUTE-LOCAL-01",
+          "road_state_version": 1
+        },
+        "relationship_id": "R11",
+        "incident_id": "INC-20261205-0206",
+        "task_id": "d9aa2092-00c3-4728-8f0e-eb9d2048018c"
+      },
+      {
+        "schema_version": "3.0",
+        "message_id": "55b36a79-324a-4038-9f22-14e11dd57b5e",
+        "message_type": "task_ack",
+        "source_module": "emergency",
+        "source_agent_id": "emergency.resource-dispatch",
+        "target_module": "healthcare",
+        "correlation_id": "3523915d-7e2e-47af-9b96-312ee51582f3",
+        "timestamp": "2026-12-05T10:42:00+02:00",
+        "simulated": true,
+        "scenario_id": "SCN-medical-01",
+        "payload": {
+          "task_type": "emergency.resource.dispatch"
+        },
+        "relationship_id": "R11",
+        "incident_id": "INC-20261205-0206",
+        "task_id": "d9aa2092-00c3-4728-8f0e-eb9d2048018c",
+        "status": "accepted"
+      },
+      {
+        "schema_version": "3.0",
+        "message_id": "fc05ffa6-a176-4dbb-8dd9-203d3392f492",
+        "message_type": "task_status",
+        "source_module": "emergency",
+        "source_agent_id": "emergency.resource-dispatch",
+        "target_module": "healthcare",
+        "correlation_id": "3523915d-7e2e-47af-9b96-312ee51582f3",
+        "timestamp": "2026-12-05T10:42:00+02:00",
+        "simulated": true,
+        "scenario_id": "SCN-medical-01",
+        "payload": {
+          "task_type": "emergency.resource.dispatch",
+          "reason_code": "INSUFFICIENT_CAPACITY"
+        },
+        "relationship_id": "R11",
+        "incident_id": "INC-20261205-0206",
+        "task_id": "d9aa2092-00c3-4728-8f0e-eb9d2048018c",
+        "status": "failed"
+      }
+    ]
+  }
+]

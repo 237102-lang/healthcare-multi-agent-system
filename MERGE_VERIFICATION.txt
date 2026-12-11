@@ -1,0 +1,14 @@
+Data validator:
+PASS: 10 hospitals, 60 resource rows, 21600 hourly rows, 200 responses, 100 waste records, 200 incidents.
+PASS: 284 unique example messages, 12 task lifecycles; phase 1 correlation and approval checks.
+Scope: local integrity and selected v3 fields only; no live Hub, clinical, GIS, PostgreSQL or partner acceptance test.
+
+Contract tests:
+........................................................................ [ 24%]
+........................................................................ [ 48%]
+........................................................................ [ 72%]
+........................................................................ [ 96%]
+...........                                                              [100%]
+299 passed in 1.27s
+
+Frontend and backend run together: not tested in this environment.

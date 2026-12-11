@@ -1,0 +1,144 @@
+[
+  {
+    "schema_version": "3.0",
+    "message_id": "904694d5-b6df-4ccd-bf09-45a169b5d3d9",
+    "message_type": "event",
+    "source_module": "healthcare",
+    "source_agent_id": "healthcare.preparation-handover",
+    "target_module": "waste",
+    "correlation_id": "c9b2f17d-d15b-4e2b-a354-8ce01f9a6964",
+    "timestamp": "2026-12-05T10:42:00+02:00",
+    "simulated": true,
+    "scenario_id": "SCN-medical-waste",
+    "payload": {
+      "pickup_id": "PICKUP-DEMO-01",
+      "facility_id": "FAC-DEMO-01",
+      "waste_type": "synthetic_medical_waste",
+      "quantity_kg": 10,
+      "containers_count": 2,
+      "ready_at": "2026-12-05T10:42:00+02:00",
+      "approval_ref": "APR-LOCAL-WASTE-001",
+      "source_ref": "FIX-MEDWASTE-01"
+    },
+    "relationship_id": "R12",
+    "event_type": "healthcare.medical_waste.ready"
+  },
+  {
+    "schema_version": "3.0",
+    "message_id": "0f72f4c4-a319-4b73-9866-be2db3e3cb18",
+    "message_type": "task_request",
+    "source_module": "healthcare",
+    "source_agent_id": "healthcare.preparation-handover",
+    "target_module": "waste",
+    "correlation_id": "c9b2f17d-d15b-4e2b-a354-8ce01f9a6964",
+    "timestamp": "2026-12-05T10:42:00+02:00",
+    "simulated": true,
+    "scenario_id": "SCN-medical-waste",
+    "payload": {
+      "task_type": "waste.medical_waste.collect",
+      "pickup_id": "PICKUP-DEMO-01",
+      "facility_id": "FAC-DEMO-01",
+      "approval_ref": "APR-LOCAL-WASTE-001"
+    },
+    "relationship_id": "R12",
+    "task_id": "eab7e3b7-1689-4bcf-8429-edf34c6f232a"
+  },
+  {
+    "schema_version": "3.0",
+    "message_id": "2a2994ae-1074-42e4-93b7-56e00078fc81",
+    "message_type": "task_ack",
+    "source_module": "waste",
+    "source_agent_id": "waste.coordination",
+    "target_module": "healthcare",
+    "correlation_id": "c9b2f17d-d15b-4e2b-a354-8ce01f9a6964",
+    "timestamp": "2026-12-05T10:42:00+02:00",
+    "simulated": true,
+    "scenario_id": "SCN-medical-waste",
+    "payload": {
+      "task_type": "waste.medical_waste.collect"
+    },
+    "relationship_id": "R12",
+    "task_id": "eab7e3b7-1689-4bcf-8429-edf34c6f232a",
+    "status": "accepted"
+  },
+  {
+    "schema_version": "3.0",
+    "message_id": "fa24f286-3820-4343-b500-0529b5a8db84",
+    "message_type": "task_status",
+    "source_module": "waste",
+    "source_agent_id": "waste.coordination",
+    "target_module": "healthcare",
+    "correlation_id": "c9b2f17d-d15b-4e2b-a354-8ce01f9a6964",
+    "timestamp": "2026-12-05T10:42:00+02:00",
+    "simulated": true,
+    "scenario_id": "SCN-medical-waste",
+    "payload": {
+      "task_type": "waste.medical_waste.collect",
+      "pickup_id": "PICKUP-DEMO-01",
+      "collection_ref": "COLL-LOCAL-01",
+      "collection_state": "simulated_scheduled",
+      "approved_at": "2026-12-05T10:42:00+02:00",
+      "source_ref": "FIX-MEDWASTE-01"
+    },
+    "relationship_id": "R12",
+    "task_id": "eab7e3b7-1689-4bcf-8429-edf34c6f232a",
+    "status": "completed"
+  },
+  {
+    "schema_version": "3.0",
+    "message_id": "a02a4c45-5e61-4b35-bb53-58345656a671",
+    "message_type": "task_request",
+    "source_module": "healthcare",
+    "source_agent_id": "healthcare.preparation-handover",
+    "target_module": "waste",
+    "correlation_id": "6b75c910-1f60-4022-85de-d0bbb22cc70f",
+    "timestamp": "2026-12-05T10:42:00+02:00",
+    "simulated": true,
+    "scenario_id": "SCN-medical-waste",
+    "payload": {
+      "task_type": "waste.medical_waste.collect",
+      "pickup_id": "PICKUP-LOCAL-002",
+      "facility_id": "FAC-DEMO-01",
+      "approval_ref": "APR-LOCAL-WASTE-001"
+    },
+    "relationship_id": "R12",
+    "task_id": "61ace5b8-d359-4650-9467-76aa746aed70"
+  },
+  {
+    "schema_version": "3.0",
+    "message_id": "76f6a4a3-a689-40c4-a3e3-ebc4fca89f60",
+    "message_type": "task_ack",
+    "source_module": "waste",
+    "source_agent_id": "waste.coordination",
+    "target_module": "healthcare",
+    "correlation_id": "6b75c910-1f60-4022-85de-d0bbb22cc70f",
+    "timestamp": "2026-12-05T10:42:00+02:00",
+    "simulated": true,
+    "scenario_id": "SCN-medical-waste",
+    "payload": {
+      "task_type": "waste.medical_waste.collect"
+    },
+    "relationship_id": "R12",
+    "task_id": "61ace5b8-d359-4650-9467-76aa746aed70",
+    "status": "accepted"
+  },
+  {
+    "schema_version": "3.0",
+    "message_id": "38ad82b0-2fcf-4e26-bee8-a34de7dae3c1",
+    "message_type": "task_status",
+    "source_module": "waste",
+    "source_agent_id": "waste.coordination",
+    "target_module": "healthcare",
+    "correlation_id": "6b75c910-1f60-4022-85de-d0bbb22cc70f",
+    "timestamp": "2026-12-05T10:42:00+02:00",
+    "simulated": true,
+    "scenario_id": "SCN-medical-waste",
+    "payload": {
+      "task_type": "waste.medical_waste.collect",
+      "reason_code": "APPROVAL_REQUIRED"
+    },
+    "relationship_id": "R12",
+    "task_id": "61ace5b8-d359-4650-9467-76aa746aed70",
+    "status": "failed"
+  }
+]

@@ -1,0 +1,2828 @@
+[
+  {
+    "response_id": "RESP-0001",
+    "incident_id": "INC-20261205-0001",
+    "facility_id": "FAC-DEMO-01",
+    "confirmed": true,
+    "confirmed_needs": [
+      "emergency_department",
+      "icu_bed",
+      "emergency_surgery"
+    ],
+    "response_text": "Synthetic hospital confirms the requested services.",
+    "observed_at": "2026-12-05T10:42:00+02:00",
+    "valid_until": "2026-12-05T10:52:00+02:00",
+    "source_ref": "LOCAL-RECEPTION-0001",
+    "simulated": true
+  },
+  {
+    "response_id": "RESP-0002",
+    "incident_id": "INC-20261205-0002",
+    "facility_id": "HOSP-LOCAL-02",
+    "confirmed": true,
+    "confirmed_needs": [
+      "emergency_department",
+      "icu_bed",
+      "emergency_surgery"
+    ],
+    "response_text": "Synthetic hospital confirms the requested services.",
+    "observed_at": "2026-12-05T10:42:00+02:00",
+    "valid_until": "2026-12-05T10:52:00+02:00",
+    "source_ref": "LOCAL-RECEPTION-0002",
+    "simulated": true
+  },
+  {
+    "response_id": "RESP-0003",
+    "incident_id": "INC-20261205-0003",
+    "facility_id": "HOSP-LOCAL-03",
+    "confirmed": true,
+    "confirmed_needs": [
+      "emergency_department"
+    ],
+    "response_text": "Synthetic hospital confirms the requested services.",
+    "observed_at": "2026-12-05T10:42:00+02:00",
+    "valid_until": "2026-12-05T10:52:00+02:00",
+    "source_ref": "LOCAL-RECEPTION-0003",
+    "simulated": true
+  },
+  {
+    "response_id": "RESP-0004",
+    "incident_id": "INC-20261205-0004",
+    "facility_id": "HOSP-LOCAL-04",
+    "confirmed": false,
+    "confirmed_needs": [],
+    "response_text": "Synthetic hospital cannot confirm required services; reassessment required.",
+    "observed_at": "2026-12-05T10:42:00+02:00",
+    "valid_until": "2026-12-05T10:52:00+02:00",
+    "source_ref": "LOCAL-RECEPTION-0004",
+    "simulated": true
+  },
+  {
+    "response_id": "RESP-0005",
+    "incident_id": "INC-20261205-0005",
+    "facility_id": "HOSP-LOCAL-05",
+    "confirmed": false,
+    "confirmed_needs": [],
+    "response_text": "Synthetic hospital cannot confirm required services; reassessment required.",
+    "observed_at": "2026-12-05T10:42:00+02:00",
+    "valid_until": "2026-12-05T10:52:00+02:00",
+    "source_ref": "LOCAL-RECEPTION-0005",
+    "simulated": true
+  },
+  {
+    "response_id": "RESP-0006",
+    "incident_id": "INC-20261205-0006",
+    "facility_id": "HOSP-LOCAL-06",
+    "confirmed": true,
+    "confirmed_needs": [
+      "emergency_department"
+    ],
+    "response_text": "Synthetic hospital confirms the requested services.",
+    "observed_at": "2026-12-05T10:42:00+02:00",
+    "valid_until": "2026-12-05T10:52:00+02:00",
+    "source_ref": "LOCAL-RECEPTION-0006",
+    "simulated": true
+  },
+  {
+    "response_id": "RESP-0007",
+    "incident_id": "INC-20261205-0007",
+    "facility_id": "HOSP-LOCAL-07",
+    "confirmed": true,
+    "confirmed_needs": [
+      "emergency_department",
+      "icu_bed",
+      "emergency_surgery"
+    ],
+    "response_text": "Synthetic hospital confirms the requested services.",
+    "observed_at": "2026-12-05T10:42:00+02:00",
+    "valid_until": "2026-12-05T10:52:00+02:00",
+    "source_ref": "LOCAL-RECEPTION-0007",
+    "simulated": true
+  },
+  {
+    "response_id": "RESP-0008",
+    "incident_id": "INC-20261205-0008",
+    "facility_id": "HOSP-LOCAL-08",
+    "confirmed": false,
+    "confirmed_needs": [],
+    "response_text": "Synthetic hospital cannot confirm required services; reassessment required.",
+    "observed_at": "2026-12-05T10:42:00+02:00",
+    "valid_until": "2026-12-05T10:52:00+02:00",
+    "source_ref": "LOCAL-RECEPTION-0008",
+    "simulated": true
+  },
+  {
+    "response_id": "RESP-0009",
+    "incident_id": "INC-20261205-0009",
+    "facility_id": "HOSP-LOCAL-09",
+    "confirmed": true,
+    "confirmed_needs": [
+      "emergency_department"
+    ],
+    "response_text": "Synthetic hospital confirms the requested services.",
+    "observed_at": "2026-12-05T10:42:00+02:00",
+    "valid_until": "2026-12-05T10:52:00+02:00",
+    "source_ref": "LOCAL-RECEPTION-0009",
+    "simulated": true
+  },
+  {
+    "response_id": "RESP-0010",
+    "incident_id": "INC-20261205-0010",
+    "facility_id": "HOSP-LOCAL-10",
+    "confirmed": false,
+    "confirmed_needs": [],
+    "response_text": "Synthetic hospital cannot confirm required services; reassessment required.",
+    "observed_at": "2026-12-05T10:42:00+02:00",
+    "valid_until": "2026-12-05T10:52:00+02:00",
+    "source_ref": "LOCAL-RECEPTION-0010",
+    "simulated": true
+  },
+  {
+    "response_id": "RESP-0011",
+    "incident_id": "INC-20261205-0011",
+    "facility_id": "FAC-DEMO-01",
+    "confirmed": true,
+    "confirmed_needs": [
+      "emergency_department",
+      "icu_bed",
+      "emergency_surgery"
+    ],
+    "response_text": "Synthetic hospital confirms the requested services.",
+    "observed_at": "2026-12-05T10:42:00+02:00",
+    "valid_until": "2026-12-05T10:52:00+02:00",
+    "source_ref": "LOCAL-RECEPTION-0011",
+    "simulated": true
+  },
+  {
+    "response_id": "RESP-0012",
+    "incident_id": "INC-20261205-0012",
+    "facility_id": "HOSP-LOCAL-02",
+    "confirmed": true,
+    "confirmed_needs": [
+      "emergency_department"
+    ],
+    "response_text": "Synthetic hospital confirms the requested services.",
+    "observed_at": "2026-12-05T10:42:00+02:00",
+    "valid_until": "2026-12-05T10:52:00+02:00",
+    "source_ref": "LOCAL-RECEPTION-0012",
+    "simulated": true
+  },
+  {
+    "response_id": "RESP-0013",
+    "incident_id": "INC-20261205-0013",
+    "facility_id": "HOSP-LOCAL-03",
+    "confirmed": true,
+    "confirmed_needs": [
+      "emergency_department",
+      "icu_bed",
+      "emergency_surgery"
+    ],
+    "response_text": "Synthetic hospital confirms the requested services.",
+    "observed_at": "2026-12-05T10:42:00+02:00",
+    "valid_until": "2026-12-05T10:52:00+02:00",
+    "source_ref": "LOCAL-RECEPTION-0013",
+    "simulated": true
+  },
+  {
+    "response_id": "RESP-0014",
+    "incident_id": "INC-20261205-0014",
+    "facility_id": "HOSP-LOCAL-04",
+    "confirmed": false,
+    "confirmed_needs": [],
+    "response_text": "Synthetic hospital cannot confirm required services; reassessment required.",
+    "observed_at": "2026-12-05T10:42:00+02:00",
+    "valid_until": "2026-12-05T10:52:00+02:00",
+    "source_ref": "LOCAL-RECEPTION-0014",
+    "simulated": true
+  },
+  {
+    "response_id": "RESP-0015",
+    "incident_id": "INC-20261205-0015",
+    "facility_id": "HOSP-LOCAL-05",
+    "confirmed": false,
+    "confirmed_needs": [],
+    "response_text": "Synthetic hospital cannot confirm required services; reassessment required.",
+    "observed_at": "2026-12-05T10:42:00+02:00",
+    "valid_until": "2026-12-05T10:52:00+02:00",
+    "source_ref": "LOCAL-RECEPTION-0015",
+    "simulated": true
+  },
+  {
+    "response_id": "RESP-0016",
+    "incident_id": "INC-20261205-0016",
+    "facility_id": "HOSP-LOCAL-06",
+    "confirmed": true,
+    "confirmed_needs": [
+      "emergency_department",
+      "icu_bed",
+      "emergency_surgery"
+    ],
+    "response_text": "Synthetic hospital confirms the requested services.",
+    "observed_at": "2026-12-05T10:42:00+02:00",
+    "valid_until": "2026-12-05T10:52:00+02:00",
+    "source_ref": "LOCAL-RECEPTION-0016",
+    "simulated": true
+  },
+  {
+    "response_id": "RESP-0017",
+    "incident_id": "INC-20261205-0017",
+    "facility_id": "HOSP-LOCAL-07",
+    "confirmed": true,
+    "confirmed_needs": [
+      "emergency_department",
+      "icu_bed",
+      "emergency_surgery"
+    ],
+    "response_text": "Synthetic hospital confirms the requested services.",
+    "observed_at": "2026-12-05T10:42:00+02:00",
+    "valid_until": "2026-12-05T10:52:00+02:00",
+    "source_ref": "LOCAL-RECEPTION-0017",
+    "simulated": true
+  },
+  {
+    "response_id": "RESP-0018",
+    "incident_id": "INC-20261205-0018",
+    "facility_id": "HOSP-LOCAL-08",
+    "confirmed": true,
+    "confirmed_needs": [
+      "emergency_department"
+    ],
+    "response_text": "Synthetic hospital confirms the requested services.",
+    "observed_at": "2026-12-05T10:42:00+02:00",
+    "valid_until": "2026-12-05T10:52:00+02:00",
+    "source_ref": "LOCAL-RECEPTION-0018",
+    "simulated": true
+  },
+  {
+    "response_id": "RESP-0019",
+    "incident_id": "INC-20261205-0019",
+    "facility_id": "HOSP-LOCAL-09",
+    "confirmed": true,
+    "confirmed_needs": [
+      "emergency_department",
+      "icu_bed",
+      "emergency_surgery"
+    ],
+    "response_text": "Synthetic hospital confirms the requested services.",
+    "observed_at": "2026-12-05T10:42:00+02:00",
+    "valid_until": "2026-12-05T10:52:00+02:00",
+    "source_ref": "LOCAL-RECEPTION-0019",
+    "simulated": true
+  },
+  {
+    "response_id": "RESP-0020",
+    "incident_id": "INC-20261205-0020",
+    "facility_id": "HOSP-LOCAL-10",
+    "confirmed": false,
+    "confirmed_needs": [],
+    "response_text": "Synthetic hospital cannot confirm required services; reassessment required.",
+    "observed_at": "2026-12-05T10:42:00+02:00",
+    "valid_until": "2026-12-05T10:52:00+02:00",
+    "source_ref": "LOCAL-RECEPTION-0020",
+    "simulated": true
+  },
+  {
+    "response_id": "RESP-0021",
+    "incident_id": "INC-20261205-0021",
+    "facility_id": "FAC-DEMO-01",
+    "confirmed": true,
+    "confirmed_needs": [
+      "emergency_department"
+    ],
+    "response_text": "Synthetic hospital confirms the requested services.",
+    "observed_at": "2026-12-05T10:42:00+02:00",
+    "valid_until": "2026-12-05T10:52:00+02:00",
+    "source_ref": "LOCAL-RECEPTION-0021",
+    "simulated": true
+  },
+  {
+    "response_id": "RESP-0022",
+    "incident_id": "INC-20261205-0022",
+    "facility_id": "HOSP-LOCAL-02",
+    "confirmed": true,
+    "confirmed_needs": [
+      "emergency_department",
+      "icu_bed",
+      "emergency_surgery"
+    ],
+    "response_text": "Synthetic hospital confirms the requested services.",
+    "observed_at": "2026-12-05T10:42:00+02:00",
+    "valid_until": "2026-12-05T10:52:00+02:00",
+    "source_ref": "LOCAL-RECEPTION-0022",
+    "simulated": true
+  },
+  {
+    "response_id": "RESP-0023",
+    "incident_id": "INC-20261205-0023",
+    "facility_id": "HOSP-LOCAL-03",
+    "confirmed": true,
+    "confirmed_needs": [
+      "emergency_department",
+      "icu_bed",
+      "emergency_surgery"
+    ],
+    "response_text": "Synthetic hospital confirms the requested services.",
+    "observed_at": "2026-12-05T10:42:00+02:00",
+    "valid_until": "2026-12-05T10:52:00+02:00",
+    "source_ref": "LOCAL-RECEPTION-0023",
+    "simulated": true
+  },
+  {
+    "response_id": "RESP-0024",
+    "incident_id": "INC-20261205-0024",
+    "facility_id": "HOSP-LOCAL-04",
+    "confirmed": true,
+    "confirmed_needs": [
+      "emergency_department"
+    ],
+    "response_text": "Synthetic hospital confirms the requested services.",
+    "observed_at": "2026-12-05T10:42:00+02:00",
+    "valid_until": "2026-12-05T10:52:00+02:00",
+    "source_ref": "LOCAL-RECEPTION-0024",
+    "simulated": true
+  },
+  {
+    "response_id": "RESP-0025",
+    "incident_id": "INC-20261205-0025",
+    "facility_id": "HOSP-LOCAL-05",
+    "confirmed": false,
+    "confirmed_needs": [],
+    "response_text": "Synthetic hospital cannot confirm required services; reassessment required.",
+    "observed_at": "2026-12-05T10:42:00+02:00",
+    "valid_until": "2026-12-05T10:52:00+02:00",
+    "source_ref": "LOCAL-RECEPTION-0025",
+    "simulated": true
+  },
+  {
+    "response_id": "RESP-0026",
+    "incident_id": "INC-20261205-0026",
+    "facility_id": "HOSP-LOCAL-06",
+    "confirmed": true,
+    "confirmed_needs": [
+      "emergency_department",
+      "icu_bed",
+      "emergency_surgery"
+    ],
+    "response_text": "Synthetic hospital confirms the requested services.",
+    "observed_at": "2026-12-05T10:42:00+02:00",
+    "valid_until": "2026-12-05T10:52:00+02:00",
+    "source_ref": "LOCAL-RECEPTION-0026",
+    "simulated": true
+  },
+  {
+    "response_id": "RESP-0027",
+    "incident_id": "INC-20261205-0027",
+    "facility_id": "HOSP-LOCAL-07",
+    "confirmed": true,
+    "confirmed_needs": [
+      "emergency_department"
+    ],
+    "response_text": "Synthetic hospital confirms the requested services.",
+    "observed_at": "2026-12-05T10:42:00+02:00",
+    "valid_until": "2026-12-05T10:52:00+02:00",
+    "source_ref": "LOCAL-RECEPTION-0027",
+    "simulated": true
+  },
+  {
+    "response_id": "RESP-0028",
+    "incident_id": "INC-20261205-0028",
+    "facility_id": "HOSP-LOCAL-08",
+    "confirmed": false,
+    "confirmed_needs": [],
+    "response_text": "Synthetic hospital cannot confirm required services; reassessment required.",
+    "observed_at": "2026-12-05T10:42:00+02:00",
+    "valid_until": "2026-12-05T10:52:00+02:00",
+    "source_ref": "LOCAL-RECEPTION-0028",
+    "simulated": true
+  },
+  {
+    "response_id": "RESP-0029",
+    "incident_id": "INC-20261205-0029",
+    "facility_id": "HOSP-LOCAL-09",
+    "confirmed": true,
+    "confirmed_needs": [
+      "emergency_department",
+      "icu_bed",
+      "emergency_surgery"
+    ],
+    "response_text": "Synthetic hospital confirms the requested services.",
+    "observed_at": "2026-12-05T10:42:00+02:00",
+    "valid_until": "2026-12-05T10:52:00+02:00",
+    "source_ref": "LOCAL-RECEPTION-0029",
+    "simulated": true
+  },
+  {
+    "response_id": "RESP-0030",
+    "incident_id": "INC-20261205-0030",
+    "facility_id": "HOSP-LOCAL-10",
+    "confirmed": false,
+    "confirmed_needs": [],
+    "response_text": "Synthetic hospital cannot confirm required services; reassessment required.",
+    "observed_at": "2026-12-05T10:42:00+02:00",
+    "valid_until": "2026-12-05T10:52:00+02:00",
+    "source_ref": "LOCAL-RECEPTION-0030",
+    "simulated": true
+  },
+  {
+    "response_id": "RESP-0031",
+    "incident_id": "INC-20261205-0031",
+    "facility_id": "FAC-DEMO-01",
+    "confirmed": true,
+    "confirmed_needs": [
+      "emergency_department",
+      "icu_bed",
+      "emergency_surgery"
+    ],
+    "response_text": "Synthetic hospital confirms the requested services.",
+    "observed_at": "2026-12-05T10:42:00+02:00",
+    "valid_until": "2026-12-05T10:52:00+02:00",
+    "source_ref": "LOCAL-RECEPTION-0031",
+    "simulated": true
+  },
+  {
+    "response_id": "RESP-0032",
+    "incident_id": "INC-20261205-0032",
+    "facility_id": "HOSP-LOCAL-02",
+    "confirmed": true,
+    "confirmed_needs": [
+      "emergency_department",
+      "icu_bed",
+      "emergency_surgery"
+    ],
+    "response_text": "Synthetic hospital confirms the requested services.",
+    "observed_at": "2026-12-05T10:42:00+02:00",
+    "valid_until": "2026-12-05T10:52:00+02:00",
+    "source_ref": "LOCAL-RECEPTION-0032",
+    "simulated": true
+  },
+  {
+    "response_id": "RESP-0033",
+    "incident_id": "INC-20261205-0033",
+    "facility_id": "HOSP-LOCAL-03",
+    "confirmed": true,
+    "confirmed_needs": [
+      "emergency_department"
+    ],
+    "response_text": "Synthetic hospital confirms the requested services.",
+    "observed_at": "2026-12-05T10:42:00+02:00",
+    "valid_until": "2026-12-05T10:52:00+02:00",
+    "source_ref": "LOCAL-RECEPTION-0033",
+    "simulated": true
+  },
+  {
+    "response_id": "RESP-0034",
+    "incident_id": "INC-20261205-0034",
+    "facility_id": "HOSP-LOCAL-04",
+    "confirmed": false,
+    "confirmed_needs": [],
+    "response_text": "Synthetic hospital cannot confirm required services; reassessment required.",
+    "observed_at": "2026-12-05T10:42:00+02:00",
+    "valid_until": "2026-12-05T10:52:00+02:00",
+    "source_ref": "LOCAL-RECEPTION-0034",
+    "simulated": true
+  },
+  {
+    "response_id": "RESP-0035",
+    "incident_id": "INC-20261205-0035",
+    "facility_id": "HOSP-LOCAL-05",
+    "confirmed": false,
+    "confirmed_needs": [],
+    "response_text": "Synthetic hospital cannot confirm required services; reassessment required.",
+    "observed_at": "2026-12-05T10:42:00+02:00",
+    "valid_until": "2026-12-05T10:52:00+02:00",
+    "source_ref": "LOCAL-RECEPTION-0035",
+    "simulated": true
+  },
+  {
+    "response_id": "RESP-0036",
+    "incident_id": "INC-20261205-0036",
+    "facility_id": "HOSP-LOCAL-06",
+    "confirmed": true,
+    "confirmed_needs": [
+      "emergency_department"
+    ],
+    "response_text": "Synthetic hospital confirms the requested services.",
+    "observed_at": "2026-12-05T10:42:00+02:00",
+    "valid_until": "2026-12-05T10:52:00+02:00",
+    "source_ref": "LOCAL-RECEPTION-0036",
+    "simulated": true
+  },
+  {
+    "response_id": "RESP-0037",
+    "incident_id": "INC-20261205-0037",
+    "facility_id": "HOSP-LOCAL-07",
+    "confirmed": true,
+    "confirmed_needs": [
+      "emergency_department",
+      "icu_bed",
+      "emergency_surgery"
+    ],
+    "response_text": "Synthetic hospital confirms the requested services.",
+    "observed_at": "2026-12-05T10:42:00+02:00",
+    "valid_until": "2026-12-05T10:52:00+02:00",
+    "source_ref": "LOCAL-RECEPTION-0037",
+    "simulated": true
+  },
+  {
+    "response_id": "RESP-0038",
+    "incident_id": "INC-20261205-0038",
+    "facility_id": "HOSP-LOCAL-08",
+    "confirmed": false,
+    "confirmed_needs": [],
+    "response_text": "Synthetic hospital cannot confirm required services; reassessment required.",
+    "observed_at": "2026-12-05T10:42:00+02:00",
+    "valid_until": "2026-12-05T10:52:00+02:00",
+    "source_ref": "LOCAL-RECEPTION-0038",
+    "simulated": true
+  },
+  {
+    "response_id": "RESP-0039",
+    "incident_id": "INC-20261205-0039",
+    "facility_id": "HOSP-LOCAL-09",
+    "confirmed": true,
+    "confirmed_needs": [
+      "emergency_department"
+    ],
+    "response_text": "Synthetic hospital confirms the requested services.",
+    "observed_at": "2026-12-05T10:42:00+02:00",
+    "valid_until": "2026-12-05T10:52:00+02:00",
+    "source_ref": "LOCAL-RECEPTION-0039",
+    "simulated": true
+  },
+  {
+    "response_id": "RESP-0040",
+    "incident_id": "INC-20261205-0040",
+    "facility_id": "HOSP-LOCAL-10",
+    "confirmed": false,
+    "confirmed_needs": [],
+    "response_text": "Synthetic hospital cannot confirm required services; reassessment required.",
+    "observed_at": "2026-12-05T10:42:00+02:00",
+    "valid_until": "2026-12-05T10:52:00+02:00",
+    "source_ref": "LOCAL-RECEPTION-0040",
+    "simulated": true
+  },
+  {
+    "response_id": "RESP-0041",
+    "incident_id": "INC-20261205-0041",
+    "facility_id": "FAC-DEMO-01",
+    "confirmed": true,
+    "confirmed_needs": [
+      "emergency_department",
+      "icu_bed",
+      "emergency_surgery"
+    ],
+    "response_text": "Synthetic hospital confirms the requested services.",
+    "observed_at": "2026-12-05T10:42:00+02:00",
+    "valid_until": "2026-12-05T10:52:00+02:00",
+    "source_ref": "LOCAL-RECEPTION-0041",
+    "simulated": true
+  },
+  {
+    "response_id": "RESP-0042",
+    "incident_id": "INC-20261205-0042",
+    "facility_id": "HOSP-LOCAL-02",
+    "confirmed": true,
+    "confirmed_needs": [
+      "emergency_department"
+    ],
+    "response_text": "Synthetic hospital confirms the requested services.",
+    "observed_at": "2026-12-05T10:42:00+02:00",
+    "valid_until": "2026-12-05T10:52:00+02:00",
+    "source_ref": "LOCAL-RECEPTION-0042",
+    "simulated": true
+  },
+  {
+    "response_id": "RESP-0043",
+    "incident_id": "INC-20261205-0043",
+    "facility_id": "HOSP-LOCAL-03",
+    "confirmed": true,
+    "confirmed_needs": [
+      "emergency_department",
+      "icu_bed",
+      "emergency_surgery"
+    ],
+    "response_text": "Synthetic hospital confirms the requested services.",
+    "observed_at": "2026-12-05T10:42:00+02:00",
+    "valid_until": "2026-12-05T10:52:00+02:00",
+    "source_ref": "LOCAL-RECEPTION-0043",
+    "simulated": true
+  },
+  {
+    "response_id": "RESP-0044",
+    "incident_id": "INC-20261205-0044",
+    "facility_id": "HOSP-LOCAL-04",
+    "confirmed": false,
+    "confirmed_needs": [],
+    "response_text": "Synthetic hospital cannot confirm required services; reassessment required.",
+    "observed_at": "2026-12-05T10:42:00+02:00",
+    "valid_until": "2026-12-05T10:52:00+02:00",
+    "source_ref": "LOCAL-RECEPTION-0044",
+    "simulated": true
+  },
+  {
+    "response_id": "RESP-0045",
+    "incident_id": "INC-20261205-0045",
+    "facility_id": "HOSP-LOCAL-05",
+    "confirmed": false,
+    "confirmed_needs": [],
+    "response_text": "Synthetic hospital cannot confirm required services; reassessment required.",
+    "observed_at": "2026-12-05T10:42:00+02:00",
+    "valid_until": "2026-12-05T10:52:00+02:00",
+    "source_ref": "LOCAL-RECEPTION-0045",
+    "simulated": true
+  },
+  {
+    "response_id": "RESP-0046",
+    "incident_id": "INC-20261205-0046",
+    "facility_id": "HOSP-LOCAL-06",
+    "confirmed": true,
+    "confirmed_needs": [
+      "emergency_department",
+      "icu_bed",
+      "emergency_surgery"
+    ],
+    "response_text": "Synthetic hospital confirms the requested services.",
+    "observed_at": "2026-12-05T10:42:00+02:00",
+    "valid_until": "2026-12-05T10:52:00+02:00",
+    "source_ref": "LOCAL-RECEPTION-0046",
+    "simulated": true
+  },
+  {
+    "response_id": "RESP-0047",
+    "incident_id": "INC-20261205-0047",
+    "facility_id": "HOSP-LOCAL-07",
+    "confirmed": true,
+    "confirmed_needs": [
+      "emergency_department",
+      "icu_bed",
+      "emergency_surgery"
+    ],
+    "response_text": "Synthetic hospital confirms the requested services.",
+    "observed_at": "2026-12-05T10:42:00+02:00",
+    "valid_until": "2026-12-05T10:52:00+02:00",
+    "source_ref": "LOCAL-RECEPTION-0047",
+    "simulated": true
+  },
+  {
+    "response_id": "RESP-0048",
+    "incident_id": "INC-20261205-0048",
+    "facility_id": "HOSP-LOCAL-08",
+    "confirmed": true,
+    "confirmed_needs": [
+      "emergency_department"
+    ],
+    "response_text": "Synthetic hospital confirms the requested services.",
+    "observed_at": "2026-12-05T10:42:00+02:00",
+    "valid_until": "2026-12-05T10:52:00+02:00",
+    "source_ref": "LOCAL-RECEPTION-0048",
+    "simulated": true
+  },
+  {
+    "response_id": "RESP-0049",
+    "incident_id": "INC-20261205-0049",
+    "facility_id": "HOSP-LOCAL-09",
+    "confirmed": true,
+    "confirmed_needs": [
+      "emergency_department",
+      "icu_bed",
+      "emergency_surgery"
+    ],
+    "response_text": "Synthetic hospital confirms the requested services.",
+    "observed_at": "2026-12-05T10:42:00+02:00",
+    "valid_until": "2026-12-05T10:52:00+02:00",
+    "source_ref": "LOCAL-RECEPTION-0049",
+    "simulated": true
+  },
+  {
+    "response_id": "RESP-0050",
+    "incident_id": "INC-20261205-0050",
+    "facility_id": "HOSP-LOCAL-10",
+    "confirmed": false,
+    "confirmed_needs": [],
+    "response_text": "Synthetic hospital cannot confirm required services; reassessment required.",
+    "observed_at": "2026-12-05T10:42:00+02:00",
+    "valid_until": "2026-12-05T10:52:00+02:00",
+    "source_ref": "LOCAL-RECEPTION-0050",
+    "simulated": true
+  },
+  {
+    "response_id": "RESP-0051",
+    "incident_id": "INC-20261205-0051",
+    "facility_id": "FAC-DEMO-01",
+    "confirmed": true,
+    "confirmed_needs": [
+      "emergency_department"
+    ],
+    "response_text": "Synthetic hospital confirms the requested services.",
+    "observed_at": "2026-12-05T10:42:00+02:00",
+    "valid_until": "2026-12-05T10:52:00+02:00",
+    "source_ref": "LOCAL-RECEPTION-0051",
+    "simulated": true
+  },
+  {
+    "response_id": "RESP-0052",
+    "incident_id": "INC-20261205-0052",
+    "facility_id": "HOSP-LOCAL-02",
+    "confirmed": true,
+    "confirmed_needs": [
+      "emergency_department",
+      "icu_bed",
+      "emergency_surgery"
+    ],
+    "response_text": "Synthetic hospital confirms the requested services.",
+    "observed_at": "2026-12-05T10:42:00+02:00",
+    "valid_until": "2026-12-05T10:52:00+02:00",
+    "source_ref": "LOCAL-RECEPTION-0052",
+    "simulated": true
+  },
+  {
+    "response_id": "RESP-0053",
+    "incident_id": "INC-20261205-0053",
+    "facility_id": "HOSP-LOCAL-03",
+    "confirmed": true,
+    "confirmed_needs": [
+      "emergency_department",
+      "icu_bed",
+      "emergency_surgery"
+    ],
+    "response_text": "Synthetic hospital confirms the requested services.",
+    "observed_at": "2026-12-05T10:42:00+02:00",
+    "valid_until": "2026-12-05T10:52:00+02:00",
+    "source_ref": "LOCAL-RECEPTION-0053",
+    "simulated": true
+  },
+  {
+    "response_id": "RESP-0054",
+    "incident_id": "INC-20261205-0054",
+    "facility_id": "HOSP-LOCAL-04",
+    "confirmed": true,
+    "confirmed_needs": [
+      "emergency_department"
+    ],
+    "response_text": "Synthetic hospital confirms the requested services.",
+    "observed_at": "2026-12-05T10:42:00+02:00",
+    "valid_until": "2026-12-05T10:52:00+02:00",
+    "source_ref": "LOCAL-RECEPTION-0054",
+    "simulated": true
+  },
+  {
+    "response_id": "RESP-0055",
+    "incident_id": "INC-20261205-0055",
+    "facility_id": "HOSP-LOCAL-05",
+    "confirmed": false,
+    "confirmed_needs": [],
+    "response_text": "Synthetic hospital cannot confirm required services; reassessment required.",
+    "observed_at": "2026-12-05T10:42:00+02:00",
+    "valid_until": "2026-12-05T10:52:00+02:00",
+    "source_ref": "LOCAL-RECEPTION-0055",
+    "simulated": true
+  },
+  {
+    "response_id": "RESP-0056",
+    "incident_id": "INC-20261205-0056",
+    "facility_id": "HOSP-LOCAL-06",
+    "confirmed": true,
+    "confirmed_needs": [
+      "emergency_department",
+      "icu_bed",
+      "emergency_surgery"
+    ],
+    "response_text": "Synthetic hospital confirms the requested services.",
+    "observed_at": "2026-12-05T10:42:00+02:00",
+    "valid_until": "2026-12-05T10:52:00+02:00",
+    "source_ref": "LOCAL-RECEPTION-0056",
+    "simulated": true
+  },
+  {
+    "response_id": "RESP-0057",
+    "incident_id": "INC-20261205-0057",
+    "facility_id": "HOSP-LOCAL-07",
+    "confirmed": true,
+    "confirmed_needs": [
+      "emergency_department"
+    ],
+    "response_text": "Synthetic hospital confirms the requested services.",
+    "observed_at": "2026-12-05T10:42:00+02:00",
+    "valid_until": "2026-12-05T10:52:00+02:00",
+    "source_ref": "LOCAL-RECEPTION-0057",
+    "simulated": true
+  },
+  {
+    "response_id": "RESP-0058",
+    "incident_id": "INC-20261205-0058",
+    "facility_id": "HOSP-LOCAL-08",
+    "confirmed": false,
+    "confirmed_needs": [],
+    "response_text": "Synthetic hospital cannot confirm required services; reassessment required.",
+    "observed_at": "2026-12-05T10:42:00+02:00",
+    "valid_until": "2026-12-05T10:52:00+02:00",
+    "source_ref": "LOCAL-RECEPTION-0058",
+    "simulated": true
+  },
+  {
+    "response_id": "RESP-0059",
+    "incident_id": "INC-20261205-0059",
+    "facility_id": "HOSP-LOCAL-09",
+    "confirmed": true,
+    "confirmed_needs": [
+      "emergency_department",
+      "icu_bed",
+      "emergency_surgery"
+    ],
+    "response_text": "Synthetic hospital confirms the requested services.",
+    "observed_at": "2026-12-05T10:42:00+02:00",
+    "valid_until": "2026-12-05T10:52:00+02:00",
+    "source_ref": "LOCAL-RECEPTION-0059",
+    "simulated": true
+  },
+  {
+    "response_id": "RESP-0060",
+    "incident_id": "INC-20261205-0060",
+    "facility_id": "HOSP-LOCAL-10",
+    "confirmed": false,
+    "confirmed_needs": [],
+    "response_text": "Synthetic hospital cannot confirm required services; reassessment required.",
+    "observed_at": "2026-12-05T10:42:00+02:00",
+    "valid_until": "2026-12-05T10:52:00+02:00",
+    "source_ref": "LOCAL-RECEPTION-0060",
+    "simulated": true
+  },
+  {
+    "response_id": "RESP-0061",
+    "incident_id": "INC-20261205-0061",
+    "facility_id": "FAC-DEMO-01",
+    "confirmed": true,
+    "confirmed_needs": [
+      "emergency_department",
+      "icu_bed",
+      "emergency_surgery"
+    ],
+    "response_text": "Synthetic hospital confirms the requested services.",
+    "observed_at": "2026-12-05T10:42:00+02:00",
+    "valid_until": "2026-12-05T10:52:00+02:00",
+    "source_ref": "LOCAL-RECEPTION-0061",
+    "simulated": true
+  },
+  {
+    "response_id": "RESP-0062",
+    "incident_id": "INC-20261205-0062",
+    "facility_id": "HOSP-LOCAL-02",
+    "confirmed": true,
+    "confirmed_needs": [
+      "emergency_department",
+      "icu_bed",
+      "emergency_surgery"
+    ],
+    "response_text": "Synthetic hospital confirms the requested services.",
+    "observed_at": "2026-12-05T10:42:00+02:00",
+    "valid_until": "2026-12-05T10:52:00+02:00",
+    "source_ref": "LOCAL-RECEPTION-0062",
+    "simulated": true
+  },
+  {
+    "response_id": "RESP-0063",
+    "incident_id": "INC-20261205-0063",
+    "facility_id": "HOSP-LOCAL-03",
+    "confirmed": true,
+    "confirmed_needs": [
+      "emergency_department"
+    ],
+    "response_text": "Synthetic hospital confirms the requested services.",
+    "observed_at": "2026-12-05T10:42:00+02:00",
+    "valid_until": "2026-12-05T10:52:00+02:00",
+    "source_ref": "LOCAL-RECEPTION-0063",
+    "simulated": true
+  },
+  {
+    "response_id": "RESP-0064",
+    "incident_id": "INC-20261205-0064",
+    "facility_id": "HOSP-LOCAL-04",
+    "confirmed": false,
+    "confirmed_needs": [],
+    "response_text": "Synthetic hospital cannot confirm required services; reassessment required.",
+    "observed_at": "2026-12-05T10:42:00+02:00",
+    "valid_until": "2026-12-05T10:52:00+02:00",
+    "source_ref": "LOCAL-RECEPTION-0064",
+    "simulated": true
+  },
+  {
+    "response_id": "RESP-0065",
+    "incident_id": "INC-20261205-0065",
+    "facility_id": "HOSP-LOCAL-05",
+    "confirmed": false,
+    "confirmed_needs": [],
+    "response_text": "Synthetic hospital cannot confirm required services; reassessment required.",
+    "observed_at": "2026-12-05T10:42:00+02:00",
+    "valid_until": "2026-12-05T10:52:00+02:00",
+    "source_ref": "LOCAL-RECEPTION-0065",
+    "simulated": true
+  },
+  {
+    "response_id": "RESP-0066",
+    "incident_id": "INC-20261205-0066",
+    "facility_id": "HOSP-LOCAL-06",
+    "confirmed": true,
+    "confirmed_needs": [
+      "emergency_department"
+    ],
+    "response_text": "Synthetic hospital confirms the requested services.",
+    "observed_at": "2026-12-05T10:42:00+02:00",
+    "valid_until": "2026-12-05T10:52:00+02:00",
+    "source_ref": "LOCAL-RECEPTION-0066",
+    "simulated": true
+  },
+  {
+    "response_id": "RESP-0067",
+    "incident_id": "INC-20261205-0067",
+    "facility_id": "HOSP-LOCAL-07",
+    "confirmed": true,
+    "confirmed_needs": [
+      "emergency_department",
+      "icu_bed",
+      "emergency_surgery"
+    ],
+    "response_text": "Synthetic hospital confirms the requested services.",
+    "observed_at": "2026-12-05T10:42:00+02:00",
+    "valid_until": "2026-12-05T10:52:00+02:00",
+    "source_ref": "LOCAL-RECEPTION-0067",
+    "simulated": true
+  },
+  {
+    "response_id": "RESP-0068",
+    "incident_id": "INC-20261205-0068",
+    "facility_id": "HOSP-LOCAL-08",
+    "confirmed": false,
+    "confirmed_needs": [],
+    "response_text": "Synthetic hospital cannot confirm required services; reassessment required.",
+    "observed_at": "2026-12-05T10:42:00+02:00",
+    "valid_until": "2026-12-05T10:52:00+02:00",
+    "source_ref": "LOCAL-RECEPTION-0068",
+    "simulated": true
+  },
+  {
+    "response_id": "RESP-0069",
+    "incident_id": "INC-20261205-0069",
+    "facility_id": "HOSP-LOCAL-09",
+    "confirmed": true,
+    "confirmed_needs": [
+      "emergency_department"
+    ],
+    "response_text": "Synthetic hospital confirms the requested services.",
+    "observed_at": "2026-12-05T10:42:00+02:00",
+    "valid_until": "2026-12-05T10:52:00+02:00",
+    "source_ref": "LOCAL-RECEPTION-0069",
+    "simulated": true
+  },
+  {
+    "response_id": "RESP-0070",
+    "incident_id": "INC-20261205-0070",
+    "facility_id": "HOSP-LOCAL-10",
+    "confirmed": false,
+    "confirmed_needs": [],
+    "response_text": "Synthetic hospital cannot confirm required services; reassessment required.",
+    "observed_at": "2026-12-05T10:42:00+02:00",
+    "valid_until": "2026-12-05T10:52:00+02:00",
+    "source_ref": "LOCAL-RECEPTION-0070",
+    "simulated": true
+  },
+  {
+    "response_id": "RESP-0071",
+    "incident_id": "INC-20261205-0071",
+    "facility_id": "FAC-DEMO-01",
+    "confirmed": true,
+    "confirmed_needs": [
+      "emergency_department",
+      "icu_bed",
+      "emergency_surgery"
+    ],
+    "response_text": "Synthetic hospital confirms the requested services.",
+    "observed_at": "2026-12-05T10:42:00+02:00",
+    "valid_until": "2026-12-05T10:52:00+02:00",
+    "source_ref": "LOCAL-RECEPTION-0071",
+    "simulated": true
+  },
+  {
+    "response_id": "RESP-0072",
+    "incident_id": "INC-20261205-0072",
+    "facility_id": "HOSP-LOCAL-02",
+    "confirmed": true,
+    "confirmed_needs": [
+      "emergency_department"
+    ],
+    "response_text": "Synthetic hospital confirms the requested services.",
+    "observed_at": "2026-12-05T10:42:00+02:00",
+    "valid_until": "2026-12-05T10:52:00+02:00",
+    "source_ref": "LOCAL-RECEPTION-0072",
+    "simulated": true
+  },
+  {
+    "response_id": "RESP-0073",
+    "incident_id": "INC-20261205-0073",
+    "facility_id": "HOSP-LOCAL-03",
+    "confirmed": true,
+    "confirmed_needs": [
+      "emergency_department",
+      "icu_bed",
+      "emergency_surgery"
+    ],
+    "response_text": "Synthetic hospital confirms the requested services.",
+    "observed_at": "2026-12-05T10:42:00+02:00",
+    "valid_until": "2026-12-05T10:52:00+02:00",
+    "source_ref": "LOCAL-RECEPTION-0073",
+    "simulated": true
+  },
+  {
+    "response_id": "RESP-0074",
+    "incident_id": "INC-20261205-0074",
+    "facility_id": "HOSP-LOCAL-04",
+    "confirmed": false,
+    "confirmed_needs": [],
+    "response_text": "Synthetic hospital cannot confirm required services; reassessment required.",
+    "observed_at": "2026-12-05T10:42:00+02:00",
+    "valid_until": "2026-12-05T10:52:00+02:00",
+    "source_ref": "LOCAL-RECEPTION-0074",
+    "simulated": true
+  },
+  {
+    "response_id": "RESP-0075",
+    "incident_id": "INC-20261205-0075",
+    "facility_id": "HOSP-LOCAL-05",
+    "confirmed": false,
+    "confirmed_needs": [],
+    "response_text": "Synthetic hospital cannot confirm required services; reassessment required.",
+    "observed_at": "2026-12-05T10:42:00+02:00",
+    "valid_until": "2026-12-05T10:52:00+02:00",
+    "source_ref": "LOCAL-RECEPTION-0075",
+    "simulated": true
+  },
+  {
+    "response_id": "RESP-0076",
+    "incident_id": "INC-20261205-0076",
+    "facility_id": "HOSP-LOCAL-06",
+    "confirmed": true,
+    "confirmed_needs": [
+      "emergency_department",
+      "icu_bed",
+      "emergency_surgery"
+    ],
+    "response_text": "Synthetic hospital confirms the requested services.",
+    "observed_at": "2026-12-05T10:42:00+02:00",
+    "valid_until": "2026-12-05T10:52:00+02:00",
+    "source_ref": "LOCAL-RECEPTION-0076",
+    "simulated": true
+  },
+  {
+    "response_id": "RESP-0077",
+    "incident_id": "INC-20261205-0077",
+    "facility_id": "HOSP-LOCAL-07",
+    "confirmed": true,
+    "confirmed_needs": [
+      "emergency_department",
+      "icu_bed",
+      "emergency_surgery"
+    ],
+    "response_text": "Synthetic hospital confirms the requested services.",
+    "observed_at": "2026-12-05T10:42:00+02:00",
+    "valid_until": "2026-12-05T10:52:00+02:00",
+    "source_ref": "LOCAL-RECEPTION-0077",
+    "simulated": true
+  },
+  {
+    "response_id": "RESP-0078",
+    "incident_id": "INC-20261205-0078",
+    "facility_id": "HOSP-LOCAL-08",
+    "confirmed": true,
+    "confirmed_needs": [
+      "emergency_department"
+    ],
+    "response_text": "Synthetic hospital confirms the requested services.",
+    "observed_at": "2026-12-05T10:42:00+02:00",
+    "valid_until": "2026-12-05T10:52:00+02:00",
+    "source_ref": "LOCAL-RECEPTION-0078",
+    "simulated": true
+  },
+  {
+    "response_id": "RESP-0079",
+    "incident_id": "INC-20261205-0079",
+    "facility_id": "HOSP-LOCAL-09",
+    "confirmed": true,
+    "confirmed_needs": [
+      "emergency_department",
+      "icu_bed",
+      "emergency_surgery"
+    ],
+    "response_text": "Synthetic hospital confirms the requested services.",
+    "observed_at": "2026-12-05T10:42:00+02:00",
+    "valid_until": "2026-12-05T10:52:00+02:00",
+    "source_ref": "LOCAL-RECEPTION-0079",
+    "simulated": true
+  },
+  {
+    "response_id": "RESP-0080",
+    "incident_id": "INC-20261205-0080",
+    "facility_id": "HOSP-LOCAL-10",
+    "confirmed": false,
+    "confirmed_needs": [],
+    "response_text": "Synthetic hospital cannot confirm required services; reassessment required.",
+    "observed_at": "2026-12-05T10:42:00+02:00",
+    "valid_until": "2026-12-05T10:52:00+02:00",
+    "source_ref": "LOCAL-RECEPTION-0080",
+    "simulated": true
+  },
+  {
+    "response_id": "RESP-0081",
+    "incident_id": "INC-20261205-0081",
+    "facility_id": "FAC-DEMO-01",
+    "confirmed": true,
+    "confirmed_needs": [
+      "emergency_department"
+    ],
+    "response_text": "Synthetic hospital confirms the requested services.",
+    "observed_at": "2026-12-05T10:42:00+02:00",
+    "valid_until": "2026-12-05T10:52:00+02:00",
+    "source_ref": "LOCAL-RECEPTION-0081",
+    "simulated": true
+  },
+  {
+    "response_id": "RESP-0082",
+    "incident_id": "INC-20261205-0082",
+    "facility_id": "HOSP-LOCAL-02",
+    "confirmed": true,
+    "confirmed_needs": [
+      "emergency_department",
+      "icu_bed",
+      "emergency_surgery"
+    ],
+    "response_text": "Synthetic hospital confirms the requested services.",
+    "observed_at": "2026-12-05T10:42:00+02:00",
+    "valid_until": "2026-12-05T10:52:00+02:00",
+    "source_ref": "LOCAL-RECEPTION-0082",
+    "simulated": true
+  },
+  {
+    "response_id": "RESP-0083",
+    "incident_id": "INC-20261205-0083",
+    "facility_id": "HOSP-LOCAL-03",
+    "confirmed": true,
+    "confirmed_needs": [
+      "emergency_department",
+      "icu_bed",
+      "emergency_surgery"
+    ],
+    "response_text": "Synthetic hospital confirms the requested services.",
+    "observed_at": "2026-12-05T10:42:00+02:00",
+    "valid_until": "2026-12-05T10:52:00+02:00",
+    "source_ref": "LOCAL-RECEPTION-0083",
+    "simulated": true
+  },
+  {
+    "response_id": "RESP-0084",
+    "incident_id": "INC-20261205-0084",
+    "facility_id": "HOSP-LOCAL-04",
+    "confirmed": true,
+    "confirmed_needs": [
+      "emergency_department"
+    ],
+    "response_text": "Synthetic hospital confirms the requested services.",
+    "observed_at": "2026-12-05T10:42:00+02:00",
+    "valid_until": "2026-12-05T10:52:00+02:00",
+    "source_ref": "LOCAL-RECEPTION-0084",
+    "simulated": true
+  },
+  {
+    "response_id": "RESP-0085",
+    "incident_id": "INC-20261205-0085",
+    "facility_id": "HOSP-LOCAL-05",
+    "confirmed": false,
+    "confirmed_needs": [],
+    "response_text": "Synthetic hospital cannot confirm required services; reassessment required.",
+    "observed_at": "2026-12-05T10:42:00+02:00",
+    "valid_until": "2026-12-05T10:52:00+02:00",
+    "source_ref": "LOCAL-RECEPTION-0085",
+    "simulated": true
+  },
+  {
+    "response_id": "RESP-0086",
+    "incident_id": "INC-20261205-0086",
+    "facility_id": "HOSP-LOCAL-06",
+    "confirmed": true,
+    "confirmed_needs": [
+      "emergency_department",
+      "icu_bed",
+      "emergency_surgery"
+    ],
+    "response_text": "Synthetic hospital confirms the requested services.",
+    "observed_at": "2026-12-05T10:42:00+02:00",
+    "valid_until": "2026-12-05T10:52:00+02:00",
+    "source_ref": "LOCAL-RECEPTION-0086",
+    "simulated": true
+  },
+  {
+    "response_id": "RESP-0087",
+    "incident_id": "INC-20261205-0087",
+    "facility_id": "HOSP-LOCAL-07",
+    "confirmed": true,
+    "confirmed_needs": [
+      "emergency_department"
+    ],
+    "response_text": "Synthetic hospital confirms the requested services.",
+    "observed_at": "2026-12-05T10:42:00+02:00",
+    "valid_until": "2026-12-05T10:52:00+02:00",
+    "source_ref": "LOCAL-RECEPTION-0087",
+    "simulated": true
+  },
+  {
+    "response_id": "RESP-0088",
+    "incident_id": "INC-20261205-0088",
+    "facility_id": "HOSP-LOCAL-08",
+    "confirmed": false,
+    "confirmed_needs": [],
+    "response_text": "Synthetic hospital cannot confirm required services; reassessment required.",
+    "observed_at": "2026-12-05T10:42:00+02:00",
+    "valid_until": "2026-12-05T10:52:00+02:00",
+    "source_ref": "LOCAL-RECEPTION-0088",
+    "simulated": true
+  },
+  {
+    "response_id": "RESP-0089",
+    "incident_id": "INC-20261205-0089",
+    "facility_id": "HOSP-LOCAL-09",
+    "confirmed": true,
+    "confirmed_needs": [
+      "emergency_department",
+      "icu_bed",
+      "emergency_surgery"
+    ],
+    "response_text": "Synthetic hospital confirms the requested services.",
+    "observed_at": "2026-12-05T10:42:00+02:00",
+    "valid_until": "2026-12-05T10:52:00+02:00",
+    "source_ref": "LOCAL-RECEPTION-0089",
+    "simulated": true
+  },
+  {
+    "response_id": "RESP-0090",
+    "incident_id": "INC-20261205-0090",
+    "facility_id": "HOSP-LOCAL-10",
+    "confirmed": false,
+    "confirmed_needs": [],
+    "response_text": "Synthetic hospital cannot confirm required services; reassessment required.",
+    "observed_at": "2026-12-05T10:42:00+02:00",
+    "valid_until": "2026-12-05T10:52:00+02:00",
+    "source_ref": "LOCAL-RECEPTION-0090",
+    "simulated": true
+  },
+  {
+    "response_id": "RESP-0091",
+    "incident_id": "INC-20261205-0091",
+    "facility_id": "FAC-DEMO-01",
+    "confirmed": true,
+    "confirmed_needs": [
+      "emergency_department",
+      "icu_bed",
+      "emergency_surgery"
+    ],
+    "response_text": "Synthetic hospital confirms the requested services.",
+    "observed_at": "2026-12-05T10:42:00+02:00",
+    "valid_until": "2026-12-05T10:52:00+02:00",
+    "source_ref": "LOCAL-RECEPTION-0091",
+    "simulated": true
+  },
+  {
+    "response_id": "RESP-0092",
+    "incident_id": "INC-20261205-0092",
+    "facility_id": "HOSP-LOCAL-02",
+    "confirmed": true,
+    "confirmed_needs": [
+      "emergency_department",
+      "icu_bed",
+      "emergency_surgery"
+    ],
+    "response_text": "Synthetic hospital confirms the requested services.",
+    "observed_at": "2026-12-05T10:42:00+02:00",
+    "valid_until": "2026-12-05T10:52:00+02:00",
+    "source_ref": "LOCAL-RECEPTION-0092",
+    "simulated": true
+  },
+  {
+    "response_id": "RESP-0093",
+    "incident_id": "INC-20261205-0093",
+    "facility_id": "HOSP-LOCAL-03",
+    "confirmed": true,
+    "confirmed_needs": [
+      "emergency_department"
+    ],
+    "response_text": "Synthetic hospital confirms the requested services.",
+    "observed_at": "2026-12-05T10:42:00+02:00",
+    "valid_until": "2026-12-05T10:52:00+02:00",
+    "source_ref": "LOCAL-RECEPTION-0093",
+    "simulated": true
+  },
+  {
+    "response_id": "RESP-0094",
+    "incident_id": "INC-20261205-0094",
+    "facility_id": "HOSP-LOCAL-04",
+    "confirmed": false,
+    "confirmed_needs": [],
+    "response_text": "Synthetic hospital cannot confirm required services; reassessment required.",
+    "observed_at": "2026-12-05T10:42:00+02:00",
+    "valid_until": "2026-12-05T10:52:00+02:00",
+    "source_ref": "LOCAL-RECEPTION-0094",
+    "simulated": true
+  },
+  {
+    "response_id": "RESP-0095",
+    "incident_id": "INC-20261205-0095",
+    "facility_id": "HOSP-LOCAL-05",
+    "confirmed": false,
+    "confirmed_needs": [],
+    "response_text": "Synthetic hospital cannot confirm required services; reassessment required.",
+    "observed_at": "2026-12-05T10:42:00+02:00",
+    "valid_until": "2026-12-05T10:52:00+02:00",
+    "source_ref": "LOCAL-RECEPTION-0095",
+    "simulated": true
+  },
+  {
+    "response_id": "RESP-0096",
+    "incident_id": "INC-20261205-0096",
+    "facility_id": "HOSP-LOCAL-06",
+    "confirmed": true,
+    "confirmed_needs": [
+      "emergency_department"
+    ],
+    "response_text": "Synthetic hospital confirms the requested services.",
+    "observed_at": "2026-12-05T10:42:00+02:00",
+    "valid_until": "2026-12-05T10:52:00+02:00",
+    "source_ref": "LOCAL-RECEPTION-0096",
+    "simulated": true
+  },
+  {
+    "response_id": "RESP-0097",
+    "incident_id": "INC-20261205-0097",
+    "facility_id": "HOSP-LOCAL-07",
+    "confirmed": true,
+    "confirmed_needs": [
+      "emergency_department",
+      "icu_bed",
+      "emergency_surgery"
+    ],
+    "response_text": "Synthetic hospital confirms the requested services.",
+    "observed_at": "2026-12-05T10:42:00+02:00",
+    "valid_until": "2026-12-05T10:52:00+02:00",
+    "source_ref": "LOCAL-RECEPTION-0097",
+    "simulated": true
+  },
+  {
+    "response_id": "RESP-0098",
+    "incident_id": "INC-20261205-0098",
+    "facility_id": "HOSP-LOCAL-08",
+    "confirmed": false,
+    "confirmed_needs": [],
+    "response_text": "Synthetic hospital cannot confirm required services; reassessment required.",
+    "observed_at": "2026-12-05T10:42:00+02:00",
+    "valid_until": "2026-12-05T10:52:00+02:00",
+    "source_ref": "LOCAL-RECEPTION-0098",
+    "simulated": true
+  },
+  {
+    "response_id": "RESP-0099",
+    "incident_id": "INC-20261205-0099",
+    "facility_id": "HOSP-LOCAL-09",
+    "confirmed": true,
+    "confirmed_needs": [
+      "emergency_department"
+    ],
+    "response_text": "Synthetic hospital confirms the requested services.",
+    "observed_at": "2026-12-05T10:42:00+02:00",
+    "valid_until": "2026-12-05T10:52:00+02:00",
+    "source_ref": "LOCAL-RECEPTION-0099",
+    "simulated": true
+  },
+  {
+    "response_id": "RESP-0100",
+    "incident_id": "INC-20261205-0100",
+    "facility_id": "HOSP-LOCAL-10",
+    "confirmed": false,
+    "confirmed_needs": [],
+    "response_text": "Synthetic hospital cannot confirm required services; reassessment required.",
+    "observed_at": "2026-12-05T10:42:00+02:00",
+    "valid_until": "2026-12-05T10:52:00+02:00",
+    "source_ref": "LOCAL-RECEPTION-0100",
+    "simulated": true
+  },
+  {
+    "response_id": "RESP-0101",
+    "incident_id": "INC-20261205-0101",
+    "facility_id": "FAC-DEMO-01",
+    "confirmed": true,
+    "confirmed_needs": [
+      "emergency_department",
+      "icu_bed",
+      "emergency_surgery"
+    ],
+    "response_text": "Synthetic hospital confirms the requested services.",
+    "observed_at": "2026-12-05T10:42:00+02:00",
+    "valid_until": "2026-12-05T10:52:00+02:00",
+    "source_ref": "LOCAL-RECEPTION-0101",
+    "simulated": true
+  },
+  {
+    "response_id": "RESP-0102",
+    "incident_id": "INC-20261205-0102",
+    "facility_id": "HOSP-LOCAL-02",
+    "confirmed": true,
+    "confirmed_needs": [
+      "emergency_department"
+    ],
+    "response_text": "Synthetic hospital confirms the requested services.",
+    "observed_at": "2026-12-05T10:42:00+02:00",
+    "valid_until": "2026-12-05T10:52:00+02:00",
+    "source_ref": "LOCAL-RECEPTION-0102",
+    "simulated": true
+  },
+  {
+    "response_id": "RESP-0103",
+    "incident_id": "INC-20261205-0103",
+    "facility_id": "HOSP-LOCAL-03",
+    "confirmed": true,
+    "confirmed_needs": [
+      "emergency_department",
+      "icu_bed",
+      "emergency_surgery"
+    ],
+    "response_text": "Synthetic hospital confirms the requested services.",
+    "observed_at": "2026-12-05T10:42:00+02:00",
+    "valid_until": "2026-12-05T10:52:00+02:00",
+    "source_ref": "LOCAL-RECEPTION-0103",
+    "simulated": true
+  },
+  {
+    "response_id": "RESP-0104",
+    "incident_id": "INC-20261205-0104",
+    "facility_id": "HOSP-LOCAL-04",
+    "confirmed": false,
+    "confirmed_needs": [],
+    "response_text": "Synthetic hospital cannot confirm required services; reassessment required.",
+    "observed_at": "2026-12-05T10:42:00+02:00",
+    "valid_until": "2026-12-05T10:52:00+02:00",
+    "source_ref": "LOCAL-RECEPTION-0104",
+    "simulated": true
+  },
+  {
+    "response_id": "RESP-0105",
+    "incident_id": "INC-20261205-0105",
+    "facility_id": "HOSP-LOCAL-05",
+    "confirmed": false,
+    "confirmed_needs": [],
+    "response_text": "Synthetic hospital cannot confirm required services; reassessment required.",
+    "observed_at": "2026-12-05T10:42:00+02:00",
+    "valid_until": "2026-12-05T10:52:00+02:00",
+    "source_ref": "LOCAL-RECEPTION-0105",
+    "simulated": true
+  },
+  {
+    "response_id": "RESP-0106",
+    "incident_id": "INC-20261205-0106",
+    "facility_id": "HOSP-LOCAL-06",
+    "confirmed": true,
+    "confirmed_needs": [
+      "emergency_department",
+      "icu_bed",
+      "emergency_surgery"
+    ],
+    "response_text": "Synthetic hospital confirms the requested services.",
+    "observed_at": "2026-12-05T10:42:00+02:00",
+    "valid_until": "2026-12-05T10:52:00+02:00",
+    "source_ref": "LOCAL-RECEPTION-0106",
+    "simulated": true
+  },
+  {
+    "response_id": "RESP-0107",
+    "incident_id": "INC-20261205-0107",
+    "facility_id": "HOSP-LOCAL-07",
+    "confirmed": true,
+    "confirmed_needs": [
+      "emergency_department",
+      "icu_bed",
+      "emergency_surgery"
+    ],
+    "response_text": "Synthetic hospital confirms the requested services.",
+    "observed_at": "2026-12-05T10:42:00+02:00",
+    "valid_until": "2026-12-05T10:52:00+02:00",
+    "source_ref": "LOCAL-RECEPTION-0107",
+    "simulated": true
+  },
+  {
+    "response_id": "RESP-0108",
+    "incident_id": "INC-20261205-0108",
+    "facility_id": "HOSP-LOCAL-08",
+    "confirmed": true,
+    "confirmed_needs": [
+      "emergency_department"
+    ],
+    "response_text": "Synthetic hospital confirms the requested services.",
+    "observed_at": "2026-12-05T10:42:00+02:00",
+    "valid_until": "2026-12-05T10:52:00+02:00",
+    "source_ref": "LOCAL-RECEPTION-0108",
+    "simulated": true
+  },
+  {
+    "response_id": "RESP-0109",
+    "incident_id": "INC-20261205-0109",
+    "facility_id": "HOSP-LOCAL-09",
+    "confirmed": true,
+    "confirmed_needs": [
+      "emergency_department",
+      "icu_bed",
+      "emergency_surgery"
+    ],
+    "response_text": "Synthetic hospital confirms the requested services.",
+    "observed_at": "2026-12-05T10:42:00+02:00",
+    "valid_until": "2026-12-05T10:52:00+02:00",
+    "source_ref": "LOCAL-RECEPTION-0109",
+    "simulated": true
+  },
+  {
+    "response_id": "RESP-0110",
+    "incident_id": "INC-20261205-0110",
+    "facility_id": "HOSP-LOCAL-10",
+    "confirmed": false,
+    "confirmed_needs": [],
+    "response_text": "Synthetic hospital cannot confirm required services; reassessment required.",
+    "observed_at": "2026-12-05T10:42:00+02:00",
+    "valid_until": "2026-12-05T10:52:00+02:00",
+    "source_ref": "LOCAL-RECEPTION-0110",
+    "simulated": true
+  },
+  {
+    "response_id": "RESP-0111",
+    "incident_id": "INC-20261205-0111",
+    "facility_id": "FAC-DEMO-01",
+    "confirmed": true,
+    "confirmed_needs": [
+      "emergency_department"
+    ],
+    "response_text": "Synthetic hospital confirms the requested services.",
+    "observed_at": "2026-12-05T10:42:00+02:00",
+    "valid_until": "2026-12-05T10:52:00+02:00",
+    "source_ref": "LOCAL-RECEPTION-0111",
+    "simulated": true
+  },
+  {
+    "response_id": "RESP-0112",
+    "incident_id": "INC-20261205-0112",
+    "facility_id": "HOSP-LOCAL-02",
+    "confirmed": true,
+    "confirmed_needs": [
+      "emergency_department",
+      "icu_bed",
+      "emergency_surgery"
+    ],
+    "response_text": "Synthetic hospital confirms the requested services.",
+    "observed_at": "2026-12-05T10:42:00+02:00",
+    "valid_until": "2026-12-05T10:52:00+02:00",
+    "source_ref": "LOCAL-RECEPTION-0112",
+    "simulated": true
+  },
+  {
+    "response_id": "RESP-0113",
+    "incident_id": "INC-20261205-0113",
+    "facility_id": "HOSP-LOCAL-03",
+    "confirmed": true,
+    "confirmed_needs": [
+      "emergency_department",
+      "icu_bed",
+      "emergency_surgery"
+    ],
+    "response_text": "Synthetic hospital confirms the requested services.",
+    "observed_at": "2026-12-05T10:42:00+02:00",
+    "valid_until": "2026-12-05T10:52:00+02:00",
+    "source_ref": "LOCAL-RECEPTION-0113",
+    "simulated": true
+  },
+  {
+    "response_id": "RESP-0114",
+    "incident_id": "INC-20261205-0114",
+    "facility_id": "HOSP-LOCAL-04",
+    "confirmed": true,
+    "confirmed_needs": [
+      "emergency_department"
+    ],
+    "response_text": "Synthetic hospital confirms the requested services.",
+    "observed_at": "2026-12-05T10:42:00+02:00",
+    "valid_until": "2026-12-05T10:52:00+02:00",
+    "source_ref": "LOCAL-RECEPTION-0114",
+    "simulated": true
+  },
+  {
+    "response_id": "RESP-0115",
+    "incident_id": "INC-20261205-0115",
+    "facility_id": "HOSP-LOCAL-05",
+    "confirmed": false,
+    "confirmed_needs": [],
+    "response_text": "Synthetic hospital cannot confirm required services; reassessment required.",
+    "observed_at": "2026-12-05T10:42:00+02:00",
+    "valid_until": "2026-12-05T10:52:00+02:00",
+    "source_ref": "LOCAL-RECEPTION-0115",
+    "simulated": true
+  },
+  {
+    "response_id": "RESP-0116",
+    "incident_id": "INC-20261205-0116",
+    "facility_id": "HOSP-LOCAL-06",
+    "confirmed": true,
+    "confirmed_needs": [
+      "emergency_department",
+      "icu_bed",
+      "emergency_surgery"
+    ],
+    "response_text": "Synthetic hospital confirms the requested services.",
+    "observed_at": "2026-12-05T10:42:00+02:00",
+    "valid_until": "2026-12-05T10:52:00+02:00",
+    "source_ref": "LOCAL-RECEPTION-0116",
+    "simulated": true
+  },
+  {
+    "response_id": "RESP-0117",
+    "incident_id": "INC-20261205-0117",
+    "facility_id": "HOSP-LOCAL-07",
+    "confirmed": true,
+    "confirmed_needs": [
+      "emergency_department"
+    ],
+    "response_text": "Synthetic hospital confirms the requested services.",
+    "observed_at": "2026-12-05T10:42:00+02:00",
+    "valid_until": "2026-12-05T10:52:00+02:00",
+    "source_ref": "LOCAL-RECEPTION-0117",
+    "simulated": true
+  },
+  {
+    "response_id": "RESP-0118",
+    "incident_id": "INC-20261205-0118",
+    "facility_id": "HOSP-LOCAL-08",
+    "confirmed": false,
+    "confirmed_needs": [],
+    "response_text": "Synthetic hospital cannot confirm required services; reassessment required.",
+    "observed_at": "2026-12-05T10:42:00+02:00",
+    "valid_until": "2026-12-05T10:52:00+02:00",
+    "source_ref": "LOCAL-RECEPTION-0118",
+    "simulated": true
+  },
+  {
+    "response_id": "RESP-0119",
+    "incident_id": "INC-20261205-0119",
+    "facility_id": "HOSP-LOCAL-09",
+    "confirmed": true,
+    "confirmed_needs": [
+      "emergency_department",
+      "icu_bed",
+      "emergency_surgery"
+    ],
+    "response_text": "Synthetic hospital confirms the requested services.",
+    "observed_at": "2026-12-05T10:42:00+02:00",
+    "valid_until": "2026-12-05T10:52:00+02:00",
+    "source_ref": "LOCAL-RECEPTION-0119",
+    "simulated": true
+  },
+  {
+    "response_id": "RESP-0120",
+    "incident_id": "INC-20261205-0120",
+    "facility_id": "HOSP-LOCAL-10",
+    "confirmed": false,
+    "confirmed_needs": [],
+    "response_text": "Synthetic hospital cannot confirm required services; reassessment required.",
+    "observed_at": "2026-12-05T10:42:00+02:00",
+    "valid_until": "2026-12-05T10:52:00+02:00",
+    "source_ref": "LOCAL-RECEPTION-0120",
+    "simulated": true
+  },
+  {
+    "response_id": "RESP-0121",
+    "incident_id": "INC-20261205-0121",
+    "facility_id": "FAC-DEMO-01",
+    "confirmed": true,
+    "confirmed_needs": [
+      "emergency_department",
+      "icu_bed",
+      "emergency_surgery"
+    ],
+    "response_text": "Synthetic hospital confirms the requested services.",
+    "observed_at": "2026-12-05T10:42:00+02:00",
+    "valid_until": "2026-12-05T10:52:00+02:00",
+    "source_ref": "LOCAL-RECEPTION-0121",
+    "simulated": true
+  },
+  {
+    "response_id": "RESP-0122",
+    "incident_id": "INC-20261205-0122",
+    "facility_id": "HOSP-LOCAL-02",
+    "confirmed": true,
+    "confirmed_needs": [
+      "emergency_department",
+      "icu_bed",
+      "emergency_surgery"
+    ],
+    "response_text": "Synthetic hospital confirms the requested services.",
+    "observed_at": "2026-12-05T10:42:00+02:00",
+    "valid_until": "2026-12-05T10:52:00+02:00",
+    "source_ref": "LOCAL-RECEPTION-0122",
+    "simulated": true
+  },
+  {
+    "response_id": "RESP-0123",
+    "incident_id": "INC-20261205-0123",
+    "facility_id": "HOSP-LOCAL-03",
+    "confirmed": true,
+    "confirmed_needs": [
+      "emergency_department"
+    ],
+    "response_text": "Synthetic hospital confirms the requested services.",
+    "observed_at": "2026-12-05T10:42:00+02:00",
+    "valid_until": "2026-12-05T10:52:00+02:00",
+    "source_ref": "LOCAL-RECEPTION-0123",
+    "simulated": true
+  },
+  {
+    "response_id": "RESP-0124",
+    "incident_id": "INC-20261205-0124",
+    "facility_id": "HOSP-LOCAL-04",
+    "confirmed": false,
+    "confirmed_needs": [],
+    "response_text": "Synthetic hospital cannot confirm required services; reassessment required.",
+    "observed_at": "2026-12-05T10:42:00+02:00",
+    "valid_until": "2026-12-05T10:52:00+02:00",
+    "source_ref": "LOCAL-RECEPTION-0124",
+    "simulated": true
+  },
+  {
+    "response_id": "RESP-0125",
+    "incident_id": "INC-20261205-0125",
+    "facility_id": "HOSP-LOCAL-05",
+    "confirmed": false,
+    "confirmed_needs": [],
+    "response_text": "Synthetic hospital cannot confirm required services; reassessment required.",
+    "observed_at": "2026-12-05T10:42:00+02:00",
+    "valid_until": "2026-12-05T10:52:00+02:00",
+    "source_ref": "LOCAL-RECEPTION-0125",
+    "simulated": true
+  },
+  {
+    "response_id": "RESP-0126",
+    "incident_id": "INC-20261205-0126",
+    "facility_id": "HOSP-LOCAL-06",
+    "confirmed": true,
+    "confirmed_needs": [
+      "emergency_department"
+    ],
+    "response_text": "Synthetic hospital confirms the requested services.",
+    "observed_at": "2026-12-05T10:42:00+02:00",
+    "valid_until": "2026-12-05T10:52:00+02:00",
+    "source_ref": "LOCAL-RECEPTION-0126",
+    "simulated": true
+  },
+  {
+    "response_id": "RESP-0127",
+    "incident_id": "INC-20261205-0127",
+    "facility_id": "HOSP-LOCAL-07",
+    "confirmed": true,
+    "confirmed_needs": [
+      "emergency_department",
+      "icu_bed",
+      "emergency_surgery"
+    ],
+    "response_text": "Synthetic hospital confirms the requested services.",
+    "observed_at": "2026-12-05T10:42:00+02:00",
+    "valid_until": "2026-12-05T10:52:00+02:00",
+    "source_ref": "LOCAL-RECEPTION-0127",
+    "simulated": true
+  },
+  {
+    "response_id": "RESP-0128",
+    "incident_id": "INC-20261205-0128",
+    "facility_id": "HOSP-LOCAL-08",
+    "confirmed": false,
+    "confirmed_needs": [],
+    "response_text": "Synthetic hospital cannot confirm required services; reassessment required.",
+    "observed_at": "2026-12-05T10:42:00+02:00",
+    "valid_until": "2026-12-05T10:52:00+02:00",
+    "source_ref": "LOCAL-RECEPTION-0128",
+    "simulated": true
+  },
+  {
+    "response_id": "RESP-0129",
+    "incident_id": "INC-20261205-0129",
+    "facility_id": "HOSP-LOCAL-09",
+    "confirmed": true,
+    "confirmed_needs": [
+      "emergency_department"
+    ],
+    "response_text": "Synthetic hospital confirms the requested services.",
+    "observed_at": "2026-12-05T10:42:00+02:00",
+    "valid_until": "2026-12-05T10:52:00+02:00",
+    "source_ref": "LOCAL-RECEPTION-0129",
+    "simulated": true
+  },
+  {
+    "response_id": "RESP-0130",
+    "incident_id": "INC-20261205-0130",
+    "facility_id": "HOSP-LOCAL-10",
+    "confirmed": false,
+    "confirmed_needs": [],
+    "response_text": "Synthetic hospital cannot confirm required services; reassessment required.",
+    "observed_at": "2026-12-05T10:42:00+02:00",
+    "valid_until": "2026-12-05T10:52:00+02:00",
+    "source_ref": "LOCAL-RECEPTION-0130",
+    "simulated": true
+  },
+  {
+    "response_id": "RESP-0131",
+    "incident_id": "INC-20261205-0131",
+    "facility_id": "FAC-DEMO-01",
+    "confirmed": true,
+    "confirmed_needs": [
+      "emergency_department",
+      "icu_bed",
+      "emergency_surgery"
+    ],
+    "response_text": "Synthetic hospital confirms the requested services.",
+    "observed_at": "2026-12-05T10:42:00+02:00",
+    "valid_until": "2026-12-05T10:52:00+02:00",
+    "source_ref": "LOCAL-RECEPTION-0131",
+    "simulated": true
+  },
+  {
+    "response_id": "RESP-0132",
+    "incident_id": "INC-20261205-0132",
+    "facility_id": "HOSP-LOCAL-02",
+    "confirmed": true,
+    "confirmed_needs": [
+      "emergency_department"
+    ],
+    "response_text": "Synthetic hospital confirms the requested services.",
+    "observed_at": "2026-12-05T10:42:00+02:00",
+    "valid_until": "2026-12-05T10:52:00+02:00",
+    "source_ref": "LOCAL-RECEPTION-0132",
+    "simulated": true
+  },
+  {
+    "response_id": "RESP-0133",
+    "incident_id": "INC-20261205-0133",
+    "facility_id": "HOSP-LOCAL-03",
+    "confirmed": true,
+    "confirmed_needs": [
+      "emergency_department",
+      "icu_bed",
+      "emergency_surgery"
+    ],
+    "response_text": "Synthetic hospital confirms the requested services.",
+    "observed_at": "2026-12-05T10:42:00+02:00",
+    "valid_until": "2026-12-05T10:52:00+02:00",
+    "source_ref": "LOCAL-RECEPTION-0133",
+    "simulated": true
+  },
+  {
+    "response_id": "RESP-0134",
+    "incident_id": "INC-20261205-0134",
+    "facility_id": "HOSP-LOCAL-04",
+    "confirmed": false,
+    "confirmed_needs": [],
+    "response_text": "Synthetic hospital cannot confirm required services; reassessment required.",
+    "observed_at": "2026-12-05T10:42:00+02:00",
+    "valid_until": "2026-12-05T10:52:00+02:00",
+    "source_ref": "LOCAL-RECEPTION-0134",
+    "simulated": true
+  },
+  {
+    "response_id": "RESP-0135",
+    "incident_id": "INC-20261205-0135",
+    "facility_id": "HOSP-LOCAL-05",
+    "confirmed": false,
+    "confirmed_needs": [],
+    "response_text": "Synthetic hospital cannot confirm required services; reassessment required.",
+    "observed_at": "2026-12-05T10:42:00+02:00",
+    "valid_until": "2026-12-05T10:52:00+02:00",
+    "source_ref": "LOCAL-RECEPTION-0135",
+    "simulated": true
+  },
+  {
+    "response_id": "RESP-0136",
+    "incident_id": "INC-20261205-0136",
+    "facility_id": "HOSP-LOCAL-06",
+    "confirmed": true,
+    "confirmed_needs": [
+      "emergency_department",
+      "icu_bed",
+      "emergency_surgery"
+    ],
+    "response_text": "Synthetic hospital confirms the requested services.",
+    "observed_at": "2026-12-05T10:42:00+02:00",
+    "valid_until": "2026-12-05T10:52:00+02:00",
+    "source_ref": "LOCAL-RECEPTION-0136",
+    "simulated": true
+  },
+  {
+    "response_id": "RESP-0137",
+    "incident_id": "INC-20261205-0137",
+    "facility_id": "HOSP-LOCAL-07",
+    "confirmed": true,
+    "confirmed_needs": [
+      "emergency_department",
+      "icu_bed",
+      "emergency_surgery"
+    ],
+    "response_text": "Synthetic hospital confirms the requested services.",
+    "observed_at": "2026-12-05T10:42:00+02:00",
+    "valid_until": "2026-12-05T10:52:00+02:00",
+    "source_ref": "LOCAL-RECEPTION-0137",
+    "simulated": true
+  },
+  {
+    "response_id": "RESP-0138",
+    "incident_id": "INC-20261205-0138",
+    "facility_id": "HOSP-LOCAL-08",
+    "confirmed": true,
+    "confirmed_needs": [
+      "emergency_department"
+    ],
+    "response_text": "Synthetic hospital confirms the requested services.",
+    "observed_at": "2026-12-05T10:42:00+02:00",
+    "valid_until": "2026-12-05T10:52:00+02:00",
+    "source_ref": "LOCAL-RECEPTION-0138",
+    "simulated": true
+  },
+  {
+    "response_id": "RESP-0139",
+    "incident_id": "INC-20261205-0139",
+    "facility_id": "HOSP-LOCAL-09",
+    "confirmed": true,
+    "confirmed_needs": [
+      "emergency_department",
+      "icu_bed",
+      "emergency_surgery"
+    ],
+    "response_text": "Synthetic hospital confirms the requested services.",
+    "observed_at": "2026-12-05T10:42:00+02:00",
+    "valid_until": "2026-12-05T10:52:00+02:00",
+    "source_ref": "LOCAL-RECEPTION-0139",
+    "simulated": true
+  },
+  {
+    "response_id": "RESP-0140",
+    "incident_id": "INC-20261205-0140",
+    "facility_id": "HOSP-LOCAL-10",
+    "confirmed": false,
+    "confirmed_needs": [],
+    "response_text": "Synthetic hospital cannot confirm required services; reassessment required.",
+    "observed_at": "2026-12-05T10:42:00+02:00",
+    "valid_until": "2026-12-05T10:52:00+02:00",
+    "source_ref": "LOCAL-RECEPTION-0140",
+    "simulated": true
+  },
+  {
+    "response_id": "RESP-0141",
+    "incident_id": "INC-20261205-0141",
+    "facility_id": "FAC-DEMO-01",
+    "confirmed": true,
+    "confirmed_needs": [
+      "emergency_department"
+    ],
+    "response_text": "Synthetic hospital confirms the requested services.",
+    "observed_at": "2026-12-05T10:42:00+02:00",
+    "valid_until": "2026-12-05T10:52:00+02:00",
+    "source_ref": "LOCAL-RECEPTION-0141",
+    "simulated": true
+  },
+  {
+    "response_id": "RESP-0142",
+    "incident_id": "INC-20261205-0142",
+    "facility_id": "HOSP-LOCAL-02",
+    "confirmed": true,
+    "confirmed_needs": [
+      "emergency_department",
+      "icu_bed",
+      "emergency_surgery"
+    ],
+    "response_text": "Synthetic hospital confirms the requested services.",
+    "observed_at": "2026-12-05T10:42:00+02:00",
+    "valid_until": "2026-12-05T10:52:00+02:00",
+    "source_ref": "LOCAL-RECEPTION-0142",
+    "simulated": true
+  },
+  {
+    "response_id": "RESP-0143",
+    "incident_id": "INC-20261205-0143",
+    "facility_id": "HOSP-LOCAL-03",
+    "confirmed": true,
+    "confirmed_needs": [
+      "emergency_department",
+      "icu_bed",
+      "emergency_surgery"
+    ],
+    "response_text": "Synthetic hospital confirms the requested services.",
+    "observed_at": "2026-12-05T10:42:00+02:00",
+    "valid_until": "2026-12-05T10:52:00+02:00",
+    "source_ref": "LOCAL-RECEPTION-0143",
+    "simulated": true
+  },
+  {
+    "response_id": "RESP-0144",
+    "incident_id": "INC-20261205-0144",
+    "facility_id": "HOSP-LOCAL-04",
+    "confirmed": true,
+    "confirmed_needs": [
+      "emergency_department"
+    ],
+    "response_text": "Synthetic hospital confirms the requested services.",
+    "observed_at": "2026-12-05T10:42:00+02:00",
+    "valid_until": "2026-12-05T10:52:00+02:00",
+    "source_ref": "LOCAL-RECEPTION-0144",
+    "simulated": true
+  },
+  {
+    "response_id": "RESP-0145",
+    "incident_id": "INC-20261205-0145",
+    "facility_id": "HOSP-LOCAL-05",
+    "confirmed": false,
+    "confirmed_needs": [],
+    "response_text": "Synthetic hospital cannot confirm required services; reassessment required.",
+    "observed_at": "2026-12-05T10:42:00+02:00",
+    "valid_until": "2026-12-05T10:52:00+02:00",
+    "source_ref": "LOCAL-RECEPTION-0145",
+    "simulated": true
+  },
+  {
+    "response_id": "RESP-0146",
+    "incident_id": "INC-20261205-0146",
+    "facility_id": "HOSP-LOCAL-06",
+    "confirmed": true,
+    "confirmed_needs": [
+      "emergency_department",
+      "icu_bed",
+      "emergency_surgery"
+    ],
+    "response_text": "Synthetic hospital confirms the requested services.",
+    "observed_at": "2026-12-05T10:42:00+02:00",
+    "valid_until": "2026-12-05T10:52:00+02:00",
+    "source_ref": "LOCAL-RECEPTION-0146",
+    "simulated": true
+  },
+  {
+    "response_id": "RESP-0147",
+    "incident_id": "INC-20261205-0147",
+    "facility_id": "HOSP-LOCAL-07",
+    "confirmed": true,
+    "confirmed_needs": [
+      "emergency_department"
+    ],
+    "response_text": "Synthetic hospital confirms the requested services.",
+    "observed_at": "2026-12-05T10:42:00+02:00",
+    "valid_until": "2026-12-05T10:52:00+02:00",
+    "source_ref": "LOCAL-RECEPTION-0147",
+    "simulated": true
+  },
+  {
+    "response_id": "RESP-0148",
+    "incident_id": "INC-20261205-0148",
+    "facility_id": "HOSP-LOCAL-08",
+    "confirmed": false,
+    "confirmed_needs": [],
+    "response_text": "Synthetic hospital cannot confirm required services; reassessment required.",
+    "observed_at": "2026-12-05T10:42:00+02:00",
+    "valid_until": "2026-12-05T10:52:00+02:00",
+    "source_ref": "LOCAL-RECEPTION-0148",
+    "simulated": true
+  },
+  {
+    "response_id": "RESP-0149",
+    "incident_id": "INC-20261205-0149",
+    "facility_id": "HOSP-LOCAL-09",
+    "confirmed": true,
+    "confirmed_needs": [
+      "emergency_department",
+      "icu_bed",
+      "emergency_surgery"
+    ],
+    "response_text": "Synthetic hospital confirms the requested services.",
+    "observed_at": "2026-12-05T10:42:00+02:00",
+    "valid_until": "2026-12-05T10:52:00+02:00",
+    "source_ref": "LOCAL-RECEPTION-0149",
+    "simulated": true
+  },
+  {
+    "response_id": "RESP-0150",
+    "incident_id": "INC-20261205-0150",
+    "facility_id": "HOSP-LOCAL-10",
+    "confirmed": false,
+    "confirmed_needs": [],
+    "response_text": "Synthetic hospital cannot confirm required services; reassessment required.",
+    "observed_at": "2026-12-05T10:42:00+02:00",
+    "valid_until": "2026-12-05T10:52:00+02:00",
+    "source_ref": "LOCAL-RECEPTION-0150",
+    "simulated": true
+  },
+  {
+    "response_id": "RESP-0151",
+    "incident_id": "INC-20261205-0151",
+    "facility_id": "FAC-DEMO-01",
+    "confirmed": true,
+    "confirmed_needs": [
+      "emergency_department",
+      "icu_bed",
+      "emergency_surgery"
+    ],
+    "response_text": "Synthetic hospital confirms the requested services.",
+    "observed_at": "2026-12-05T10:42:00+02:00",
+    "valid_until": "2026-12-05T10:52:00+02:00",
+    "source_ref": "LOCAL-RECEPTION-0151",
+    "simulated": true
+  },
+  {
+    "response_id": "RESP-0152",
+    "incident_id": "INC-20261205-0152",
+    "facility_id": "HOSP-LOCAL-02",
+    "confirmed": true,
+    "confirmed_needs": [
+      "emergency_department",
+      "icu_bed",
+      "emergency_surgery"
+    ],
+    "response_text": "Synthetic hospital confirms the requested services.",
+    "observed_at": "2026-12-05T10:42:00+02:00",
+    "valid_until": "2026-12-05T10:52:00+02:00",
+    "source_ref": "LOCAL-RECEPTION-0152",
+    "simulated": true
+  },
+  {
+    "response_id": "RESP-0153",
+    "incident_id": "INC-20261205-0153",
+    "facility_id": "HOSP-LOCAL-03",
+    "confirmed": true,
+    "confirmed_needs": [
+      "emergency_department"
+    ],
+    "response_text": "Synthetic hospital confirms the requested services.",
+    "observed_at": "2026-12-05T10:42:00+02:00",
+    "valid_until": "2026-12-05T10:52:00+02:00",
+    "source_ref": "LOCAL-RECEPTION-0153",
+    "simulated": true
+  },
+  {
+    "response_id": "RESP-0154",
+    "incident_id": "INC-20261205-0154",
+    "facility_id": "HOSP-LOCAL-04",
+    "confirmed": false,
+    "confirmed_needs": [],
+    "response_text": "Synthetic hospital cannot confirm required services; reassessment required.",
+    "observed_at": "2026-12-05T10:42:00+02:00",
+    "valid_until": "2026-12-05T10:52:00+02:00",
+    "source_ref": "LOCAL-RECEPTION-0154",
+    "simulated": true
+  },
+  {
+    "response_id": "RESP-0155",
+    "incident_id": "INC-20261205-0155",
+    "facility_id": "HOSP-LOCAL-05",
+    "confirmed": false,
+    "confirmed_needs": [],
+    "response_text": "Synthetic hospital cannot confirm required services; reassessment required.",
+    "observed_at": "2026-12-05T10:42:00+02:00",
+    "valid_until": "2026-12-05T10:52:00+02:00",
+    "source_ref": "LOCAL-RECEPTION-0155",
+    "simulated": true
+  },
+  {
+    "response_id": "RESP-0156",
+    "incident_id": "INC-20261205-0156",
+    "facility_id": "HOSP-LOCAL-06",
+    "confirmed": true,
+    "confirmed_needs": [
+      "emergency_department"
+    ],
+    "response_text": "Synthetic hospital confirms the requested services.",
+    "observed_at": "2026-12-05T10:42:00+02:00",
+    "valid_until": "2026-12-05T10:52:00+02:00",
+    "source_ref": "LOCAL-RECEPTION-0156",
+    "simulated": true
+  },
+  {
+    "response_id": "RESP-0157",
+    "incident_id": "INC-20261205-0157",
+    "facility_id": "HOSP-LOCAL-07",
+    "confirmed": true,
+    "confirmed_needs": [
+      "emergency_department",
+      "icu_bed",
+      "emergency_surgery"
+    ],
+    "response_text": "Synthetic hospital confirms the requested services.",
+    "observed_at": "2026-12-05T10:42:00+02:00",
+    "valid_until": "2026-12-05T10:52:00+02:00",
+    "source_ref": "LOCAL-RECEPTION-0157",
+    "simulated": true
+  },
+  {
+    "response_id": "RESP-0158",
+    "incident_id": "INC-20261205-0158",
+    "facility_id": "HOSP-LOCAL-08",
+    "confirmed": false,
+    "confirmed_needs": [],
+    "response_text": "Synthetic hospital cannot confirm required services; reassessment required.",
+    "observed_at": "2026-12-05T10:42:00+02:00",
+    "valid_until": "2026-12-05T10:52:00+02:00",
+    "source_ref": "LOCAL-RECEPTION-0158",
+    "simulated": true
+  },
+  {
+    "response_id": "RESP-0159",
+    "incident_id": "INC-20261205-0159",
+    "facility_id": "HOSP-LOCAL-09",
+    "confirmed": true,
+    "confirmed_needs": [
+      "emergency_department"
+    ],
+    "response_text": "Synthetic hospital confirms the requested services.",
+    "observed_at": "2026-12-05T10:42:00+02:00",
+    "valid_until": "2026-12-05T10:52:00+02:00",
+    "source_ref": "LOCAL-RECEPTION-0159",
+    "simulated": true
+  },
+  {
+    "response_id": "RESP-0160",
+    "incident_id": "INC-20261205-0160",
+    "facility_id": "HOSP-LOCAL-10",
+    "confirmed": false,
+    "confirmed_needs": [],
+    "response_text": "Synthetic hospital cannot confirm required services; reassessment required.",
+    "observed_at": "2026-12-05T10:42:00+02:00",
+    "valid_until": "2026-12-05T10:52:00+02:00",
+    "source_ref": "LOCAL-RECEPTION-0160",
+    "simulated": true
+  },
+  {
+    "response_id": "RESP-0161",
+    "incident_id": "INC-20261205-0161",
+    "facility_id": "FAC-DEMO-01",
+    "confirmed": true,
+    "confirmed_needs": [
+      "emergency_department",
+      "icu_bed",
+      "emergency_surgery"
+    ],
+    "response_text": "Synthetic hospital confirms the requested services.",
+    "observed_at": "2026-12-05T10:42:00+02:00",
+    "valid_until": "2026-12-05T10:52:00+02:00",
+    "source_ref": "LOCAL-RECEPTION-0161",
+    "simulated": true
+  },
+  {
+    "response_id": "RESP-0162",
+    "incident_id": "INC-20261205-0162",
+    "facility_id": "HOSP-LOCAL-02",
+    "confirmed": true,
+    "confirmed_needs": [
+      "emergency_department"
+    ],
+    "response_text": "Synthetic hospital confirms the requested services.",
+    "observed_at": "2026-12-05T10:42:00+02:00",
+    "valid_until": "2026-12-05T10:52:00+02:00",
+    "source_ref": "LOCAL-RECEPTION-0162",
+    "simulated": true
+  },
+  {
+    "response_id": "RESP-0163",
+    "incident_id": "INC-20261205-0163",
+    "facility_id": "HOSP-LOCAL-03",
+    "confirmed": true,
+    "confirmed_needs": [
+      "emergency_department",
+      "icu_bed",
+      "emergency_surgery"
+    ],
+    "response_text": "Synthetic hospital confirms the requested services.",
+    "observed_at": "2026-12-05T10:42:00+02:00",
+    "valid_until": "2026-12-05T10:52:00+02:00",
+    "source_ref": "LOCAL-RECEPTION-0163",
+    "simulated": true
+  },
+  {
+    "response_id": "RESP-0164",
+    "incident_id": "INC-20261205-0164",
+    "facility_id": "HOSP-LOCAL-04",
+    "confirmed": false,
+    "confirmed_needs": [],
+    "response_text": "Synthetic hospital cannot confirm required services; reassessment required.",
+    "observed_at": "2026-12-05T10:42:00+02:00",
+    "valid_until": "2026-12-05T10:52:00+02:00",
+    "source_ref": "LOCAL-RECEPTION-0164",
+    "simulated": true
+  },
+  {
+    "response_id": "RESP-0165",
+    "incident_id": "INC-20261205-0165",
+    "facility_id": "HOSP-LOCAL-05",
+    "confirmed": false,
+    "confirmed_needs": [],
+    "response_text": "Synthetic hospital cannot confirm required services; reassessment required.",
+    "observed_at": "2026-12-05T10:42:00+02:00",
+    "valid_until": "2026-12-05T10:52:00+02:00",
+    "source_ref": "LOCAL-RECEPTION-0165",
+    "simulated": true
+  },
+  {
+    "response_id": "RESP-0166",
+    "incident_id": "INC-20261205-0166",
+    "facility_id": "HOSP-LOCAL-06",
+    "confirmed": true,
+    "confirmed_needs": [
+      "emergency_department",
+      "icu_bed",
+      "emergency_surgery"
+    ],
+    "response_text": "Synthetic hospital confirms the requested services.",
+    "observed_at": "2026-12-05T10:42:00+02:00",
+    "valid_until": "2026-12-05T10:52:00+02:00",
+    "source_ref": "LOCAL-RECEPTION-0166",
+    "simulated": true
+  },
+  {
+    "response_id": "RESP-0167",
+    "incident_id": "INC-20261205-0167",
+    "facility_id": "HOSP-LOCAL-07",
+    "confirmed": true,
+    "confirmed_needs": [
+      "emergency_department",
+      "icu_bed",
+      "emergency_surgery"
+    ],
+    "response_text": "Synthetic hospital confirms the requested services.",
+    "observed_at": "2026-12-05T10:42:00+02:00",
+    "valid_until": "2026-12-05T10:52:00+02:00",
+    "source_ref": "LOCAL-RECEPTION-0167",
+    "simulated": true
+  },
+  {
+    "response_id": "RESP-0168",
+    "incident_id": "INC-20261205-0168",
+    "facility_id": "HOSP-LOCAL-08",
+    "confirmed": true,
+    "confirmed_needs": [
+      "emergency_department"
+    ],
+    "response_text": "Synthetic hospital confirms the requested services.",
+    "observed_at": "2026-12-05T10:42:00+02:00",
+    "valid_until": "2026-12-05T10:52:00+02:00",
+    "source_ref": "LOCAL-RECEPTION-0168",
+    "simulated": true
+  },
+  {
+    "response_id": "RESP-0169",
+    "incident_id": "INC-20261205-0169",
+    "facility_id": "HOSP-LOCAL-09",
+    "confirmed": true,
+    "confirmed_needs": [
+      "emergency_department",
+      "icu_bed",
+      "emergency_surgery"
+    ],
+    "response_text": "Synthetic hospital confirms the requested services.",
+    "observed_at": "2026-12-05T10:42:00+02:00",
+    "valid_until": "2026-12-05T10:52:00+02:00",
+    "source_ref": "LOCAL-RECEPTION-0169",
+    "simulated": true
+  },
+  {
+    "response_id": "RESP-0170",
+    "incident_id": "INC-20261205-0170",
+    "facility_id": "HOSP-LOCAL-10",
+    "confirmed": false,
+    "confirmed_needs": [],
+    "response_text": "Synthetic hospital cannot confirm required services; reassessment required.",
+    "observed_at": "2026-12-05T10:42:00+02:00",
+    "valid_until": "2026-12-05T10:52:00+02:00",
+    "source_ref": "LOCAL-RECEPTION-0170",
+    "simulated": true
+  },
+  {
+    "response_id": "RESP-0171",
+    "incident_id": "INC-20261205-0171",
+    "facility_id": "FAC-DEMO-01",
+    "confirmed": true,
+    "confirmed_needs": [
+      "emergency_department"
+    ],
+    "response_text": "Synthetic hospital confirms the requested services.",
+    "observed_at": "2026-12-05T10:42:00+02:00",
+    "valid_until": "2026-12-05T10:52:00+02:00",
+    "source_ref": "LOCAL-RECEPTION-0171",
+    "simulated": true
+  },
+  {
+    "response_id": "RESP-0172",
+    "incident_id": "INC-20261205-0172",
+    "facility_id": "HOSP-LOCAL-02",
+    "confirmed": true,
+    "confirmed_needs": [
+      "emergency_department",
+      "icu_bed",
+      "emergency_surgery"
+    ],
+    "response_text": "Synthetic hospital confirms the requested services.",
+    "observed_at": "2026-12-05T10:42:00+02:00",
+    "valid_until": "2026-12-05T10:52:00+02:00",
+    "source_ref": "LOCAL-RECEPTION-0172",
+    "simulated": true
+  },
+  {
+    "response_id": "RESP-0173",
+    "incident_id": "INC-20261205-0173",
+    "facility_id": "HOSP-LOCAL-03",
+    "confirmed": true,
+    "confirmed_needs": [
+      "emergency_department",
+      "icu_bed",
+      "emergency_surgery"
+    ],
+    "response_text": "Synthetic hospital confirms the requested services.",
+    "observed_at": "2026-12-05T10:42:00+02:00",
+    "valid_until": "2026-12-05T10:52:00+02:00",
+    "source_ref": "LOCAL-RECEPTION-0173",
+    "simulated": true
+  },
+  {
+    "response_id": "RESP-0174",
+    "incident_id": "INC-20261205-0174",
+    "facility_id": "HOSP-LOCAL-04",
+    "confirmed": true,
+    "confirmed_needs": [
+      "emergency_department"
+    ],
+    "response_text": "Synthetic hospital confirms the requested services.",
+    "observed_at": "2026-12-05T10:42:00+02:00",
+    "valid_until": "2026-12-05T10:52:00+02:00",
+    "source_ref": "LOCAL-RECEPTION-0174",
+    "simulated": true
+  },
+  {
+    "response_id": "RESP-0175",
+    "incident_id": "INC-20261205-0175",
+    "facility_id": "HOSP-LOCAL-05",
+    "confirmed": false,
+    "confirmed_needs": [],
+    "response_text": "Synthetic hospital cannot confirm required services; reassessment required.",
+    "observed_at": "2026-12-05T10:42:00+02:00",
+    "valid_until": "2026-12-05T10:52:00+02:00",
+    "source_ref": "LOCAL-RECEPTION-0175",
+    "simulated": true
+  },
+  {
+    "response_id": "RESP-0176",
+    "incident_id": "INC-20261205-0176",
+    "facility_id": "HOSP-LOCAL-06",
+    "confirmed": true,
+    "confirmed_needs": [
+      "emergency_department",
+      "icu_bed",
+      "emergency_surgery"
+    ],
+    "response_text": "Synthetic hospital confirms the requested services.",
+    "observed_at": "2026-12-05T10:42:00+02:00",
+    "valid_until": "2026-12-05T10:52:00+02:00",
+    "source_ref": "LOCAL-RECEPTION-0176",
+    "simulated": true
+  },
+  {
+    "response_id": "RESP-0177",
+    "incident_id": "INC-20261205-0177",
+    "facility_id": "HOSP-LOCAL-07",
+    "confirmed": true,
+    "confirmed_needs": [
+      "emergency_department"
+    ],
+    "response_text": "Synthetic hospital confirms the requested services.",
+    "observed_at": "2026-12-05T10:42:00+02:00",
+    "valid_until": "2026-12-05T10:52:00+02:00",
+    "source_ref": "LOCAL-RECEPTION-0177",
+    "simulated": true
+  },
+  {
+    "response_id": "RESP-0178",
+    "incident_id": "INC-20261205-0178",
+    "facility_id": "HOSP-LOCAL-08",
+    "confirmed": false,
+    "confirmed_needs": [],
+    "response_text": "Synthetic hospital cannot confirm required services; reassessment required.",
+    "observed_at": "2026-12-05T10:42:00+02:00",
+    "valid_until": "2026-12-05T10:52:00+02:00",
+    "source_ref": "LOCAL-RECEPTION-0178",
+    "simulated": true
+  },
+  {
+    "response_id": "RESP-0179",
+    "incident_id": "INC-20261205-0179",
+    "facility_id": "HOSP-LOCAL-09",
+    "confirmed": true,
+    "confirmed_needs": [
+      "emergency_department",
+      "icu_bed",
+      "emergency_surgery"
+    ],
+    "response_text": "Synthetic hospital confirms the requested services.",
+    "observed_at": "2026-12-05T10:42:00+02:00",
+    "valid_until": "2026-12-05T10:52:00+02:00",
+    "source_ref": "LOCAL-RECEPTION-0179",
+    "simulated": true
+  },
+  {
+    "response_id": "RESP-0180",
+    "incident_id": "INC-20261205-0180",
+    "facility_id": "HOSP-LOCAL-10",
+    "confirmed": false,
+    "confirmed_needs": [],
+    "response_text": "Synthetic hospital cannot confirm required services; reassessment required.",
+    "observed_at": "2026-12-05T10:42:00+02:00",
+    "valid_until": "2026-12-05T10:52:00+02:00",
+    "source_ref": "LOCAL-RECEPTION-0180",
+    "simulated": true
+  },
+  {
+    "response_id": "RESP-0181",
+    "incident_id": "INC-20261205-0181",
+    "facility_id": "FAC-DEMO-01",
+    "confirmed": true,
+    "confirmed_needs": [
+      "emergency_department",
+      "icu_bed",
+      "emergency_surgery"
+    ],
+    "response_text": "Synthetic hospital confirms the requested services.",
+    "observed_at": "2026-12-05T10:42:00+02:00",
+    "valid_until": "2026-12-05T10:52:00+02:00",
+    "source_ref": "LOCAL-RECEPTION-0181",
+    "simulated": true
+  },
+  {
+    "response_id": "RESP-0182",
+    "incident_id": "INC-20261205-0182",
+    "facility_id": "HOSP-LOCAL-02",
+    "confirmed": true,
+    "confirmed_needs": [
+      "emergency_department",
+      "icu_bed",
+      "emergency_surgery"
+    ],
+    "response_text": "Synthetic hospital confirms the requested services.",
+    "observed_at": "2026-12-05T10:42:00+02:00",
+    "valid_until": "2026-12-05T10:52:00+02:00",
+    "source_ref": "LOCAL-RECEPTION-0182",
+    "simulated": true
+  },
+  {
+    "response_id": "RESP-0183",
+    "incident_id": "INC-20261205-0183",
+    "facility_id": "HOSP-LOCAL-03",
+    "confirmed": true,
+    "confirmed_needs": [
+      "emergency_department"
+    ],
+    "response_text": "Synthetic hospital confirms the requested services.",
+    "observed_at": "2026-12-05T10:42:00+02:00",
+    "valid_until": "2026-12-05T10:52:00+02:00",
+    "source_ref": "LOCAL-RECEPTION-0183",
+    "simulated": true
+  },
+  {
+    "response_id": "RESP-0184",
+    "incident_id": "INC-20261205-0184",
+    "facility_id": "HOSP-LOCAL-04",
+    "confirmed": false,
+    "confirmed_needs": [],
+    "response_text": "Synthetic hospital cannot confirm required services; reassessment required.",
+    "observed_at": "2026-12-05T10:42:00+02:00",
+    "valid_until": "2026-12-05T10:52:00+02:00",
+    "source_ref": "LOCAL-RECEPTION-0184",
+    "simulated": true
+  },
+  {
+    "response_id": "RESP-0185",
+    "incident_id": "INC-20261205-0185",
+    "facility_id": "HOSP-LOCAL-05",
+    "confirmed": false,
+    "confirmed_needs": [],
+    "response_text": "Synthetic hospital cannot confirm required services; reassessment required.",
+    "observed_at": "2026-12-05T10:42:00+02:00",
+    "valid_until": "2026-12-05T10:52:00+02:00",
+    "source_ref": "LOCAL-RECEPTION-0185",
+    "simulated": true
+  },
+  {
+    "response_id": "RESP-0186",
+    "incident_id": "INC-20261205-0186",
+    "facility_id": "HOSP-LOCAL-06",
+    "confirmed": true,
+    "confirmed_needs": [
+      "emergency_department"
+    ],
+    "response_text": "Synthetic hospital confirms the requested services.",
+    "observed_at": "2026-12-05T10:42:00+02:00",
+    "valid_until": "2026-12-05T10:52:00+02:00",
+    "source_ref": "LOCAL-RECEPTION-0186",
+    "simulated": true
+  },
+  {
+    "response_id": "RESP-0187",
+    "incident_id": "INC-20261205-0187",
+    "facility_id": "HOSP-LOCAL-07",
+    "confirmed": true,
+    "confirmed_needs": [
+      "emergency_department",
+      "icu_bed",
+      "emergency_surgery"
+    ],
+    "response_text": "Synthetic hospital confirms the requested services.",
+    "observed_at": "2026-12-05T10:42:00+02:00",
+    "valid_until": "2026-12-05T10:52:00+02:00",
+    "source_ref": "LOCAL-RECEPTION-0187",
+    "simulated": true
+  },
+  {
+    "response_id": "RESP-0188",
+    "incident_id": "INC-20261205-0188",
+    "facility_id": "HOSP-LOCAL-08",
+    "confirmed": false,
+    "confirmed_needs": [],
+    "response_text": "Synthetic hospital cannot confirm required services; reassessment required.",
+    "observed_at": "2026-12-05T10:42:00+02:00",
+    "valid_until": "2026-12-05T10:52:00+02:00",
+    "source_ref": "LOCAL-RECEPTION-0188",
+    "simulated": true
+  },
+  {
+    "response_id": "RESP-0189",
+    "incident_id": "INC-20261205-0189",
+    "facility_id": "HOSP-LOCAL-09",
+    "confirmed": true,
+    "confirmed_needs": [
+      "emergency_department"
+    ],
+    "response_text": "Synthetic hospital confirms the requested services.",
+    "observed_at": "2026-12-05T10:42:00+02:00",
+    "valid_until": "2026-12-05T10:52:00+02:00",
+    "source_ref": "LOCAL-RECEPTION-0189",
+    "simulated": true
+  },
+  {
+    "response_id": "RESP-0190",
+    "incident_id": "INC-20261205-0190",
+    "facility_id": "HOSP-LOCAL-10",
+    "confirmed": false,
+    "confirmed_needs": [],
+    "response_text": "Synthetic hospital cannot confirm required services; reassessment required.",
+    "observed_at": "2026-12-05T10:42:00+02:00",
+    "valid_until": "2026-12-05T10:52:00+02:00",
+    "source_ref": "LOCAL-RECEPTION-0190",
+    "simulated": true
+  },
+  {
+    "response_id": "RESP-0191",
+    "incident_id": "INC-20261205-0191",
+    "facility_id": "FAC-DEMO-01",
+    "confirmed": true,
+    "confirmed_needs": [
+      "emergency_department",
+      "icu_bed",
+      "emergency_surgery"
+    ],
+    "response_text": "Synthetic hospital confirms the requested services.",
+    "observed_at": "2026-12-05T10:42:00+02:00",
+    "valid_until": "2026-12-05T10:52:00+02:00",
+    "source_ref": "LOCAL-RECEPTION-0191",
+    "simulated": true
+  },
+  {
+    "response_id": "RESP-0192",
+    "incident_id": "INC-20261205-0192",
+    "facility_id": "HOSP-LOCAL-02",
+    "confirmed": true,
+    "confirmed_needs": [
+      "emergency_department"
+    ],
+    "response_text": "Synthetic hospital confirms the requested services.",
+    "observed_at": "2026-12-05T10:42:00+02:00",
+    "valid_until": "2026-12-05T10:52:00+02:00",
+    "source_ref": "LOCAL-RECEPTION-0192",
+    "simulated": true
+  },
+  {
+    "response_id": "RESP-0193",
+    "incident_id": "INC-20261205-0193",
+    "facility_id": "HOSP-LOCAL-03",
+    "confirmed": true,
+    "confirmed_needs": [
+      "emergency_department",
+      "icu_bed",
+      "emergency_surgery"
+    ],
+    "response_text": "Synthetic hospital confirms the requested services.",
+    "observed_at": "2026-12-05T10:42:00+02:00",
+    "valid_until": "2026-12-05T10:52:00+02:00",
+    "source_ref": "LOCAL-RECEPTION-0193",
+    "simulated": true
+  },
+  {
+    "response_id": "RESP-0194",
+    "incident_id": "INC-20261205-0194",
+    "facility_id": "HOSP-LOCAL-04",
+    "confirmed": false,
+    "confirmed_needs": [],
+    "response_text": "Synthetic hospital cannot confirm required services; reassessment required.",
+    "observed_at": "2026-12-05T10:42:00+02:00",
+    "valid_until": "2026-12-05T10:52:00+02:00",
+    "source_ref": "LOCAL-RECEPTION-0194",
+    "simulated": true
+  },
+  {
+    "response_id": "RESP-0195",
+    "incident_id": "INC-20261205-0195",
+    "facility_id": "HOSP-LOCAL-05",
+    "confirmed": false,
+    "confirmed_needs": [],
+    "response_text": "Synthetic hospital cannot confirm required services; reassessment required.",
+    "observed_at": "2026-12-05T10:42:00+02:00",
+    "valid_until": "2026-12-05T10:52:00+02:00",
+    "source_ref": "LOCAL-RECEPTION-0195",
+    "simulated": true
+  },
+  {
+    "response_id": "RESP-0196",
+    "incident_id": "INC-20261205-0196",
+    "facility_id": "HOSP-LOCAL-06",
+    "confirmed": true,
+    "confirmed_needs": [
+      "emergency_department",
+      "icu_bed",
+      "emergency_surgery"
+    ],
+    "response_text": "Synthetic hospital confirms the requested services.",
+    "observed_at": "2026-12-05T10:42:00+02:00",
+    "valid_until": "2026-12-05T10:52:00+02:00",
+    "source_ref": "LOCAL-RECEPTION-0196",
+    "simulated": true
+  },
+  {
+    "response_id": "RESP-0197",
+    "incident_id": "INC-20261205-0197",
+    "facility_id": "HOSP-LOCAL-07",
+    "confirmed": true,
+    "confirmed_needs": [
+      "emergency_department",
+      "icu_bed",
+      "emergency_surgery"
+    ],
+    "response_text": "Synthetic hospital confirms the requested services.",
+    "observed_at": "2026-12-05T10:42:00+02:00",
+    "valid_until": "2026-12-05T10:52:00+02:00",
+    "source_ref": "LOCAL-RECEPTION-0197",
+    "simulated": true
+  },
+  {
+    "response_id": "RESP-0198",
+    "incident_id": "INC-20261205-0198",
+    "facility_id": "HOSP-LOCAL-08",
+    "confirmed": true,
+    "confirmed_needs": [
+      "emergency_department"
+    ],
+    "response_text": "Synthetic hospital confirms the requested services.",
+    "observed_at": "2026-12-05T10:42:00+02:00",
+    "valid_until": "2026-12-05T10:52:00+02:00",
+    "source_ref": "LOCAL-RECEPTION-0198",
+    "simulated": true
+  },
+  {
+    "response_id": "RESP-0199",
+    "incident_id": "INC-20261205-0199",
+    "facility_id": "HOSP-LOCAL-09",
+    "confirmed": true,
+    "confirmed_needs": [
+      "emergency_department",
+      "icu_bed",
+      "emergency_surgery"
+    ],
+    "response_text": "Synthetic hospital confirms the requested services.",
+    "observed_at": "2026-12-05T10:42:00+02:00",
+    "valid_until": "2026-12-05T10:52:00+02:00",
+    "source_ref": "LOCAL-RECEPTION-0199",
+    "simulated": true
+  },
+  {
+    "response_id": "RESP-0200",
+    "incident_id": "INC-20261205-0200",
+    "facility_id": "HOSP-LOCAL-10",
+    "confirmed": false,
+    "confirmed_needs": [],
+    "response_text": "Synthetic hospital cannot confirm required services; reassessment required.",
+    "observed_at": "2026-12-05T10:42:00+02:00",
+    "valid_until": "2026-12-05T10:52:00+02:00",
+    "source_ref": "LOCAL-RECEPTION-0200",
+    "simulated": true
+  }
+]
