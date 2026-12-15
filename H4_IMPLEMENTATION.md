@@ -64,14 +64,15 @@ Uses shared synthetic fixtures in `mock_integrations/` (`transportation_routes.j
 | POST | `/h4/routes/compare` | Compare caller-supplied synthetic route evidence |
 | POST | `/h4/transport/compare` | Compare caller-supplied fleet evidence |
 | POST | `/h4/replan/review` | Review a road event and optional fresh route evidence |
+| POST | `/h4/custom` | Evaluate custom synthetic route and ambulance inputs |
 | GET | `/h4/benchmark` | Ten executions per preset; measure time and expected outcomes |
 
 Open `http://localhost:8000/docs` for request models. Existing frontend: Routes → H4 Ambulance planning → Run H4 Agent or Run Benchmark. No separate site or database is needed. Preset UI uses recorded route and C4 evidence; it does not run the optional fleet comparison or road-change review endpoints as a full adaptive cycle. Those are callable separately via API.
 
 ## Verification (15 December 2026, local Windows installation)
 
-- Full Python suite: **511 passed, 1 skipped**, 3.23 s (baseline 450 passed, 1 skipped; 61 additional passing tests). These are suite totals, not independent end-to-end cases.
-- Frontend production build: successful, 27 modules, 817 ms. Non-blocking JavaScript chunk-size warning (>500 kB).
+- Full Python suite: **518 passed, 1 skipped**, 3.71 s (baseline 450 passed, 1 skipped; 68 additional passing tests). These are suite totals, not independent end-to-end cases.
+- Frontend production build: successful, 27 modules, 1.02 s. Non-blocking JavaScript chunk-size warning (>500 kB).
 - Manual shared-site scenarios: normal → `PLANNED` (2 patients, 300 s route, mock capacity 2); stale_road → `HOLD / STALE_DATA`; insufficient_capacity → `HOLD / INSUFFICIENT_CAPACITY`.
 - Benchmark from local API: 30/30 expected state/reason pairs across three repeated presets; overall mean 3.651 ms.
 
@@ -81,7 +82,7 @@ Open `http://localhost:8000/docs` for request models. Existing frontend: Routes 
 | stale_road | 10/10 | 2.750 | 2.567 | 2.361 | 3.638 |
 | insufficient_capacity | 10/10 | 4.083 | 3.903 | 3.424 | 6.000 |
 
-The benchmark measures Python preset execution including fixture reads, not HTTP round-trip, database performance, live services, full graph latency or clinical accuracy. Repeated preset outcomes do not establish general accuracy. Times vary by hardware. Dedicated benchmark endpoint regression tests were not added; API and UI were manually verified.
+The benchmark measures Python preset execution including fixture reads, not HTTP round-trip, database performance, live services, full graph latency or clinical accuracy. Repeated preset outcomes do not establish general accuracy. Times vary by hardware. The benchmark figures above are from an earlier local run.
 
 Run from the repository root (with the shared environment configured):
 
@@ -97,9 +98,23 @@ Invoke-RestMethod http://localhost:8000/h4/benchmark | ConvertTo-Json -Depth 10
 - H4 bindings are available, but the complete H1–H5 graph has not been bound or executed end to end. `/workflow/status` and `/h4/status` must not be represented as connected. The shared `/agents` registry still uses its original H4 status; coordinate any status-display updates with the team.
 - Integrate the coordinator's road-change handling with H5 invalidation, H3 reranking, refreshed H2 evidence, new plan identity/version and reservation reconfirmation. Test an entire synthetic recovery cycle, including rejection and timeout.
 - The current adapter is fixture replay, not an injected live/partner adapter. Agree on partner interfaces, fresh fleet evidence and lifecycle/retry rules before further integration. No external requests, live dispatch or automatic approvals are performed.
-- Custom route/fleet inputs are supported through the API, not a dedicated custom scenario editor. Persistent decision history, live monitoring and end-to-end replanning latency measurements are not implemented.
+- Custom route and fleet inputs are supported through both the API and the shared frontend. Persistent decision history, live monitoring and end-to-end replanning latency measurements are not implemented.
 - Review shared entry-point changes with the team and merge only through the existing branch/PR workflow. Do not commit `.env`, credentials, virtual environments, dependencies or generated frontend build output.
 
 ## Design references
 
 Healthcare Developer Implementation Guide, H4 implementation and acceptance (pp. 9–10); Healthcare v3 Unified Team Guide, H4 engineering section; shared `CONTRACTS_README.md` and `TASK1_HANDOFF.md`. The shared contracts and team-reviewed integration decisions take precedence over local simulation preferences.
+
+## Custom Scenario
+
+The shared H4 frontend accepts user-defined synthetic inputs:
+- Patient count and road versions.
+- Up to 30 route alternatives.
+- Up to 30 ambulance alternatives.
+- Availability, freshness, capacity and ETA.
+
+The backend evaluates new inputs using the existing goal-based decision algorithms. Results are calculated, not retrieved from predefined answers.
+
+The interface displays the selected route, proposed ambulance, total ETA and exclusion reasons.
+
+Custom scenarios evaluate one preselected synthetic facility and return PROPOSED or HOLD, never a confirmed reservation or real dispatch.

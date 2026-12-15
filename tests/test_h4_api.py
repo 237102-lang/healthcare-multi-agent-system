@@ -85,3 +85,37 @@ def test_transport_proposal_only(client):
     fleet['options'][0]['simulated'] = False
     assert client.post('/h4/transport/compare', json=dict(request=req, fleet=fleet,
                        road_state_version=1, now=now)).status_code == 422
+
+
+def custom_payload():
+    return dict(patient_count=3, road_state_version=2, routes=[
+        dict(eta_s=60, road_state_version=1, available=True, fresh=True),
+        dict(eta_s=300, road_state_version=2, available=True, fresh=True),
+    ], ambulances=[
+        dict(capacity_patients=2, pickup_eta_s=30, available=True, fresh=True),
+        dict(capacity_patients=4, pickup_eta_s=240, available=True, fresh=True),
+    ])
+
+
+def test_custom_http(client):
+    response = client.post('/h4/custom', json=custom_payload())
+    assert response.status_code == 200
+    result = response.json()
+    assert (result['state'], result['selected_route_id'], result['selected_resource_id'],
+            result['total_eta_s']) == ('proposed', 'ROUTE-02', 'AMB-02', 540)
+    assert not result['reservation_confirmed'] and not result['external_sending']
+
+
+@pytest.mark.parametrize('change', [
+    {'patient_count': 0}, {'patient_count': '3'}, {'simulated': False},
+    {'routes': [{'eta_s': -1, 'road_state_version': 2, 'available': True, 'fresh': True}]},
+    {'ambulances': [{'capacity_patients': 0, 'pickup_eta_s': 1, 'available': True, 'fresh': True}]},
+])
+def test_custom_invalid(client, change):
+    assert client.post('/h4/custom', json={**custom_payload(), **change}).status_code == 422
+
+
+def test_custom_stale_fleet(client):
+    result = client.post('/h4/custom', json={**custom_payload(), 'fleet_road_state_version': 1}).json()
+    assert result['state'] == 'hold'
+    assert result['transport_comparison']['blocked'] == ['STALE_FLEET_ROAD_VERSION']
