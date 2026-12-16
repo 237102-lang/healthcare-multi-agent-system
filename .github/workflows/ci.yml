@@ -1,4 +1,4 @@
-﻿name: Healthcare CI
+name: Healthcare CI
 
 on:
   push:
@@ -51,10 +51,12 @@ jobs:
           -r requirements-contracts.txt
           -r requirements-workflow.txt
           -r requirements-h3-research.txt
+          -r requirements-h2-ml.txt
+          -r requirements-h2-scheduler.txt
       - name: Check dependencies
         run: python -m pip check
       - name: Verify required AI libraries
-        run: python -c "import langgraph.graph; from ortools.sat.python import cp_model; print('LangGraph and CP-SAT available')"
+        run: python -c "import langgraph.graph; from ortools.sat.python import cp_model; import sklearn; import numpy; import joblib; import apscheduler; print('H2 and H3 dependencies available')"
       - name: Run complete test suite
         run: python -m pytest -q -ra
 
