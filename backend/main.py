@@ -317,3 +317,6 @@ app.include_router(h3_research_router)
 # Optional authenticated local event ingress; requires explicit audit migration.
 from backend.h3_events import router as h3_events_router
 app.include_router(h3_events_router)
+
+from backend.h4_api import router as h4_router
+app.include_router(h4_router)

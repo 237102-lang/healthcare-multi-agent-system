@@ -1,0 +1,11 @@
+[
+  {
+    "resource_id": "AMB-LOCAL-01",
+    "reservation_id": "RES-LOCAL-01",
+    "incident_id": "INC-20261205-0001",
+    "scenario_id": "SCN-medical-01",
+    "capacity_patients": 2,
+    "capacity_source_ref": "LOCAL-AMB-CAPACITY-DEMO-01",
+    "simulated": true
+  }
+]
