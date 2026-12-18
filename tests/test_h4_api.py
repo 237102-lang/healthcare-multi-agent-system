@@ -18,14 +18,12 @@ def example(name):
 @pytest.fixture
 def client(monkeypatch):
     load = agent.load_mock_data
-    context = example('h4_transport_input')['context']
 
     def mock_load(name):
         if name != 'ambulance_capacity.json':
             return load(name)
-        return [dict(resource_id='AMB-LOCAL-01', reservation_id='RES-LOCAL-01',
-                     incident_id=context['incident_id'], scenario_id=context['scenario_id'],
-                     capacity_patients=2, capacity_source_ref='TEST-CAPACITY', simulated=True)]
+        rows = load(name)
+        return [{**row, "capacity_source_ref": "TEST-CAPACITY"} for row in rows]
 
     monkeypatch.setattr(agent, 'load_mock_data', mock_load)
     app = FastAPI()

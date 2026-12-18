@@ -6,6 +6,10 @@
     "scenario_id": "SCN-medical-01",
     "capacity_patients": 2,
     "capacity_source_ref": "LOCAL-AMB-CAPACITY-DEMO-01",
-    "simulated": true
+    "simulated": true,
+    "correlation_id": "b9f9dfbc-d9b0-4539-8549-991651f6800b",
+    "confirmation_message_id": "14fe1200-93f2-4a4d-a14b-230e9f918e64",
+    "observed_at": "2026-12-05T10:42:00+02:00",
+    "valid_until": "2026-12-05T10:52:00+02:00"
   }
 ]

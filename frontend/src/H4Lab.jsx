@@ -8,8 +8,8 @@ const scenarios = [
 ];
 const fmt = value => String(value ?? '—').replaceAll('_', ' ');
 const minutes = seconds => seconds == null ? '—' : `${(seconds / 60).toFixed(2)} min`;
-const newRoute = version => ({eta_s: 300, road_state_version: version, available: true, fresh: true});
-const newAmbulance = () => ({capacity_patients: 2, pickup_eta_s: 180, available: true, fresh: true});
+const newRoute = version => ({eta_s: 300, road_state_version: version, available: true, fresh: true, valid_for_s: 600});
+const newAmbulance = () => ({capacity_patients: 2, pickup_eta_s: 180, available: true, fresh: true, valid_for_s: 600});
 const initial = () => ({patient_count: 2, road_state_version: 1, fleet_road_state_version: 1,
   routes: [newRoute(1)], ambulances: [newAmbulance()]});
 
@@ -47,6 +47,7 @@ function CustomEditor({config, change, busy}) {
       <div className="h3-editor-fields">
         <NumberField label="Travel ETA (s)" value={r.eta_s} max={86400} onChange={v=>edit('routes',i,'eta_s',v)}/>
         <NumberField label="Road version" value={r.road_state_version} max={1000000} onChange={v=>edit('routes',i,'road_state_version',v)}/>
+        <NumberField label="Remaining validity (s)" value={r.valid_for_s} max={86400} onChange={v=>edit('routes',i,'valid_for_s',v)}/>
       </div><div className="h3-toggles">
         <Toggle label="Available" value={r.available} onChange={v=>edit('routes',i,'available',v)}/>
         <Toggle label="Fresh evidence" value={r.fresh} onChange={v=>edit('routes',i,'fresh',v)}/>
@@ -58,6 +59,7 @@ function CustomEditor({config, change, busy}) {
       <div className="h3-editor-fields">
         <NumberField label="Capacity (patients)" value={a.capacity_patients} min={1} max={1000} optional onChange={v=>edit('ambulances',i,'capacity_patients',v)}/>
         <NumberField label="Pickup ETA (s)" value={a.pickup_eta_s} max={86400} optional onChange={v=>edit('ambulances',i,'pickup_eta_s',v)}/>
+        <NumberField label="Remaining validity (s)" value={a.valid_for_s} max={86400} onChange={v=>edit('ambulances',i,'valid_for_s',v)}/>
         <label>Availability<select value={a.available===null?'unknown':String(a.available)} onChange={e=>edit('ambulances',i,'available',e.target.value==='unknown'?null:e.target.value==='true')}><option value="true">Available</option><option value="false">Unavailable</option><option value="unknown">Unknown</option></select></label>
       </div><div className="h3-toggles"><Toggle label="Fresh evidence" value={a.fresh} onChange={v=>edit('ambulances',i,'fresh',v)}/></div>
     </div>)}
@@ -92,11 +94,11 @@ function Results({result}) {
     </div>
     <p className="h3-note">{result.reason_code?`Reason: ${fmt(result.reason_code)}`:custom?'Computed proposal only. Reservation not confirmed.':'Mock reservation validated. Not dispatch approval.'}</p>
     <h3>Route decisions</h3>
-    <Table headers={['Facility','Route','ETA','Decision']} rows={comparison.decisions.flatMap(d=>d.alternatives.length?d.alternatives.map(r=>[d.facility_id,r.route_id,minutes(r.eta_s),r.route_id===d.selected_route_id?'Selected — lowest valid ETA':'Alternative']):[[d.facility_id,'—','—',d.reason]])}/>
+    <Table headers={['Facility','Route','ETA','Score','Decision']} rows={comparison.decisions.flatMap(d=>d.alternatives.length?d.alternatives.map(r=>[d.facility_id,r.route_id,minutes(r.eta_s),d.scores?.[r.route_id]?.score?.toFixed(3) ?? '—',r.route_id===d.selected_route_id?'Selected — best weighted score':'Alternative']):[[d.facility_id,'—','—','—',d.reason]])}/>
     <h3>Excluded routes</h3>
     <Table headers={['Facility','Route','Reason']} rows={[...comparison.excluded.map(r=>[r.facility_id,r.route_id,r.reasons.map(fmt).join(', ')]),...(result.route_set?.failures??[]).map(r=>[r.facility_id,'—',fmt(r.reason_code)])]}/>
     {custom&&<><h3>Ambulance decisions</h3>{transport?<>
-      <Table headers={['Ambulance','Capacity','Pickup ETA','Total ETA','Decision']} rows={transport.alternatives.map(a=>[a.resource_id,a.capacity_patients,minutes(a.pickup_eta_s),minutes(a.total_eta_s),a.resource_id===result.selected_resource_id?'Selected — lowest valid total ETA':'Alternative'])}/>
+      <Table headers={['Ambulance','Capacity','Pickup ETA','Total ETA','Score','Decision']} rows={transport.alternatives.map(a=>[a.resource_id,a.capacity_patients,minutes(a.pickup_eta_s),minutes(a.total_eta_s),a.score?.toFixed(3) ?? '—',a.resource_id===result.selected_resource_id?'Selected — best weighted score':'Alternative'])}/>
       <h3>Excluded ambulances</h3><Table headers={['Ambulance','Capacity','Reason']} rows={transport.excluded.map(a=>[a.resource_id,fmt(a.capacity_patients),a.reasons.map(fmt).join(', ')])}/>
       {transport.blocked.length>0&&<p className="h3-note">{transport.blocked.map(fmt).join(', ')}</p>}
     </>:<p className="h3-note">No eligible route; fleet comparison not performed.</p>}</>}
@@ -138,7 +140,7 @@ export default function H4Lab({request}) {
   }
   return <section className="panel">
     <header className="panel-head"><div><h2>H4 · Ambulance planning</h2><p>Goal-based decisions · Python backend · Synthetic evidence</p></div><span className="tag teal">Local simulation</span></header>
-    <div className="h3-intro"><div><strong>Validity first. Lowest ETA second.</strong><p>Enter your own synthetic evidence or replay an example. No real dispatch or end-to-end workflow execution.</p></div></div>
+    <div className="h3-intro"><div><strong>Eligibility first. Multi-criteria ranking second.</strong><p>Enter your own synthetic evidence or replay an example. No real dispatch or end-to-end workflow execution.</p></div></div>
     <form onSubmit={run}><div className="h3-controls"><label>Scenario<select value={scenario} disabled={disabled} onChange={e=>{setScenario(e.target.value);clear();}}>{scenarios.map(([v,l])=><option key={v} value={v}>{l}</option>)}</select></label></div>
       {scenario==='custom'&&<CustomEditor config={config} change={change} busy={disabled}/>}
       <div className="h3-controls"><button type="submit" className="primary" disabled={disabled}>{busy?'Computing…':'Run H4 Agent'}</button><button type="button" className="secondary" disabled={disabled} onClick={runBenchmark}>{benchBusy?'Measuring…':'Run Benchmark'}</button></div>
