@@ -92,3 +92,75 @@ def extract_mock(report_text: str) -> ExtractedFacts:
         facts.ambiguous = True
 
     return facts
+
+def extract_hybrid(report_text: str):
+
+    import httpx
+    from backend.agents.h1_llm import extract_llm
+
+    try:
+        facts = extract_llm(report_text)
+
+        # Verify LLM output against the original report
+        text = report_text.lower()
+
+        aliases = {
+            "icu_bed": ["icu", "intensive care"],
+            "emergency_surgery": ["emergency surgery"],
+            "emergency_department": ["emergency department"]
+        }
+
+        verified_needs = []
+
+        for need in facts.care_needs:
+
+            phrases = aliases.get(need, [])
+
+            if any(
+                re.search(r"\b" + re.escape(phrase) + r"\b", text)
+                for phrase in phrases
+            ):
+                verified_needs.append(need)
+
+            else:
+                facts.ambiguous = True
+
+        facts.care_needs = verified_needs
+
+        # Cross-check counts and needs with rule-based extraction
+        regex_facts = extract_mock(report_text)
+
+        for field in ["patient_count", "critical_count"]:
+
+            rule_value = getattr(regex_facts, field)
+            llm_value = getattr(facts, field)
+
+            if rule_value is not None and rule_value != llm_value:
+                facts.ambiguous = True
+
+        if any(
+            need not in facts.care_needs
+            for need in regex_facts.care_needs
+        ):
+            facts.ambiguous = True
+
+        # Conservative handling of uncertainty and negation
+        if re.search(
+            r"\b(maybe|may|might|unknown|unclear|no|not|unconfirmed)\b",
+            text
+        ):
+            facts.ambiguous = True
+
+
+        return (
+            ExtractedFacts.model_validate(facts.model_dump()),
+            "llm"
+        )
+
+    except (httpx.HTTPError, ValueError, KeyError, TypeError):
+
+        facts = extract_mock(report_text)
+        facts.ambiguous = True
+
+        return facts, "regex_fallback"
+

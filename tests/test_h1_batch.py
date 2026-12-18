@@ -50,3 +50,15 @@ def test_all_incidents():
     print("Structured:", results["structured"])
     print("Needs review:", results["needs_review"])
     print("Successfully processed:", sum(results.values()))
+
+import pytest
+
+
+@pytest.fixture(autouse=True)
+def isolate_batch_memory(monkeypatch, tmp_path):
+
+    monkeypatch.setenv(
+        "H1_MEMORY_PATH",
+        str(tmp_path / "batch_memory.db")
+    )
+
