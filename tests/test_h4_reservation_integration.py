@@ -18,9 +18,8 @@ def req(monkeypatch):
     def mock_load(name):
         if name != 'ambulance_capacity.json':
             return load(name)
-        return [dict(resource_id='AMB-LOCAL-01', reservation_id='RES-LOCAL-01',
-                     incident_id=data.context.incident_id, scenario_id=data.context.scenario_id,
-                     capacity_patients=2, capacity_source_ref='TEST-CAPACITY', simulated=True)]
+        rows = load(name)
+        return [{**row, "capacity_source_ref": "TEST-CAPACITY"} for row in rows]
 
     monkeypatch.setattr(agent, 'load_mock_data', mock_load)
     return data

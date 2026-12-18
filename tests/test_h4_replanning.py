@@ -75,8 +75,8 @@ def test_future_event_ignored(scenario):
 
 
 def test_expired_alternatives_hold(scenario):
-    plan, closed, _, candidates, evidence = scenario
-    report = review_road_change(plan, closed, plan.valid_until, candidates=candidates, evidence=evidence)
+    plan, _, reopened, candidates, evidence = scenario
+    report = review_road_change(plan, reopened, plan.valid_until, candidates=candidates, evidence=evidence)
     assert report["route_comparison"]["state"] == "hold"
 
 

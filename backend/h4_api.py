@@ -9,7 +9,7 @@ from pydantic import AwareDatetime, Field, StrictBool, StrictInt
 
 from backend.agents.h4_ambulance import fetch_routes, reserve_transport
 from backend.agents.h4_intelligence import compare_routes
-from backend.agents.h4_replanning import review_road_change
+from backend.agents.h4_replanning import review_road_change, review_transport_change
 from backend.agents.h4_transport import FleetOption, FleetSnapshot, optimize_transport
 from backend.schemas.internal import (Candidate, CandidateSet, Context, Count, Model, Point,
                                       Route, RouteSet, TransportPlan, TransportRequest)
@@ -42,6 +42,24 @@ class RoadChangeInput(Model):
     now: AwareDatetime
     candidates: CandidateSet | None = None
     evidence: RouteSet | None = None
+
+
+class TransportChangeInput(Model):
+    plan: TransportPlan
+    fleet: FleetSnapshot
+    road_state_version: Count
+    now: AwareDatetime
+    candidates: CandidateSet | None = None
+    evidence: RouteSet | None = None
+
+
+@router.post("/replan/transport")
+def transport_replan(data: TransportChangeInput):
+    try:
+        return review_transport_change(data.plan, data.fleet, data.road_state_version, data.now,
+                                       candidates=data.candidates, evidence=data.evidence)
+    except (ValueError, KeyError, TypeError) as exc:
+        raise HTTPException(422, str(exc)) from None
 
 
 @router.get("/status")
@@ -142,6 +160,7 @@ class CustomRoute(Model):
     road_state_version: Version
     available: StrictBool
     fresh: StrictBool
+    valid_for_s: Seconds = 600
 
 
 class CustomAmbulance(Model):
@@ -149,6 +168,7 @@ class CustomAmbulance(Model):
     pickup_eta_s: Seconds | None
     available: StrictBool | None
     fresh: StrictBool
+    valid_for_s: Seconds = 600
 
 
 class CustomScenario(Model):
@@ -180,7 +200,7 @@ def custom(data: CustomScenario):
         routes.append(Route(facility_id=facility.facility_id, route_id=route_id,
                             geometry=[origin, destination], eta_s=row.eta_s,
                             road_state_version=row.road_state_version,
-                            valid_until=now + timedelta(minutes=10 if row.fresh else 0),
+                            valid_until=now + timedelta(seconds=row.valid_for_s if row.fresh else 0),
                             source_ref=f"CUSTOM-{route_id}"))
     comparison = compare_routes(candidates, RouteSet(context=context, routes=routes),
                                 data.road_state_version, now)
@@ -198,7 +218,7 @@ def custom(data: CustomScenario):
         options = [FleetOption(resource_id=f"AMB-{i:02d}", available=a.available,
                                capacity_patients=a.capacity_patients, pickup_eta_s=a.pickup_eta_s,
                                source_ref=f"CUSTOM-AMB-{i:02d}", observed_at=now-timedelta(minutes=1),
-                               valid_until=now+timedelta(minutes=10 if a.fresh else 0))
+                               valid_until=now+timedelta(seconds=a.valid_for_s if a.fresh else 0))
                    for i, a in enumerate(data.ambulances, 1)]
         version = data.fleet_road_state_version
         fleet = FleetSnapshot(context=context, plan_id=request.plan_id, plan_version=1,

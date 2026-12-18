@@ -4,12 +4,24 @@ from datetime import datetime
 
 from backend.schemas.internal import CandidateSet, RouteSet
 
+# Explicit synthetic policy defaults, not learned or clinically calibrated.
+def time_score(seconds):
+    return 1 / (1 + seconds / 600)
+
+
+def validity_score(valid_until, now):
+    return max(0.0, min(1.0, (valid_until - now).total_seconds() / 600))
+
+
+def route_score(route, now):
+    return 0.7 * time_score(route.eta_s) + 0.3 * validity_score(route.valid_until, now)
+
 
 def compare_routes(candidates: CandidateSet, routes: RouteSet,
                    current_road_state_version: int, now: datetime) -> dict:
     """Rank valid route alternatives per facility, not hospitals against each other."""
-    candidates = CandidateSet.model_validate(candidates)
-    routes = RouteSet.model_validate(routes)
+    candidates = CandidateSet.model_validate(CandidateSet.model_validate(candidates).model_dump())
+    routes = RouteSet.model_validate(RouteSet.model_validate(routes).model_dump())
     if candidates.context != routes.context:
         raise ValueError("Route and candidate contexts must match")
     if type(current_road_state_version) is not int or current_road_state_version < 0:
@@ -52,16 +64,20 @@ def compare_routes(candidates: CandidateSet, routes: RouteSet,
         else:
             accepted[route.facility_id].append(route)
 
-    # Fastest eligible route per facility; route ID breaks equal-ETA ties.
+    # Weighted ETA and remaining evidence validity; stable deterministic tie-break.
     decisions = []
     for facility_id, options in sorted(accepted.items()):
-        options.sort(key=lambda r: (r.eta_s, r.route_id))
+        options.sort(key=lambda r: (-route_score(r, now), r.eta_s, r.route_id))
         best = options[0] if options else None
         decisions.append({
             "facility_id": facility_id,
             "state": "proposed" if best else "hold",
             "selected_route_id": best.route_id if best else None,
-            "reason": "Lowest valid ETA" if best else "No eligible route",
+            "reason": "Highest weighted ETA and validity score" if best else "No eligible route",
+            "scores": {r.route_id: {"score": round(route_score(r, now), 6),
+                                    "eta_score": round(time_score(r.eta_s), 6),
+                                    "validity_score": round(validity_score(r.valid_until, now), 6)}
+                       for r in options},
             "alternatives": [r.model_dump(mode="json") for r in options],
         })
 
@@ -73,5 +89,6 @@ def compare_routes(candidates: CandidateSet, routes: RouteSet,
         "state": "proposed" if any(d["selected_route_id"] for d in decisions) else "hold",
         "decisions": decisions,
         "excluded": excluded,
+        "weights": {"eta": 0.7, "validity": 0.3},
         "provider_failures": [f.model_dump(mode="json") for f in routes.failures],
     }
