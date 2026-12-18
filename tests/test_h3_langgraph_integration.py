@@ -16,6 +16,36 @@ def load(name):
     return json.loads((EXAMPLES / name).read_text(encoding='utf-8'))
 
 
+@pytest.fixture(autouse=True)
+def mock_h1_llm(monkeypatch, tmp_path):
+    from backend.agents import h1_llm
+    from backend.agents.h1_llm import LLMExtraction
+
+    def mock_extract(text):
+        assert text == (
+            "Synthetic assessment: 2 patients, 1 critical; "
+            "emergency department, ICU bed and emergency surgery "
+            "explicitly required."
+        )
+        return LLMExtraction(
+            patient_count=2,
+            critical_count=1,
+            care_needs=[
+                "emergency_department",
+                "icu_bed",
+                "emergency_surgery"
+            ],
+            ambiguous=False
+        )
+
+    monkeypatch.setattr(h1_llm, "extract_llm", mock_extract)
+    monkeypatch.setenv(
+        "H1_MEMORY_PATH",
+        str(tmp_path / "h1_memory.db")
+    )
+
+
+
 def scenario(*, review=False, no_capacity=False, no_routes=False,
              stale_route=False, second_eta=None):
     incident = load('h1_input.json')
