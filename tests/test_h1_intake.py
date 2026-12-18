@@ -133,3 +133,20 @@ def test_zero_patients(incident_data):
 
     assert result.assessment_state == "needs_review"
     assert "No patients reported" in result.review_reasons
+
+@pytest.fixture(autouse=True)
+def isolate_legacy_intake_tests(monkeypatch, tmp_path):
+
+    from backend.agents import h1_intake
+    from backend.agents.h1_text_extractor import extract_mock
+
+    monkeypatch.setenv(
+        "H1_MEMORY_PATH",
+        str(tmp_path / "test_memory.db")
+    )
+
+    monkeypatch.setattr(
+        h1_intake,
+        "extract_hybrid",
+        lambda text: (extract_mock(text), "test_mock")
+    )

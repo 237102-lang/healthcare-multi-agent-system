@@ -1,0 +1,83 @@
+
+[
+  {
+    "id": 1,
+    "text": "A total of 8 patients were reported, including 3 critical cases. They require intensive care and emergency surgery.",
+    "expected": {
+      "patient_count": 8,
+      "critical_count": 3,
+      "care_needs": ["icu_bed", "emergency_surgery"],
+      "ambiguous": false
+    }
+  },
+  {
+    "id": 2,
+    "text": "Four people were injured. One is critically injured. They require an ICU bed.",
+    "expected": {
+      "patient_count": 4,
+      "critical_count": 1,
+      "care_needs": ["icu_bed"],
+      "ambiguous": false
+    }
+  },
+  {
+    "id": 3,
+    "text": "There are 6 patients and 0 critical cases. They need emergency department services.",
+    "expected": {
+      "patient_count": 6,
+      "critical_count": 0,
+      "care_needs": ["emergency_department"],
+      "ambiguous": false
+    }
+  },
+  {
+    "id": 4,
+    "text": "There may be several injured people. The number of critical cases and required services is unknown.",
+    "expected": {
+      "patient_count": null,
+      "critical_count": null,
+      "care_needs": [],
+      "ambiguous": true
+    }
+  },
+  {
+    "id": 5,
+    "text": "The first report says 4 patients, but another report says 7 patients. The correct count is unknown.",
+    "expected": {
+      "patient_count": null,
+      "critical_count": null,
+      "care_needs": [],
+      "ambiguous": true
+    }
+  },
+  {
+    "id": 6,
+    "text": "There are 3 patients and 1 critical case. Emergency surgery is explicitly required.",
+    "expected": {
+      "patient_count": 3,
+      "critical_count": 1,
+      "care_needs": ["emergency_surgery"],
+      "ambiguous": false
+    }
+  },
+  {
+    "id": 7,
+    "text": "The report confirms 2 patients and 0 critical cases. No ICU bed or emergency surgery is required. Other service requirements are unknown.",
+    "expected": {
+      "patient_count": 2,
+      "critical_count": 0,
+      "care_needs": [],
+      "ambiguous": true
+    }
+  },
+  {
+    "id": 8,
+    "text": "Nine patients are confirmed. Three are in critical condition. The report explicitly requests intensive care and emergency department services.",
+    "expected": {
+      "patient_count": 9,
+      "critical_count": 3,
+      "care_needs": ["icu_bed", "emergency_department"],
+      "ambiguous": false
+    }
+  }
+]

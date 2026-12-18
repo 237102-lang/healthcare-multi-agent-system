@@ -1,0 +1,63 @@
+
+[
+  {
+    "id": 1,
+    "text": "There are 7 patients and 2 critical cases. They need intensive care and need emergency department services.",
+    "expected": {
+      "patient_count": 7,
+      "critical_count": 2,
+      "care_needs": ["icu_bed", "emergency_department"],
+      "ambiguous": false
+    }
+  },
+  {
+    "id": 2,
+    "text": "Three people are injured. One is in critical condition. Emergency surgery is required.",
+    "expected": {
+      "patient_count": 3,
+      "critical_count": 1,
+      "care_needs": ["emergency_surgery"],
+      "ambiguous": false
+    }
+  },
+  {
+    "id": 3,
+    "text": "There are 4 patients and 0 critical cases. They need emergency department services.",
+    "expected": {
+      "patient_count": 4,
+      "critical_count": 0,
+      "care_needs": ["emergency_department"],
+      "ambiguous": false
+    }
+  },
+  {
+    "id": 4,
+    "text": "There are 2 patients. The critical count is unknown. They need intensive care.",
+    "expected": {
+      "patient_count": 2,
+      "critical_count": null,
+      "care_needs": ["icu_bed"],
+      "ambiguous": true
+    }
+  },
+  {
+    "id": 5,
+    "text": "One report lists 3 patients and another lists 5 patients. The correct count, critical count and required services are unknown.",
+    "expected": {
+      "patient_count": null,
+      "critical_count": null,
+      "care_needs": [],
+      "ambiguous": true
+    }
+  },
+  {
+    "id": 6,
+    "text": "There are 2 patients and 0 critical cases. They need emergency department services but do not require intensive care or emergency surgery.",
+    "expected": {
+      "patient_count": 2,
+      "critical_count": 0,
+      "care_needs": ["emergency_department"],
+      "ambiguous": false
+    }
+  }
+]

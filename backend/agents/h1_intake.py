@@ -1,7 +1,7 @@
 import re
-from backend.agents.h1_text_extractor import extract_mock
+from backend.agents.h1_text_extractor import extract_hybrid
 from backend.schemas.internal import Incident, MedicalRequirements
-
+from backend.agents.h1_memory import save_assessment
 
 # Supported needs in the current mock dataset
 SUPPORTED_NEEDS = {
@@ -18,6 +18,7 @@ def assess(data: Incident) -> MedicalRequirements:
 
     review_reasons = []
     care_needs = []
+    extraction_method = "structured_input"
 
     # Check patient count
     if data.patient_count == 0:
@@ -50,9 +51,15 @@ def assess(data: Incident) -> MedicalRequirements:
 
    
     # Extract and compare facts from report text
+        extraction_method = "structured_input"
     if data.report_text:
 
-        facts = extract_mock(data.report_text)
+        facts, extraction_method = extract_hybrid(data.report_text)
+
+        if extraction_method == "regex_fallback":
+            review_reasons.append(
+                "LLM unavailable or invalid output; regex fallback used"
+            )
 
         if facts.patient_count is not None:
             if facts.patient_count != data.patient_count:
@@ -86,7 +93,8 @@ def assess(data: Incident) -> MedicalRequirements:
         state = "structured"
 
     # Return shared output model
-    return MedicalRequirements(
+      
+    result = MedicalRequirements(
         context=data.context,
         location=data.location,
         patient_count=data.patient_count,
@@ -96,3 +104,7 @@ def assess(data: Incident) -> MedicalRequirements:
         source_ref=data.source_ref,
         review_reasons=review_reasons
     )
+
+    save_assessment(data, result, extraction_method)
+
+    return result
